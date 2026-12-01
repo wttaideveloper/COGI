@@ -44,3 +44,21 @@ Real-ESRGAN (v0.2.5.0, no face-restoration model) was tested on the five photos 
 - Resources: blogs (and a decision on the roughly 50 curriculum-team blogs), the stories of Olawale, Frances, Joash, Gideon and Jaison, team contributions, and video files.
 - The previous web address for Missional Church and Healthcare.
 - Approved description for Crossing the Faultline of Work.
+
+## Editing the new features from the admin panel
+
+Everything added in this review can be changed in the admin panel; publishing updates the website.
+
+| What | Where in the admin |
+| --- | --- |
+| Homepage testimonials (the four thumbnails) | Testimonials: tick **Featured** on up to four; set **Caption** and **Photo** |
+| Testimonials page | Testimonials: every published written testimonial appears, with its photo and caption |
+| Programme photos, "Who it is for", highlights | Programs: **Programme photo**, **Who it is for**, **Highlights (one per line)** |
+| Programme in development (e.g. Crossing the Faultline of Work) | Site pages → Programs → **Programme in development** (leave the title empty to hide it) |
+| Globe colours | Colors & fonts (or Homepage → Where we serve): globe background, highlighted countries, pins, selected country |
+| Countries on the globe, their programmes and partners | Locations; add **Country code for the globe** (ISO alpha-3, e.g. KEN) for countries outside the built-in list |
+| "What's new" heading, "All testimonials" link, intro-film placeholder title | Homepage → Next event / Featured stories / Intro video |
+| Menu items (What's New, Where We Serve) | Menus |
+| Section order, statistics, methods, beliefs, partners | Homepage, Site pages and Partners, as before |
+
+CMS update: restart Strapi after deploying. This adds the new fields (testimonial caption, programme audience and highlights, location country code). On first start it also creates the Frances, Olawale and Joash testimonials and sets Stella, Olawale, Abilash and Joash as the featured four. That update runs only once, so later changes made in the admin are kept.

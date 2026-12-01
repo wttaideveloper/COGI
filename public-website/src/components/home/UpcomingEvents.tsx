@@ -5,6 +5,7 @@ import { getEvents } from '@/api/events'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { siteImages } from '@/data/siteCopy'
 import { formatDate } from '@/lib/utils'
+import { useSiteConfig } from '@/contexts/SiteConfigContext'
 
 export function UpcomingEvents() {
   const { data: events = [], isLoading, isError } = useQuery({ queryKey: ['events'], queryFn: getEvents })
@@ -14,6 +15,7 @@ export function UpcomingEvents() {
   }).sort((a, b) => Number(b.featured) - Number(a.featured) || Date.parse(a.startDate) - Date.parse(b.startDate)).slice(0, 6)
   const track = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
+  const eventsTitle = useSiteConfig().copy.homepage.eventsTitle || 'Upcoming events'
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function UpcomingEvents() {
   if (isLoading || isError) return null
   if (!upcoming.length) return (
     <section id="upcoming-events" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16" aria-labelledby="upcoming-events-title">
-      <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">What’s new · Upcoming events</h2>
+      <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">{eventsTitle}</h2>
       <p className="mt-4 text-lg text-ink-muted">New event dates will be announced here. Check back for opportunities to learn, connect, and serve.</p>
       <Link to="/events" className="mt-5 inline-block font-semibold text-teal-deep underline">View event calendar</Link>
     </section>
@@ -38,7 +40,7 @@ export function UpcomingEvents() {
   return (
     <section id="upcoming-events" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-16" aria-labelledby="upcoming-events-title">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">What’s new · Upcoming events</h2>
+        <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">{eventsTitle}</h2>
         <Link to="/events" className="text-sm font-semibold underline">View calendar</Link>
       </div>
       <div

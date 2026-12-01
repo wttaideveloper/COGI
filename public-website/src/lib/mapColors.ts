@@ -1,8 +1,8 @@
 export const DEFAULT_MAP_COLORS = {
-  ocean: '#0B1016',
-  land: '#3A4A5C',
-  pin: '#5BA8E0',
-  active: '#2E7CB5',
+  ocean: '#F7FAFC',
+  land: '#F4B740',
+  pin: '#F4B740',
+  active: '#FF8A1F',
 }
 
 export function hexColor(value: string | undefined, fallback: string) {

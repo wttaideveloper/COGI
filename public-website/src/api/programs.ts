@@ -14,6 +14,16 @@ type StrapiProgram = {
   experiences?: ProgramExperience[] | null
   highlights?: string[]
   audience?: string
+  imageUrl?: string
+  featuredImage?: { url?: string; data?: { attributes?: { url?: string } } } | null
+}
+
+const STRAPI_URL = import.meta.env.VITE_STRAPI_URL || 'http://localhost:1337'
+
+function programImageUrl(raw: StrapiProgram) {
+  const path = raw.featuredImage?.url || raw.featuredImage?.data?.attributes?.url || raw.imageUrl || ''
+  if (!path) return undefined
+  return /^(https?:|data:|\/images\/)/.test(path) ? path : STRAPI_URL + path
 }
 
 function toProgram(raw: StrapiProgram): Program {
@@ -31,6 +41,7 @@ function toProgram(raw: StrapiProgram): Program {
     highlights: Array.isArray(raw.highlights) && raw.highlights.length ? raw.highlights : (fallback?.highlights ?? []),
     audience: raw.audience ?? fallback?.audience ?? '',
     order: raw.order ?? fallback?.order ?? 0,
+    imageUrl: programImageUrl(raw),
   }
 }
 

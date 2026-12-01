@@ -7,15 +7,14 @@ import { ButtonLink } from '@/components/ui/Button'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
 import { programImage } from '@/lib/programImages'
 
-/** Named in the review as the next programme area; no programme page exists yet. */
-const UPCOMING_PROGRAM = 'Crossing the Faultline of Work'
-
 export function ProgramsPage() {
   const { data: programs, isLoading } = useQuery({ queryKey: ['programs'], queryFn: getPrograms })
   const { copy } = useSiteConfig()
   const page = copy.programs
   const list = programs ?? []
-  const showUpcoming = !list.some(program => program.title.toLowerCase().includes('faultline'))
+  // A programme in development, edited under Website copy → Programs; leave the title empty to hide it.
+  const upcomingTitle = page.upcomingTitle?.trim() || ''
+  const showUpcoming = Boolean(upcomingTitle) && !list.some(program => program.title.toLowerCase() === upcomingTitle.toLowerCase())
 
   return (
     <>
@@ -30,14 +29,14 @@ export function ProgramsPage() {
               {list.map((program, index) => (
                 <a key={program.id} href={`#program-${program.slug}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{program.title}</a>
               ))}
-              {showUpcoming ? <a href="#program-upcoming"><span aria-hidden="true">{String(list.length + 1).padStart(2, '0')}</span>{UPCOMING_PROGRAM}</a> : null}
+              {showUpcoming ? <a href="#program-upcoming"><span aria-hidden="true">{String(list.length + 1).padStart(2, '0')}</span>{upcomingTitle}</a> : null}
             </nav>
 
             <div className="program-features">
               {list.map((program, index) => (
                 <article key={program.id} id={`program-${program.slug}`} className="program-feature">
                   <Link to={`/programs/${program.slug}`} className="program-feature-media" tabIndex={-1} aria-hidden="true">
-                    <img src={programImage(program.slug, index)} alt="" loading="lazy" />
+                    <img src={programImage(program.slug, index, program.imageUrl)} alt="" loading="lazy" />
                     <span className="program-feature-number">{String(index + 1).padStart(2, '0')}</span>
                   </Link>
                   <div className="program-feature-copy">
@@ -71,8 +70,8 @@ export function ProgramsPage() {
                   <span className="program-feature-number" aria-hidden="true">{String(list.length + 1).padStart(2, '0')}</span>
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent-ink">In development</p>
-                    <h2 className="program-feature-title">{UPCOMING_PROGRAM}</h2>
-                    <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-muted">Details of this programme will be shared soon. Register your interest to hear first.</p>
+                    <h2 className="program-feature-title">{upcomingTitle}</h2>
+                    {page.upcomingBody ? <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-muted">{page.upcomingBody}</p> : null}
                   </div>
                   <ButtonLink to="/get-involved" variant="outline">{page.expressInterest}</ButtonLink>
                 </article>

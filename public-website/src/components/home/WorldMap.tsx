@@ -64,8 +64,8 @@ async function buildCountryMask(locations: Location[]) {
   ctx.fillRect(0, 0, MASK_W, MASK_H)
   ctx.setTransform(MASK_W / 360, 0, 0, -MASK_H / 180, MASK_W / 2, MASK_H / 2)
   locations.forEach((loc, index) => {
-    const code = COUNTRY_CODES[loc.country]
-    if (!code) return
+    const code = (loc.isoCode || COUNTRY_CODES[loc.country] || '').trim().toUpperCase()
+    if (!/^[A-Z]{3}$/.test(code)) return
     ctx.fillStyle = `rgb(${(index + 1) * MASK_STEP},0,0)`
     doc.querySelectorAll(`g.country.${code} path`).forEach(path => {
       const d = path.getAttribute('d')
@@ -188,6 +188,9 @@ export function WorldMap({ locations, activeCountry, onSelect }: Props) {
     return () => { cancelled = true }
   }, [locations])
 
+  // Admin map colours: Served countries → land colour, Selected → active colour.
+  useEffect(() => { renderer.current?.setTints(palette.land, palette.active) }, [palette.land, palette.active])
+
   const activeIndex = selected ? locations.indexOf(selected) + 1 : -1
   const hoverIndex = hover ? hover.index + 1 : -1
   useEffect(() => { renderer.current?.setHighlight(hoverIndex, activeIndex) }, [hoverIndex, activeIndex])
@@ -266,7 +269,8 @@ export function WorldMap({ locations, activeCountry, onSelect }: Props) {
   }, [land, view])
 
   return (
-    <div className="globe-layout" data-open={Boolean(selected)} style={{ color: palette.ink }}>
+    <div className="globe-layout" data-open={Boolean(selected)}
+      style={{ color: palette.ink, ['--globe-bg' as string]: palette.ocean, ['--globe-pin' as string]: palette.pin, ['--globe-active' as string]: palette.active }}>
       <div className="globe-stage">
         <div className="earth-orb relative mx-auto aspect-square w-[min(88%,30rem)]">
           <canvas ref={canvas} width={720} height={720} aria-label="Rotating globe. Select a highlighted country to see its programmes and partners." tabIndex={0}

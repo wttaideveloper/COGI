@@ -28,13 +28,14 @@ function mapTestimonial(raw: Record<string, unknown>): Testimonial {
     ? String((program as { title?: string }).title || '')
     : String(program || '')
   const image = attrs.image as { url?: string; data?: { attributes?: { url?: string } } } | null | undefined
-  const imagePath = image?.url || image?.data?.attributes?.url
+  // Strapi media object, or a plain URL from the admin's local publishing snapshot.
+  const imagePath = image?.url || image?.data?.attributes?.url || (typeof attrs.imageUrl === 'string' ? attrs.imageUrl : '')
   return {
     id: String(raw.documentId ?? raw.id ?? ''),
     quote: stripHtml(attrs.quote),
     author: String(attrs.author || ''),
     caption: attrs.caption ? String(attrs.caption) : undefined,
-    photoUrl: imagePath ? (imagePath.startsWith('http') ? imagePath : STRAPI_URL + imagePath) : undefined,
+    photoUrl: imagePath ? (/^(https?:|data:|\/images\/)/.test(imagePath) ? imagePath : STRAPI_URL + imagePath) : undefined,
     role: attrs.authorTitle ? String(attrs.authorTitle) : undefined,
     country: attrs.country ? String(attrs.country) : undefined,
     program: programLabel || undefined,

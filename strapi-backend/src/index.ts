@@ -340,6 +340,61 @@ async function seedCollection(strapi: Core.Strapi, uid: string, data: Record<str
   }
 }
 
+/**
+ * One-time content update from the 30 Nov 2026 review: adds the supplied written
+ * testimonials and makes Stella, Olawale, Abilash and Joash the featured four.
+ * Runs once per database (a flag in the Strapi store), so later admin edits stand.
+ */
+const REVIEW_TESTIMONIALS = [
+  {
+    author: 'Dr. Olawale Franklin Igbekoyi',
+    caption: 'A Calling Renewed, A Mission to Share',
+    featured: true,
+    quote: '<p>The HEAL Seminar renewed my sense of calling as a physician and minister, deepening my understanding of the Church’s role in health, healing, and wholeness. It strengthened my conviction to bring healthcare and the Church closer together and inspired me to share this vision with fellow pastors and healthcare professionals.</p>',
+  },
+  {
+    author: 'Joash',
+    caption: 'Walking the Missional Journey',
+    featured: true,
+    quote: '<p>The Missional Health Course has changed the way I see my faith, my identity, and my calling as a healthcare professional. It helped me understand more deeply what it means to live by God’s grace and be a co-worker with Christ in bringing His Shalom into the world. Its lessons continue to shape my daily walk with God and how I practise healthcare, strengthening my desire to live out my faith and share this GOOD NEWS with others.</p>',
+  },
+  {
+    author: 'Frances Anne Catipay',
+    caption: 'Bridging the Church and Healthcare, Together in Christ',
+    featured: false,
+    quote: '<p>The HEAL Seminar gave me a renewed appreciation of what God can do through a healthcare community united in Christ. It helped me see more clearly how the Church can come alongside healthcare professionals, recognise their calling, and encourage them in their journey. As an emergency physician, I see many opportunities to share the Gospel with patients facing critical illness. I came away with a deeper conviction that the Church has a vital role in nurturing and supporting this ministry.</p>',
+  },
+];
+const FEATURED_AUTHORS = ['stella', 'olawale', 'abhilash', 'abilash', 'joash'];
+
+async function applyReviewNov30(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'review-2026-11-30' })) return;
+  try {
+    const docs: any = strapi.documents('api::testimonial.testimonial' as any);
+    const existing: any[] = (await docs.findMany({ status: 'draft' })) ?? [];
+    const has = (author: string) => existing.some((row) => String(row.author || '').toLowerCase() === author.toLowerCase());
+    for (const item of REVIEW_TESTIMONIALS) {
+      if (has(item.author)) continue;
+      const doc = await docs.create({ data: { ...item, mediaType: 'written' } });
+      if (doc?.documentId) await docs.publish({ documentId: doc.documentId });
+    }
+    // Only adjust testimonials that are already live, so unpublished drafts stay unpublished.
+    const live: any[] = (await docs.findMany({ status: 'published' })) ?? [];
+    for (const row of live) {
+      const name = String(row.author || '').toLowerCase();
+      const featured = FEATURED_AUTHORS.some((part) => name.includes(part));
+      if (Boolean(row.featured) === featured) continue;
+      await docs.update({ documentId: row.documentId, data: { featured } });
+      await docs.publish({ documentId: row.documentId });
+    }
+    await store.set({ key: 'review-2026-11-30', value: new Date().toISOString() });
+    strapi.log.info('Applied review content update (30 Nov 2026).');
+  } catch (error) {
+    strapi.log.warn(`Review content update failed: ${String(error)}`);
+  }
+}
+
 export default {
   register() {},
 
@@ -360,6 +415,7 @@ export default {
     });
     await seedCollection(strapi, 'api::program.program', SEED_PROGRAM);
     await seedCollection(strapi, 'api::news-article.news-article', SEED_NEWS_ARTICLE);
+    await applyReviewNov30(strapi);
 
     strapi.log.info('COGI public API permissions configured.');
   },

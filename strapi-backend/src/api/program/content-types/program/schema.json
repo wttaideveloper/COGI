@@ -28,6 +28,12 @@
     "body": {
       "type": "richtext"
     },
+    "audience": {
+      "type": "string"
+    },
+    "highlights": {
+      "type": "json"
+    },
     "area": {
       "type": "enumeration",
       "enum": [
@@ -49,12 +55,17 @@
     "featuredImage": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "gallery": {
       "type": "media",
       "multiple": true,
-      "allowedTypes": ["images", "videos"]
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
     },
     "order": {
       "type": "integer",

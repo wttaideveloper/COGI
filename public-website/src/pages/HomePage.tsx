@@ -200,7 +200,7 @@ export function HomePage() {
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/75 to-transparent px-6 pb-5 pt-16 text-white">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.2em]">Introduction film</p>
-                      <p className="mt-1 font-display text-2xl md:text-3xl">Our story, coming soon</p>
+                      <p className="mt-1 font-display text-2xl md:text-3xl">{copy.videoPlaceholderTitle || 'Our story, coming soon'}</p>
                     </div>                  </div>
                 </div>
                 <figcaption className="mt-4 text-center text-sm text-ink-muted">Preview image · Our introductory video will appear here.</figcaption>
@@ -267,7 +267,7 @@ export function HomePage() {
             {(programs || []).map((area, i) => (
               <article key={area.id} className="portfolio-card group">
                 <Link to={`/programs/${area.slug}`} aria-hidden="true" className="portfolio-card-media" tabIndex={-1}>
-                  <img src={programImage(area.slug, i)} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                  <img src={programImage(area.slug, i, area.imageUrl)} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
                 </Link>
                 <div className="flex flex-col justify-center p-6 md:p-8">
                   <h3 className="font-display text-2xl text-teal-deep group-hover:text-accent-ink md:text-3xl">{area.title}</h3>
@@ -302,7 +302,7 @@ export function HomePage() {
           {homepageTestimonials(testimonials ?? []).length ? (
             <>
               <TestimonialThumbnails items={homepageTestimonials(testimonials ?? [])} />
-              <p className="mt-6 text-center"><Link to="/resources/testimonials" className="text-sm font-bold uppercase tracking-[0.16em] text-accent-ink hover:text-teal-deep">All testimonials →</Link></p>
+              <p className="mt-6 text-center"><Link to="/resources/testimonials" className="text-sm font-bold uppercase tracking-[0.16em] text-accent-ink hover:text-teal-deep">{copy.allTestimonialsLabel || 'All testimonials'} →</Link></p>
             </>
           ) : <StoryCarousel stories={featuredStories} />}
         </div>

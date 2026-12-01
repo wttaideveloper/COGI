@@ -16,6 +16,10 @@
       "type": "string",
       "required": true
     },
+    "isoCode": {
+      "type": "string",
+      "maxLength": 3
+    },
     "slug": {
       "type": "uid",
       "targetField": "country"

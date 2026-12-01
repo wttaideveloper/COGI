@@ -874,6 +874,9 @@ export default function HomepageManagerPage() {
                 <Field label="Description">
                   <textarea className="admin-input min-h-24" value={copyHome.videoDescription} onChange={(e) => patchCopy('videoDescription', e.target.value)} />
                 </Field>
+                <Field label="Placeholder title (shown until a video file is added)">
+                  <input className="admin-input" value={copyHome.videoPlaceholderTitle ?? ''} onChange={(e) => patchCopy('videoPlaceholderTitle', e.target.value)} placeholder="Our story, coming soon" />
+                </Field>
                 <MediaUpload
                   kind="image"
                   label="Thumbnail photo"
@@ -1046,9 +1049,13 @@ export default function HomepageManagerPage() {
                   <input className="admin-input" value={copyHome.readStoriesCta} onChange={(e) => patchCopy('readStoriesCta', e.target.value)} />
                 </Field>
               </div>
+              <Field label="All testimonials link">
+                <input className="admin-input" value={copyHome.allTestimonialsLabel ?? ''} onChange={(e) => patchCopy('allTestimonialsLabel', e.target.value)} placeholder="All testimonials" />
+              </Field>
               <div className="hp-note">
-                Choose which stories appear in the Stories module.
+                This section shows up to four testimonials marked <strong>Featured</strong>, each with photo, name, caption and a Read more link to the Testimonials page. If none are featured, it shows stories instead.
                 <div className="hp-note-actions">
+                  <Link className="btn-secondary" to="/testimonials">Edit testimonials</Link>
                   <Link className="btn-secondary" to="/stories">Edit stories</Link>
                 </div>
               </div>
@@ -1067,9 +1074,14 @@ export default function HomepageManagerPage() {
           ) : null}
 
           {activeTab === 'events' ? (
-            <div className="hp-note">
-              This block shows the next featured event from the Events module.
-              <div className="hp-note-actions"><Link className="btn-secondary" to="/events">Edit events</Link></div>
+            <div className="hp-fields">
+              <Field label="Section title">
+                <input className="admin-input" value={copyHome.eventsTitle ?? ''} onChange={(e) => patchCopy('eventsTitle', e.target.value)} placeholder="What’s new · Upcoming events" />
+              </Field>
+              <div className="hp-note">
+                This block shows upcoming events from the Events module. The header menu's “What's New” item links here.
+                <div className="hp-note-actions"><Link className="btn-secondary" to="/events">Edit events</Link></div>
+              </div>
             </div>
           ) : null}
           {(['newsletter', 'testimonials'].includes(activeTab)) ? (

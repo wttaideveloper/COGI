@@ -70,6 +70,12 @@ export type SiteCopy = {
     storiesSubtitle: string
     watchStoriesCta: string
     readStoriesCta: string
+    /** Link under the homepage testimonial thumbnails. */
+    allTestimonialsLabel?: string
+    /** Heading of the homepage upcoming-events section. */
+    eventsTitle?: string
+    /** Shown on the introduction-film placeholder until a video is added. */
+    videoPlaceholderTitle?: string
     impactTitle: string
     impactIntro: string
     faithTitle: string
@@ -127,7 +133,7 @@ export type SiteCopy = {
     cards: CopyBlock[]
   }
   contact: PageHeroCopy & { email: string; phone: string; office: string; submitLabel: string; formTitle: string; infoTitle: string; socialTitle: string; mapNote: string }
-  programs: PageHeroCopy & { learnMore: string; expressInterest: string }
+  programs: PageHeroCopy & { learnMore: string; expressInterest: string; upcomingTitle?: string; upcomingBody?: string }
   events: PageHeroCopy & { featuredLabel: string; detailsLabel: string }
   board: PageHeroCopy & {
     members: Array<{ id: string; name: string; title: string; country: string; bio: string; imageUrl?: string }>
@@ -177,6 +183,9 @@ export const defaultSiteCopy: SiteCopy = {
     "storiesSubtitle": "Featured video and written stories from healthcare professionals on the front lines.",
     "watchStoriesCta": "Watch stories",
     "readStoriesCta": "Read stories",
+    "allTestimonialsLabel": "All testimonials",
+    "eventsTitle": "What’s new · Upcoming events",
+    "videoPlaceholderTitle": "Our story, coming soon",
     "impactTitle": "Our impact",
     "impactIntro": "Through communities of learning, mentoring, and mission, Companions of Grace is witnessing healthcare professionals, churches, and communities being transformed across nations. Every story reflects God's ongoing work of renewal through faithful healthcare witness.",
     "faithTitle": "Our beliefs",
@@ -400,7 +409,9 @@ export const defaultSiteCopy: SiteCopy = {
     "heroSubtitle": "Four ministry areas equipping healthcare professionals for Kingdom engagement",
     "imageUrl": "/images/cogi-train.jpg",
     "learnMore": "Learn more",
-    "expressInterest": "Express interest"
+    "expressInterest": "Express interest",
+    "upcomingTitle": "Crossing the Faultline of Work",
+    "upcomingBody": "Details of this programme will be shared soon. Register your interest to hear first."
   },
   "events": {
     "featuredLabel": "Featured",

@@ -151,6 +151,17 @@ export function createEarthRenderer(canvas: HTMLCanvasElement) {
       upload(1, maskTexture, mask)
       draw()
     },
+    /** Admin map colours: served-country tint and selected-country tint, as #RRGGBB. */
+    setTints(served: string, active: string) {
+      const rgb = (hex: string) => {
+        const n = parseInt(hex.replace('#', '').slice(0, 6), 16)
+        return Number.isNaN(n) ? null : [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]
+      }
+      const a = rgb(served), b = rgb(active)
+      if (a) gl.uniform3f(servedTint, a[0], a[1], a[2])
+      if (b) gl.uniform3f(activeTint, b[0], b[1], b[2])
+      draw()
+    },
     setHighlight(hover: number, active: number) {
       gl.uniform1f(hoverId, hover)
       gl.uniform1f(activeId, active)

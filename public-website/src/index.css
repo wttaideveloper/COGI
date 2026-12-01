@@ -746,18 +746,18 @@ body:has(.home-hero-light) header[data-home-cover="true"] .site-header-logo[src$
 .globe-layout {
   display: grid; gap: 1.5rem; align-items: center; overflow: hidden;
   border: 1px solid #dbe5ec; border-radius: 1.5rem; padding: clamp(1rem, 3vw, 2rem);
-  background: radial-gradient(circle at 32% 45%, #dcebf6 0%, #eef5fa 38%, #f8fbfd 70%);
+  background: radial-gradient(circle at 32% 45%, color-mix(in srgb, var(--globe-bg, #f8fbfd) 80%, #8cc8f0) 0%, color-mix(in srgb, var(--globe-bg, #f8fbfd) 92%, #8cc8f0) 38%, var(--globe-bg, #f8fbfd) 70%);
 }
 @media (min-width: 900px) { .globe-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
 .earth-orb { filter: drop-shadow(0 0 1.4rem #6fb4e88c) drop-shadow(0 1.6rem 2.2rem #0f2a4440); }
 .earth-orb::before { content: ''; position: absolute; inset: -4%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, #8cc8f066 58%, transparent 71%); }
 .globe-pin { position: absolute; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; translate: -50% -50%; border-radius: 999px; }
-.globe-pin > span { width: .7rem; height: .7rem; border: 2px solid white; border-radius: 999px; background: #f4b740; box-shadow: 0 0 0 0 #f4b74099, 0 1px 3px #0006; }
-.globe-pin[data-active="true"] > span { width: .95rem; height: .95rem; background: #ff8a1f; }
+.globe-pin > span { width: .7rem; height: .7rem; border: 2px solid white; border-radius: 999px; background: var(--globe-pin, #f4b740); box-shadow: 0 0 0 0 color-mix(in srgb, var(--globe-pin, #f4b740) 60%, transparent), 0 1px 3px #0006; }
+.globe-pin[data-active="true"] > span { width: .95rem; height: .95rem; background: var(--globe-active, #ff8a1f); }
 @media (prefers-reduced-motion: no-preference) {
   .globe-pin > span { animation: globe-pulse 2.6s ease-out infinite; }
 }
-@keyframes globe-pulse { 70%, 100% { box-shadow: 0 0 0 .7rem #f4b74700, 0 1px 3px #0006; } }
+@keyframes globe-pulse { 70%, 100% { box-shadow: 0 0 0 .7rem transparent, 0 1px 3px #0006; } }
 .globe-tooltip {
   position: absolute; z-index: 2; pointer-events: none; translate: -50% calc(-100% - .9rem);
   display: grid; padding: .45rem .75rem; border-radius: .6rem; background: #0f2233ee; color: white;

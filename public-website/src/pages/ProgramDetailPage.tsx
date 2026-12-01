@@ -37,7 +37,7 @@ export function ProgramDetailPage() {
       <SEO title={program.title} description={program.summary} path={`/programs/${program.slug}`} />
 
       <header className="program-hero">
-        <img src={programImage(program.slug, Math.max(0, position))} alt="" className="program-hero-image" />
+        <img src={programImage(program.slug, Math.max(0, position), program.imageUrl)} alt="" className="program-hero-image" />
         <div className="program-hero-inner">
           <Link to="/programs" className="program-hero-back">← All programmes</Link>
           {position >= 0 ? <p className="program-hero-kicker">Programme {String(position + 1).padStart(2, '0')}</p> : null}
@@ -93,7 +93,7 @@ export function ProgramDetailPage() {
               {others.map(item => (
                 <li key={item.id}>
                   <Link to={`/programs/${item.slug}`} className="program-other">
-                    <img src={programImage(item.slug, all.indexOf(item))} alt="" loading="lazy" />
+                    <img src={programImage(item.slug, all.indexOf(item), item.imageUrl)} alt="" loading="lazy" />
                     <span>{item.title} →</span>
                   </Link>
                 </li>

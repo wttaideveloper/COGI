@@ -109,6 +109,8 @@ export interface Program {
   highlights: string[]
   audience: string
   order: number
+  /** Photograph uploaded in the admin; falls back to the built-in programme photo. */
+  imageUrl?: string
 }
 
 export interface TimelineMilestone {
@@ -212,6 +214,8 @@ export interface Location {
   partners?: string[]
   lat?: number
   lng?: number
+  /** ISO 3166-1 alpha-3 code (e.g. KEN) used to outline the country on the globe. */
+  isoCode?: string
 }
 
 export interface FAQ {

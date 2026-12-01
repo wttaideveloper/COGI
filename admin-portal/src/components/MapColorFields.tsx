@@ -8,30 +8,9 @@ export type MapColors = {
 }
 
 export const MAP_COLOR_PRESETS: Array<{ name: string; hint: string } & MapColors> = [
-  {
-    name: 'Dark ocean',
-    hint: 'Navy map, blue pins',
-    mapOceanColor: '#0B1016',
-    mapLandColor: '#3A4A5C',
-    mapPinColor: '#5BA8E0',
-    mapActiveColor: '#2E7CB5',
-  },
-  {
-    name: 'Light paper',
-    hint: 'White map, slate pins',
-    mapOceanColor: '#FFFFFF',
-    mapLandColor: '#D7E4EE',
-    mapPinColor: '#5B8FB5',
-    mapActiveColor: '#4A7FA3',
-  },
-  {
-    name: 'Soft teal',
-    hint: 'Mist ocean, gold selected',
-    mapOceanColor: '#F4F8F6',
-    mapLandColor: '#C5D8D0',
-    mapPinColor: '#3D7EAD',
-    mapActiveColor: '#C4A574',
-  },
+  { name: 'Warm gold', hint: 'Light panel, gold countries', mapOceanColor: '#F7FAFC', mapLandColor: '#F4B740', mapPinColor: '#F4B740', mapActiveColor: '#FF8A1F' },
+  { name: 'Sky blue', hint: 'Mist panel, blue countries', mapOceanColor: '#EEF5FA', mapLandColor: '#5BA8E0', mapPinColor: '#4EA8DE', mapActiveColor: '#1677B8' },
+  { name: 'Night', hint: 'Navy panel, gold countries', mapOceanColor: '#0F1F2E', mapLandColor: '#F4B740', mapPinColor: '#F4B740', mapActiveColor: '#FF8A1F' },
 ]
 
 const PREVIEW_PINS = [
@@ -64,10 +43,10 @@ export function MapColorFields({
   colors: MapColors
   onChange: (next: MapColors) => void
 }) {
-  const ocean = safeHex(colors.mapOceanColor, '#0B1016')
-  const land = safeHex(colors.mapLandColor, '#3A4A5C')
-  const pin = safeHex(colors.mapPinColor, '#5BA8E0')
-  const active = safeHex(colors.mapActiveColor, '#2E7CB5')
+  const ocean = safeHex(colors.mapOceanColor, '#F7FAFC')
+  const land = safeHex(colors.mapLandColor, '#F4B740')
+  const pin = safeHex(colors.mapPinColor, '#F4B740')
+  const active = safeHex(colors.mapActiveColor, '#FF8A1F')
   const mapMask = `${import.meta.env.BASE_URL}images/world-equirectangular.svg`
   const mask = {
     WebkitMaskImage: `url(${mapMask})`,
@@ -96,7 +75,7 @@ export function MapColorFields({
           />
         ))}
       </div>
-      <p className="hp-hint">These colors update the public homepage map after you publish live.</p>
+      <p className="hp-hint">These colours update the homepage globe after you publish live: the panel behind the globe, the countries COGI serves, their pins, and the selected country.</p>
       <div className="hp-map-presets" role="group" aria-label="Map color presets">
         {MAP_COLOR_PRESETS.map((preset) => {
           const on =
@@ -131,25 +110,25 @@ export function MapColorFields({
         })}
       </div>
       <div className="hp-grid-2">
-        <Field label="Ocean color">
+        <Field label="Globe background">
           <div className="hp-color">
             <input type="color" value={ocean} onChange={(e) => patch('mapOceanColor', e.target.value)} />
             <input className="admin-input" value={colors.mapOceanColor || ocean} onChange={(e) => patch('mapOceanColor', e.target.value)} />
           </div>
         </Field>
-        <Field label="Land color">
+        <Field label="Highlighted countries">
           <div className="hp-color">
             <input type="color" value={land} onChange={(e) => patch('mapLandColor', e.target.value)} />
             <input className="admin-input" value={colors.mapLandColor || land} onChange={(e) => patch('mapLandColor', e.target.value)} />
           </div>
         </Field>
-        <Field label="Pin color">
+        <Field label="Country pins">
           <div className="hp-color">
             <input type="color" value={pin} onChange={(e) => patch('mapPinColor', e.target.value)} />
             <input className="admin-input" value={colors.mapPinColor || pin} onChange={(e) => patch('mapPinColor', e.target.value)} />
           </div>
         </Field>
-        <Field label="Selected pin color">
+        <Field label="Selected country">
           <div className="hp-color">
             <input type="color" value={active} onChange={(e) => patch('mapActiveColor', e.target.value)} />
             <input className="admin-input" value={colors.mapActiveColor || active} onChange={(e) => patch('mapActiveColor', e.target.value)} />

@@ -9,6 +9,6 @@ const bySlug: Record<string, string> = {
 const rotation = [siteImages.historicGathering, siteImages.clinic, siteImages.careHands, siteImages.hope, siteImages.enable]
 
 /** One photograph per programme, shared by the homepage, Programs page and programme pages. */
-export function programImage(slug: string, index = 0) {
-  return bySlug[slug] || rotation[index % rotation.length]
+export function programImage(slug: string, index = 0, uploaded?: string) {
+  return uploaded || bySlug[slug] || rotation[index % rotation.length]
 }

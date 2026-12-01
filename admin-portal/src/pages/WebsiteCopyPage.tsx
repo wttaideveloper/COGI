@@ -468,6 +468,14 @@ export default function WebsiteCopyPage() {
                     <Field label="Express interest" hint="Shown on every program card. Opens Get Involved (/get-involved).">
                       <TextInput value={copy.programs.expressInterest} onChange={(v) => patch('programs', { ...copy.programs, expressInterest: v })} placeholder="Express interest" />
                     </Field>
+                  </Card>
+                  <Card title="Programme in development">
+                    <Field label="Title" hint="Shown as the last entry on the Programs page, marked “In development”. Leave empty to hide it. It disappears automatically once a published programme has the same title.">
+                      <TextInput value={copy.programs.upcomingTitle ?? ''} onChange={(v) => patch('programs', { ...copy.programs, upcomingTitle: v })} placeholder="Crossing the Faultline of Work" />
+                    </Field>
+                    <Field label="Short description">
+                      <TextInput value={copy.programs.upcomingBody ?? ''} onChange={(v) => patch('programs', { ...copy.programs, upcomingBody: v })} placeholder="Details of this programme will be shared soon." />
+                    </Field>
                     <p className="hp-hint">The public site has four programs. Edit each program’s title, summary, and experiences under Website content → Programs. Button wording above is shared by all cards.</p>
                     <ul className="space-y-2 text-sm text-slate-700">
                       <li><strong>Kingdom of God Studies &amp; Seminars</strong> — Learn more → /programs/kingdom-of-god</li>
