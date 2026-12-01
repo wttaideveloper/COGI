@@ -11,14 +11,16 @@ type FocusCarouselProps<T> = {
   itemLabel: (item: T) => string
   getKey: (item: T) => string
   /** Renders the slide's single link; `tabIndex` and `onFocus` must be passed through to it. */
-  renderSlide: (item: T, link: { tabIndex?: number; onFocus: () => void }) => ReactNode
+  renderSlide: (item: T, link: { tabIndex?: number; onFocus: () => void }, itemIndex: number) => ReactNode
+  /** 'coverflow' turns the neighbouring cards away in 3D as the track moves. */
+  variant?: 'flat' | 'coverflow'
 }
 
 /**
  * Centred, looping track. The list is rendered three times so the track can keep
  * moving in one direction; after each move past the middle copy it silently re-centres.
  */
-export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, renderSlide }: FocusCarouselProps<T>) {
+export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, renderSlide, variant = 'flat' }: FocusCarouselProps<T>) {
   const reduced = useReducedMotion()
   const count = stories.length
   const loop = count > 1
@@ -62,7 +64,7 @@ export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, ren
 
   return (
     <div
-      className="story-carousel"
+      className={variant === 'coverflow' ? 'story-carousel story-carousel--coverflow' : 'story-carousel'}
       role="region"
       aria-label={label}
       aria-roledescription="carousel"
@@ -91,11 +93,14 @@ export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, ren
           {slides.map((story, index) => {
             const isActive = index === position
             const isClone = loop && (index < count || index >= count * 2)
+            const offset = Math.max(-3, Math.min(3, index - position))
             return (
               <article
                 key={`${getKey(story)}-${index}`}
                 className="story-slide"
                 data-active={isActive}
+                data-side={offset < 0 ? 'before' : offset > 0 ? 'after' : undefined}
+                style={{ ['--offset' as string]: offset }}
                 aria-hidden={isClone || undefined}
                 aria-roledescription="slide"
                 aria-label={isClone ? undefined : `${(index % count) + 1} of ${count}: ${itemLabel(story)}`}
@@ -106,7 +111,7 @@ export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, ren
                   go(index)
                 }}
               >
-                {renderSlide(story, { tabIndex: isClone ? -1 : undefined, onFocus: () => { if (!isActive) go(index) } })}
+                {renderSlide(story, { tabIndex: isClone ? -1 : undefined, onFocus: () => { if (!isActive) go(index) } }, count ? index % count : index)}
               </article>
             )
           })}

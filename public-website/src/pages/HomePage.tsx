@@ -243,10 +243,12 @@ export function HomePage() {
       </section>
         )
         if (section.id === 'impact') return (
-      <section key="impact" className="home-impact border-y border-mist-dark bg-white py-20 text-ink">
-        <div className="mx-auto max-w-6xl px-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{copy.impactTitle}</p>
-          <p className="mx-auto mt-5 max-w-3xl text-lg text-ink-muted">{copy.impactIntro}</p>
+      <section key="impact" className="home-impact impact-clean" aria-labelledby="impact-title">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="impact-head">
+            <h2 id="impact-title" className="impact-title">{copy.impactTitle}</h2>
+            {copy.impactIntro ? <p className="impact-intro">{copy.impactIntro}</p> : null}
+          </div>
           <dl className="impact-stats">
             {impactStats.map((stat) => (
               <div key={stat.id} className="impact-stat">
