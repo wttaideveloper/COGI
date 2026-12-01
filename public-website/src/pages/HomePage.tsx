@@ -3,7 +3,7 @@ import { UpcomingEvents } from '@/components/home/UpcomingEvents'
 import { HeroBackground } from '@/components/home/HeroBackground'
 import { getPrograms } from '@/api/programs'
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
 import { getHomepage } from '@/api/homepage'
@@ -19,17 +19,20 @@ import { useSiteConfig } from '@/contexts/SiteConfigContext'
 import { WhereWeServeSection } from '@/components/home/WhereWeServeSection'
 import { CustomHomeSection, SplitBand, isCustomHomeSection, isSplitHomeSection } from '@/components/home/CustomSection'
 import { TestimonialCarousel } from '@/components/home/TestimonialCarousel'
+import { TestimonialThumbnails } from '@/components/home/TestimonialThumbnails'
+import { homepageTestimonials } from '@/api/testimonials'
 import { siteImages } from '@/data/siteCopy'
 import { MediaPreview } from '@/components/ui/MediaPreview'
+import { programImage } from '@/lib/programImages'
 
 const methodImages = [siteImages.enable, siteImages.train, siteImages.support]
-const portfolioImages = [siteImages.historicGathering, siteImages.clinic, siteImages.careHands, siteImages.hope]
 
 export function HomePage() {
 
   const reduced = useReducedMotion()
   const site = useSiteConfig()
   const [searchParams] = useSearchParams()
+  const { hash } = useLocation()
   const { data: homepage, isLoading, isError, refetch } = useQuery({ queryKey: ['homepage'], queryFn: getHomepage })
   const { data: programs } = useQuery({ queryKey: ['programs'], queryFn: getPrograms })
   const { data: stories } = useQuery({ queryKey: ['stories'], queryFn: getStories })
@@ -44,12 +47,13 @@ export function HomePage() {
 
   useEffect(() => {
     if (isLoading) return
-    if (window.location.hash !== '#map' && !locationParam) return
-    const node = document.getElementById('map')
+    const target = locationParam ? 'map' : hash.slice(1)
+    if (!target) return
+    const node = document.getElementById(target)
     if (!node) return
     const timer = window.setTimeout(() => node.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
     return () => window.clearTimeout(timer)
-  }, [isLoading, locationParam, locations])
+  }, [isLoading, locationParam, locations, hash])
 
   if (isLoading) {
     return (
@@ -76,7 +80,9 @@ export function HomePage() {
   const missionTitle = site.homepage.missionTitle || homepage.mission.title
   const missionStatement = site.homepage.missionStatement || homepage.mission.statement
   const missionScripture = site.homepage.missionScripture || homepage.mission.scripture
-  const impactStats = site.homepage.impactStats?.length ? site.homepage.impactStats : homepage.impactStats
+  const heroVideo = site.homepage.heroVideoUrl || ''
+  const placeholderClip = /\.(mp4|webm)$/i.test(heroVideo) ? heroVideo : ''
+  const impactStats =site.homepage.impactStats?.length ? site.homepage.impactStats : homepage.impactStats
   const orderedSections = [...(site.homepage.sections?.length ? site.homepage.sections : [
     { id: 'hero', label: 'Hero', enabled: true, order: 1, summary: '' },
     { id: 'newsletterBanner', label: 'Gold banner', enabled: true, order: 2, summary: '' },
@@ -115,7 +121,7 @@ export function HomePage() {
           )
         }
         if (section.id === 'hero') return (
-      <section key="hero" className="home-scroll-scene" data-entrance={'animation' in section ? section.animation : undefined} aria-label="Welcome">
+      <section key="hero" className="home-scroll-scene home-hero-light" data-entrance={'animation' in section ? section.animation : undefined} aria-label="Welcome">
         <div className="home-scroll-stage">
         <div className="home-scene-backdrop" aria-hidden="true" />
           <div className="hero-cover-media">
@@ -125,7 +131,7 @@ export function HomePage() {
           <div className="home-scroll-copy">
           <div>
             <h1
-              className="max-w-5xl font-display font-bold leading-[0.95] tracking-wide text-white"
+              className="max-w-5xl font-display font-bold leading-[0.95] tracking-wide text-[#16324a]"
               style={{
                 fontSize: `clamp(2.9rem, 6.5vw, ${heroHeadlineSize}px)`,
                 textTransform: heroHeadlineCase === 'lowercase' ? 'lowercase' : heroHeadlineCase === 'as-typed' ? 'none' : 'uppercase',
@@ -133,13 +139,13 @@ export function HomePage() {
             >
               {heroHeadline}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 md:text-xl">{heroIntro}</p>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#2f4659] md:text-xl">{heroIntro}</p>
             <div className="pointer-events-auto mt-8 flex w-fit flex-wrap items-center gap-6">
               <ButtonLink to={primaryCtaHref} size="lg" className="rounded-sm uppercase tracking-[0.22em]">
                 {primaryCtaLabel}
               </ButtonLink>
               {copy.secondaryCtaLabel ? (
-                <Link to={copy.secondaryCtaHref} className="text-sm font-bold uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline">
+                <Link to={copy.secondaryCtaHref} className="text-sm font-bold uppercase tracking-[0.18em] text-[#16324a] underline-offset-4 hover:underline">
                   {copy.secondaryCtaLabel}
                 </Link>
               ) : null}
@@ -182,12 +188,20 @@ export function HomePage() {
             <SectionHeading title={copy.videoTitle} subtitle={copy.videoDescription} />
             {copy.videoUrl ? <MediaPreview video src={copy.videoUrl} poster={copy.videoImageUrl || siteImages.videoThumb} alt={copy.videoTitle} className="aspect-video w-full" /> : (
               <figure>
-                <div className="relative overflow-hidden rounded-2xl bg-mist">
-                  <img src={copy.videoImageUrl || siteImages.videoThumb} alt="A COGI training session" className="aspect-video w-full object-cover" loading="lazy" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pb-6 pt-16 text-white">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em]">Introduction film</p>
-                    <p className="mt-2 font-display text-2xl md:text-3xl">Our story, coming soon</p>
-                  </div>
+                <div className="intro-video-placeholder relative overflow-hidden rounded-2xl bg-mist shadow-lg">
+                  {placeholderClip ? (
+                    <video src={`${placeholderClip}#t=6`} poster={copy.videoImageUrl || siteImages.videoThumb} preload="metadata" muted playsInline aria-label="Still from our stock footage, standing in for the introductory film" className="aspect-video w-full object-cover" />
+                  ) : (
+                    <img src={copy.videoImageUrl || siteImages.videoThumb} alt="A COGI training session" className="aspect-video w-full object-cover" loading="lazy" />
+                  )}
+                  <span className="intro-video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/75 to-transparent px-6 pb-5 pt-16 text-white">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em]">Introduction film</p>
+                      <p className="mt-1 font-display text-2xl md:text-3xl">Our story, coming soon</p>
+                    </div>                  </div>
                 </div>
                 <figcaption className="mt-4 text-center text-sm text-ink-muted">Preview image · Our introductory video will appear here.</figcaption>
               </figure>
@@ -212,18 +226,19 @@ export function HomePage() {
           <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl font-semibold text-teal-deep md:text-5xl">
             {copy.methodsSubtitle}
           </h2>
-          <div className="method-path mt-14 grid gap-8 md:grid-cols-3">
+          <ol className="method-path mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {(copy.methods || homepage.methods).map((method, i) => (
-              <div key={method.id} className="method-step overflow-hidden rounded-xl border border-mist-dark bg-white">
-                <MediaPreview src={method.imageUrl ?? methodImages[i] ?? siteImages.missionField} alt={method.title} className="h-52 w-full object-cover" />
-                <div className="p-6">
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-accent-ink">{method.title}</p>
-                  {method.subtitle && <h3 className="mt-2 font-display text-3xl text-teal-deep">{method.subtitle}</h3>}
+              <li key={method.id} className="method-step flex flex-col overflow-hidden rounded-xl border border-mist-dark bg-white">
+                <MediaPreview src={method.imageUrl ?? methodImages[i] ?? siteImages.missionField} alt={method.title} className="aspect-[4/3] w-full object-cover" />
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="method-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-teal-deep">{method.title}</h3>
+                  {method.subtitle && <p className="mt-1 text-sm font-semibold text-accent-ink">{method.subtitle}</p>}
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{method.description}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
         )
@@ -232,14 +247,14 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{copy.impactTitle}</p>
           <p className="mx-auto mt-5 max-w-3xl text-lg text-ink-muted">{copy.impactIntro}</p>
-          <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3">
+          <dl className="impact-stats">
             {impactStats.map((stat) => (
-              <div key={stat.id}>
-                <p className="font-display text-5xl font-bold text-accent-ink md:text-6xl">{stat.value}</p>
-                <p className="mt-3 text-xs font-bold uppercase leading-snug tracking-[0.16em] text-teal-deep">{stat.label}</p>
+              <div key={stat.id} className="impact-stat">
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
         )
@@ -250,12 +265,14 @@ export function HomePage() {
           <SectionHeading title={copy.portfolioTitle} subtitle={copy.portfolioSubtitle} />
           <div className="portfolio-grid">
             {(programs || []).map((area, i) => (
-              <article key={area.id} className="group overflow-hidden rounded-xl border border-mist-dark bg-white">
-                <Link to={`/programs/${area.slug}`} aria-label={area.title}><img src={portfolioImages[i] || siteImages.clinic} alt="" className="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105" /></Link>
-                <div className="p-6">
-                  <h3 className="font-display text-3xl text-teal-deep group-hover:text-accent-ink">{area.title}</h3>
-
-                  <Link to={`/programs/${area.slug}`} className="mt-4 inline-block text-xs font-bold uppercase tracking-[0.18em] text-accent-ink">Learn more</Link>
+              <article key={area.id} className="portfolio-card group">
+                <Link to={`/programs/${area.slug}`} aria-hidden="true" className="portfolio-card-media" tabIndex={-1}>
+                  <img src={programImage(area.slug, i)} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                </Link>
+                <div className="flex flex-col justify-center p-6 md:p-8">
+                  <h3 className="font-display text-2xl text-teal-deep group-hover:text-accent-ink md:text-3xl">{area.title}</h3>
+                  {area.summary ? <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">{area.summary}</p> : null}
+                  <Link to={`/programs/${area.slug}`} className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.18em] text-accent-ink">Learn more<span className="sr-only"> about {area.title}</span></Link>
                 </div>
               </article>
             ))}
@@ -282,7 +299,12 @@ export function HomePage() {
             <ButtonLink to="/resources/stories?type=video" className="rounded-sm uppercase tracking-[0.2em]">{copy.watchStoriesCta}</ButtonLink>
             <ButtonLink to="/resources/stories?type=written" variant="outline" className="rounded-sm uppercase tracking-[0.2em]">{copy.readStoriesCta}</ButtonLink>
           </div>
-          <StoryCarousel stories={featuredStories} />
+          {homepageTestimonials(testimonials ?? []).length ? (
+            <>
+              <TestimonialThumbnails items={homepageTestimonials(testimonials ?? [])} />
+              <p className="mt-6 text-center"><Link to="/resources/testimonials" className="text-sm font-bold uppercase tracking-[0.16em] text-accent-ink hover:text-teal-deep">All testimonials →</Link></p>
+            </>
+          ) : <StoryCarousel stories={featuredStories} />}
         </div>
       </section>
         )

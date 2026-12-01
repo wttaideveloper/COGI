@@ -10,7 +10,7 @@ export function PhotoHero({ title, subtitle, imageUrl }: PhotoHeroProps) {
             <h1 id="page-heading">{title}</h1>
             {subtitle && <p>{subtitle}</p>}
           </div>
-          <MediaPreview src={imageUrl || '/images/cogi-gathering.png'} alt={title} className="about-hero-photo" />
+          <MediaPreview src={imageUrl || '/images/cogi-gathering.jpg'} alt={title} className="about-hero-photo" />
         </div>
       </section>
   )

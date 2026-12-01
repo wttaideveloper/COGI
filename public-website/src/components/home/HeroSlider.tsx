@@ -56,7 +56,7 @@ export function HeroSlider({ slides, intervalMs = 6000, className, objectPositio
           aria-hidden={index !== active}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-black/10" />
+      <div className="hero-video-shade absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-black/10" />
       {valid[active] && <MediaPreview overlay src={valid[active].imageUrl} alt={valid[active].alt || "Hero photograph"} className="absolute inset-0" />}
       {children}
       {showControls && valid.length > 1 ? (

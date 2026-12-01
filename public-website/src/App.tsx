@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HelmetProvider } from 'react-helmet-async'
 import { SiteConfigProvider } from '@/contexts/SiteConfigContext'
@@ -57,6 +57,7 @@ export default function App() {
               <Route path="about/partners" element={<PartnersPage />} />
               <Route path="programs" element={<ProgramsPage />} />
               <Route path="programs/:slug" element={<ProgramDetailPage />} />
+              <Route path="care-giver-program" element={<Navigate to="/programs/care-for-the-caregiver" replace />} />
               <Route path="resources" element={<ResourcesPage />} />
               <Route path="resources/stories" element={<StoriesPage />} />
               <Route path="resources/stories/:slug" element={<StoryDetailPage />} />

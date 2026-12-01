@@ -389,7 +389,7 @@ export const fallbackStories: Story[] = [
     "country": "Kenya",
     "program": "Missional Healthcare Courses",
     "featured": true,
-    "imageUrl": "/images/cogi-kenya.png",
+    "imageUrl": "/images/cogi-kenya.jpg",
     "videoUrl": "/videos/kenya-story.mp4",
     "content": "Through communities of learning, mentoring, and mission, healthcare professionals in Kenya are being equipped to think, live, and work missionally."
   },
@@ -402,7 +402,7 @@ export const fallbackStories: Story[] = [
     "country": "India",
     "program": "Discover the Kingdom of God",
     "featured": true,
-    "imageUrl": "/images/cogi-india.png",
+    "imageUrl": "/images/cogi-india.jpg",
     "videoUrl": "/videos/india-story.mp4",
     "content": "What began as God knitting hearts together among healthcare leaders has become a growing fellowship. In India, Kingdom of God seminars help professionals develop a perspective that shapes life, vocation, and service."
   },
@@ -416,7 +416,7 @@ export const fallbackStories: Story[] = [
     "country": "Singapore",
     "program": "Care for the Caregiver",
     "featured": true,
-    "imageUrl": "/images/cogi-support.png"
+    "imageUrl": "/images/cogi-support.jpg"
   },
   {
     "id": "abhilash-pappala-story",
@@ -428,7 +428,7 @@ export const fallbackStories: Story[] = [
     "country": "India",
     "program": "Discover the Kingdom of God",
     "featured": true,
-    "imageUrl": "/images/cogi-india.png"
+    "imageUrl": "/images/cogi-india.jpg"
   },
   {
     "id": "blessena-story",
@@ -440,37 +440,65 @@ export const fallbackStories: Story[] = [
     "country": "India",
     "program": "Discover the Kingdom of God",
     "featured": true,
-    "imageUrl": "/images/cogi-india.png"
+    "imageUrl": "/images/cogi-india.jpg"
   }
 ]
 
+// Homepage shows the featured four (review, 30 Nov 2026): Stella, Olawale, Abilash, Joash.
 export const fallbackTestimonials: Testimonial[] = [
   {
     "id": "stella-osorio",
     "author": "Stella Osorio",
     "country": "Singapore",
     "program": "Care for the Caregiver",
-    "quote": "The Care for the Caregiver (C4C) Program helps create a safe space for reflection, emotional renewal, and spiritual strengthening. Through practical sessions on listening, communication, caring for the grieving, resilience, and Christ-centered caregiving, it equips us with valuable tools to care for ourselves and others more effectively. A deeply enriching and transformative experience that affirms the vital importance of caring for caregivers.",
     "featured": true,
-    "mediaType": "written"
+    "mediaType": "written",
+    "quote": "The Care for the Caregiver (C4C) Program helps create a safe space for reflection, emotional renewal, and spiritual strengthening. Through practical sessions on listening, communication, caring for the grieving, resilience, and Christ-centered caregiving, it equips us with valuable tools to care for ourselves and others more effectively. A deeply enriching and transformative experience that affirms the vital importance of caring for caregivers."
+  },
+  {
+    "id": "olawale-igbekoyi",
+    "author": "Dr. Olawale Franklin Igbekoyi",
+    "caption": "A Calling Renewed, A Mission to Share",
+    "program": "The Church and Missional Healthcare",
+    "featured": true,
+    "mediaType": "written",
+    "quote": "The HEAL Seminar renewed my sense of calling as a physician and minister, deepening my understanding of the Church’s role in health, healing, and wholeness. It strengthened my conviction to bring healthcare and the Church closer together and inspired me to share this vision with fellow pastors and healthcare professionals."
   },
   {
     "id": "abhilash-pappala",
     "author": "Abhilash Pappala",
     "country": "India",
     "program": "Discover the Kingdom of God",
-    "quote": "Kingdom of God studies have transformed the way I understand and live my faith. They led me to genuine repentance and a deeper understanding of God’s grace and Kingdom purpose. Seeing life through a Kingdom lens has reshaped my attitudes, relationships, decisions, and stewardship, bringing greater clarity, purpose, and joy to everyday life.",
     "featured": true,
-    "mediaType": "written"
+    "mediaType": "written",
+    "quote": "Kingdom of God studies have transformed the way I understand and live my faith. They led me to genuine repentance and a deeper understanding of God’s grace and Kingdom purpose. Seeing life through a Kingdom lens has reshaped my attitudes, relationships, decisions, and stewardship, bringing greater clarity, purpose, and joy to everyday life."
+  },
+  {
+    "id": "joash",
+    "author": "Joash",
+    "caption": "Walking the Missional Journey",
+    "program": "Missional Healthcare Courses",
+    "featured": true,
+    "mediaType": "written",
+    "quote": "The Missional Health Course has changed the way I see my faith, my identity, and my calling as a healthcare professional. It helped me understand more deeply what it means to live by God’s grace and be a co-worker with Christ in bringing His Shalom into the world. Its lessons continue to shape my daily walk with God and how I practise healthcare, strengthening my desire to live out my faith and share this GOOD NEWS with others."
+  },
+  {
+    "id": "frances-anne-catipay",
+    "author": "Frances Anne Catipay",
+    "caption": "Bridging the Church and Healthcare, Together in Christ",
+    "program": "The Church and Missional Healthcare",
+    "featured": false,
+    "mediaType": "written",
+    "quote": "The HEAL Seminar gave me a renewed appreciation of what God can do through a healthcare community united in Christ. It helped me see more clearly how the Church can come alongside healthcare professionals, recognise their calling, and encourage them in their journey. As an emergency physician, I see many opportunities to share the Gospel with patients facing critical illness. I came away with a deeper conviction that the Church has a vital role in nurturing and supporting this ministry."
   },
   {
     "id": "blessena",
     "author": "Blessena",
     "country": "India",
     "program": "Discover the Kingdom of God",
-    "quote": "Kingdom of God studies are highly interactive and practical, helping translate biblical teaching into everyday Kingdom living. They move beyond theory, guiding participants toward intentional steps shaped by God’s reign. The “I WILL” statements provide a simple framework for reflection and accountability, helping participants recognize and sustain their growth toward a Kingdom-centered lifestyle.",
-    "featured": true,
-    "mediaType": "written"
+    "featured": false,
+    "mediaType": "written",
+    "quote": "Kingdom of God studies are highly interactive and practical, helping translate biblical teaching into everyday Kingdom living. They move beyond theory, guiding participants toward intentional steps shaped by God’s reign. The “I WILL” statements provide a simple framework for reflection and accountability, helping participants recognize and sustain their growth toward a Kingdom-centered lifestyle."
   }
 ]
 

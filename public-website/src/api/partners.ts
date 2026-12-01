@@ -2,15 +2,12 @@ import { fetchFromStrapi } from '@/services/strapi'
 import { fallbackPartners } from '@/data/fallback'
 import type { Partner } from '@/types'
 
-const EMFI_URL = 'https://emfi.in/'
+// COGI confirmed (review, 30 Nov 2026) that these organisations are not partners,
+// so they stay hidden even if an older CMS record still lists them.
+const NOT_PARTNERS = /(EMFI|Evangelical Medical Fellowship|Duncan|Global Advance)/i
 
 function sanitizePartners(rows: Partner[]): Partner[] {
-  return rows
-    .filter((partner) => partner.name && !/placeholder/i.test(partner.description || ''))
-    .map((partner) => {
-      const url = partner.url?.includes('emfiindia.org') ? EMFI_URL : partner.url
-      return url && url !== partner.url ? { ...partner, url } : partner
-    })
+  return rows.filter((partner) => partner.name && !NOT_PARTNERS.test(partner.name) && !/placeholder/i.test(partner.description || ''))
 }
 
 export async function getPartners(): Promise<Partner[]> {

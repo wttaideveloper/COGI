@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import type { ComponentProps } from 'react'
 import { clsx } from 'clsx'
 import { ButtonLink } from '@/components/ui/Button'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
@@ -52,6 +53,8 @@ const PATH_ALIASES: Record<string, string> = {
   '/cookies': '/cookie-notice',
   '/cookie-notice': '/cookie-notice',
   '/accessibility': '/accessibility',
+  // Where We Serve now lives only on the homepage globe.
+  '/about#map': '/#map',
 }
 
 export function resolveNavHref(item: { href?: string; label: string }): string {
@@ -89,6 +92,18 @@ export function mergeCustomPageNav(items: SiteNavItem[], pages: PublicCustomPage
     ...items,
     ...extras.filter((item) => item.href && item.href !== '/' && !existing.has(item.href)),
   ]
+}
+
+/**
+ * Links to a section of a page (e.g. /#map, /#upcoming-events) never show as the current
+ * page, so they don't light up together with Home or Vision & Mission.
+ */
+function SiteNavLink({ to, className, ...rest }: Omit<ComponentProps<typeof NavLink>, 'className' | 'to'> & { to: string; className?: string | ((state: { isActive: boolean }) => string) }) {
+  if (to.includes('#')) {
+    const resolved = typeof className === 'function' ? className({ isActive: false }) : className
+    return <Link to={to} className={resolved} {...(rest as Omit<ComponentProps<typeof Link>, 'to'>)} />
+  }
+  return <NavLink to={to} className={className as ComponentProps<typeof NavLink>['className']} {...rest} />
 }
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -180,13 +195,13 @@ export function Header() {
                   onMouseEnter={() => setOpenId(item.id)}
                   onMouseLeave={() => setOpenId(null)}
                 >
-                  <NavLink
+                  <SiteNavLink
                     to={href}
                     className="flex items-center gap-1 rounded-md px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-current"
                     onClick={() => setOpenId(null)}
                   >
                     {item.label}
-                  </NavLink>
+                  </SiteNavLink>
                   <button type="button" className="nav-disclosure p-1" aria-label={`Show ${item.label} links`} aria-expanded={open} onClick={() => setOpenId(open ? null : item.id)}>
                     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
                       <path d="M3 5l3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" />
@@ -196,13 +211,13 @@ export function Header() {
                     <ul className="absolute left-0 top-full min-w-[200px] rounded-lg border border-mist-dark bg-white py-2 shadow-lg">
                       {children.map((child) => (
                         <li key={child.id}>
-                          <NavLink
+                          <SiteNavLink
                             to={resolveNavHref(child)}
                             className="block px-4 py-2 text-sm text-ink hover:bg-mist"
                             onClick={() => setOpenId(null)}
                           >
                             {child.label}
-                          </NavLink>
+                          </SiteNavLink>
                         </li>
                       ))}
                     </ul>
@@ -211,9 +226,9 @@ export function Header() {
               )
             }
             return (
-              <NavLink key={item.id} to={href} className={navLinkClass}>
+              <SiteNavLink key={item.id} to={href} className={navLinkClass}>
                 {item.label}
-              </NavLink>
+              </SiteNavLink>
             )
           })}
 
@@ -259,17 +274,17 @@ export function Header() {
           <ul className="space-y-1">
             {items.map((item) => (
               <li key={item.id}>
-                <NavLink to={resolveNavHref(item)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
+                <SiteNavLink to={resolveNavHref(item)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
                   {item.label}
-                </NavLink>
+                </SiteNavLink>
                 {(item.children || []).filter((c) => c.visible !== false).map((child) => (
-                  <NavLink key={child.id} to={resolveNavHref(child)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
+                  <SiteNavLink key={child.id} to={resolveNavHref(child)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
                     {child.label}
-                  </NavLink>
+                  </SiteNavLink>
                 ))}
               </li>
             ))}
-            <li><NavLink to="/search" className={navLinkClass}>Search</NavLink></li>
+            <li><SiteNavLink to="/search" className={navLinkClass}>Search</SiteNavLink></li>
             <li className="pt-2">
               <ButtonLink
                 to={ctaHref}

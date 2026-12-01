@@ -1,23 +1,23 @@
 /** Original COGI photography generated for this site. */
 
 export const siteImages = {
-  heroCrowd: '/images/cogi-hero.png',
-  heroHands: '/images/cogi-hands.png',
-  missionField: '/images/cogi-india.png',
-  historicGathering: '/images/cogi-gathering.png',
-  kenya: '/images/cogi-kenya.png',
-  pakistan: '/images/cogi-india.png',
-  give: '/images/cogi-give.png',
-  giveAlt: '/images/cogi-give.png',
-  videoThumb: '/images/cogi-video-thumb.png',
-  clinic: '/images/cogi-train.png',
-  careHands: '/images/cogi-support.png',
-  healthcareTeam: '/images/cogi-gathering.png',
-  community: '/images/cogi-hero.png',
-  hope: '/images/cogi-church.png',
-  enable: '/images/cogi-enable.png',
-  train: '/images/cogi-train.png',
-  support: '/images/cogi-support.png',
+  heroCrowd: '/images/cogi-hero.jpg',
+  heroHands: '/images/cogi-hands.jpg',
+  missionField: '/images/cogi-india.jpg',
+  historicGathering: '/images/cogi-gathering.jpg',
+  kenya: '/images/cogi-kenya.jpg',
+  pakistan: '/images/cogi-india.jpg',
+  give: '/images/cogi-community.jpg',
+  giveAlt: '/images/cogi-community.jpg',
+  videoThumb: '/images/cogi-video-thumb.jpg',
+  clinic: '/images/cogi-train.jpg',
+  careHands: '/images/cogi-support.jpg',
+  healthcareTeam: '/images/cogi-gathering.jpg',
+  community: '/images/cogi-hero.jpg',
+  hope: '/images/cogi-church.jpg',
+  enable: '/images/cogi-enable.jpg',
+  train: '/images/cogi-train.jpg',
+  support: '/images/cogi-support.jpg',
 }
 
 export const siteVideos = {
@@ -146,7 +146,7 @@ export const defaultSiteCopy: SiteCopy = {
   "homepage": {
     "closingTitle": "Your calling can make a difference",
     "closingBody": "Pray with us, join a learning community, or help bring training to healthcare professionals around the world.",
-    "closingImageUrl": "/images/cogi-give.png",
+    "closingImageUrl": "/images/cogi-community.jpg",
     "closingPrimaryLabel": "Join the movement",
     "closingPrimaryHref": "/get-involved",
     "closingSecondaryLabel": "Support the mission",
@@ -165,7 +165,7 @@ export const defaultSiteCopy: SiteCopy = {
     "legacyBody": "We are a global fellowship of Christ-followers cultivating Communities of Grace in healthcare by accompanying individuals and communities to develop a Kingdom perspective that shapes life, vocation, and service.",
     "videoTitle": "Meet Companions of Grace",
     "videoDescription": "A glimpse of our community, our calling, and the people we serve.",
-    "videoImageUrl": "/images/cogi-video-thumb.png",
+    "videoImageUrl": "/images/cogi-video-thumb.jpg",
     "videoUrl": "",
     "methodsTitle": "Our methods",
     "methodsSubtitle": "Companionship for a life of mission",
@@ -187,35 +187,35 @@ export const defaultSiteCopy: SiteCopy = {
         "title": "Encourage",
         "subtitle": "",
         "description": "Encourage healthcare professionals through intentional companionship and mutual encouragement.",
-        "imageUrl": "/images/cogi-gathering.png"
+        "imageUrl": "/images/cogi-gathering.jpg"
       },
       {
         "id": "equip",
         "title": "Equip",
         "subtitle": "",
         "description": "Equip healthcare professionals for missional healthcare engagement.",
-        "imageUrl": "/images/cogi-train.png"
+        "imageUrl": "/images/cogi-train.jpg"
       },
       {
         "id": "envision",
         "title": "Envision",
         "subtitle": "",
         "description": "Envision healthcare professionals to become Christ-centered in life and vocation.",
-        "imageUrl": "/images/cogi-india.png"
+        "imageUrl": "/images/cogi-india.jpg"
       },
       {
         "id": "empower",
         "title": "Empower",
         "subtitle": "",
         "description": "Empower healthcare professionals to embrace a biblical and missional perspective for healthcare.",
-        "imageUrl": "/images/cogi-support.png"
+        "imageUrl": "/images/cogi-support.jpg"
       }
     ]
   },
   "about": {
     "heroTitle": "Vision & mission",
     "heroSubtitle": "Equipping healthcare professionals for Kingdom engagement",
-    "imageUrl": "/images/cogi-enable.png",
+    "imageUrl": "/images/cogi-enable.jpg",
     "visionTitle": "Our vision",
     "visionBody": "The Global Christian Healthcare Community actively on Mission for God.",
     "missionTitle": "Our mission",
@@ -249,7 +249,7 @@ export const defaultSiteCopy: SiteCopy = {
     "heroTitle": "Our beliefs",
     "heroSubtitle": "Essential convictions that underlie our mission and purpose",
     "intro": "We subscribe to the central beliefs of the Church.",
-    "imageUrl": "/images/cogi-video-thumb.png",
+    "imageUrl": "/images/cogi-video-thumb.jpg",
     "items": [
       {
         "id": "belief-1",
@@ -311,7 +311,7 @@ export const defaultSiteCopy: SiteCopy = {
     "heroSubtitle": "Individual engagement and organizational partnership",
     "formTitle": "Join the movement",
     "formIntro": "Join a growing global fellowship of healthcare students, professionals, churches, and organizations committed to serving Christ and advancing God’s Kingdom through healthcare.",
-    "imageUrl": "/images/cogi-kenya.png",
+    "imageUrl": "/images/cogi-kenya.jpg",
     "pathways": [
       {
         "title": "Individual engagement",
@@ -327,7 +327,7 @@ export const defaultSiteCopy: SiteCopy = {
     "heroTitle": "Donate",
     "heroSubtitle": "You may not be able to travel, but your gift can.",
     "intro": "Help faculty travel to equip healthcare workers. Your support brings training and companionship to communities and helps missional healthcare grow.",
-    "imageUrl": "/images/cogi-give.png",
+    "imageUrl": "/images/cogi-community.jpg",
     "giveTitle": "Buy Us a Coffee",
     "giveBody": "Turn the cost of your next coffee into encouragement for someone who cares for others. Your gift helps COGI faculty travel, train, and walk alongside healthcare professionals. Give once or make it a monthly act of kindness—choose an amount that works for you.",
     "giveCta": "Give a coffee-sized gift",
@@ -365,20 +365,20 @@ export const defaultSiteCopy: SiteCopy = {
         "title": "Stories of transformation",
         "body": "Watch and read how God is at work through healthcare professionals.",
         "href": "/resources/stories",
-        "imageUrl": "/images/cogi-india.png",
+        "imageUrl": "/images/cogi-india.jpg",
         "cta": "Watch stories"
       },
       {
         "title": "Written testimonials",
         "body": "Reflections from program participants, churches, and partners.",
         "href": "/resources/testimonials",
-        "imageUrl": "/images/cogi-support.png"
+        "imageUrl": "/images/cogi-support.jpg"
       },
       {
         "title": "Blog",
         "body": "Articles on missional living, programs, and partnerships.",
         "href": "/resources/blog",
-        "imageUrl": "/images/cogi-gathering.png"
+        "imageUrl": "/images/cogi-gathering.jpg"
       }
     ]
   },
@@ -389,7 +389,7 @@ export const defaultSiteCopy: SiteCopy = {
     "submitLabel": "Send Message",
     "heroTitle": "Contact us",
     "heroSubtitle": "We'd love to hear from you",
-    "imageUrl": "/images/cogi-hero.png",
+    "imageUrl": "/images/cogi-hero.jpg",
     "formTitle": "Send a message",
     "infoTitle": "Contact information",
     "socialTitle": "Connect on social",
@@ -398,7 +398,7 @@ export const defaultSiteCopy: SiteCopy = {
   "programs": {
     "heroTitle": "Our programs",
     "heroSubtitle": "Four ministry areas equipping healthcare professionals for Kingdom engagement",
-    "imageUrl": "/images/cogi-train.png",
+    "imageUrl": "/images/cogi-train.jpg",
     "learnMore": "Learn more",
     "expressInterest": "Express interest"
   },
@@ -407,12 +407,12 @@ export const defaultSiteCopy: SiteCopy = {
     "detailsLabel": "View details",
     "heroTitle": "Events",
     "heroSubtitle": "Seminars, trainings, and immersive experiences",
-    "imageUrl": "/images/cogi-gathering.png"
+    "imageUrl": "/images/cogi-gathering.jpg"
   },
   "board": {
     "heroTitle": "Board members",
     "heroSubtitle": "Leaders committed to equipping healthcare professionals for Kingdom engagement",
-    "imageUrl": "/images/cogi-support.png",
+    "imageUrl": "/images/cogi-support.jpg",
     "members": [
       {
         "id": "abraham-thomas",
@@ -468,7 +468,7 @@ export const defaultSiteCopy: SiteCopy = {
   "globalTeam": {
     "heroTitle": "Global team",
     "heroSubtitle": "The faces of COGI",
-    "imageUrl": "/images/cogi-hero.png",
+    "imageUrl": "/images/cogi-hero.jpg",
     "members": [
       {
         "id": "uganda-proscovia",
@@ -699,28 +699,28 @@ export const defaultSiteCopy: SiteCopy = {
   "partners": {
     "heroTitle": "Our partners",
     "heroSubtitle": "Collaborating to multiply missional healthcare impact",
-    "imageUrl": "/images/cogi-give.png"
+    "imageUrl": "/images/cogi-community.jpg"
   },
   "storiesPage": {
     "heroTitle": "Stories of transformation",
     "heroSubtitle": "Watch and read how God is at work through healthcare professionals",
-    "imageUrl": "/images/cogi-india.png"
+    "imageUrl": "/images/cogi-india.jpg"
   },
   "testimonials": {
     "heroTitle": "Written testimonials",
     "heroSubtitle": "Voices from the COGI global fellowship",
-    "imageUrl": "/images/cogi-support.png"
+    "imageUrl": "/images/cogi-support.jpg"
   },
   "blog": {
     "heroTitle": "Blog",
     "heroSubtitle": "Insights on missional healthcare, programs, and partnerships",
-    "imageUrl": "/images/cogi-gathering.png",
+    "imageUrl": "/images/cogi-gathering.jpg",
     "migrationNote": ""
   },
   "search": {
     "heroTitle": "Search",
     "heroSubtitle": "Find programs, articles, events, and pages",
-    "imageUrl": "/images/cogi-hero.png",
+    "imageUrl": "/images/cogi-hero.jpg",
     "placeholder": "Search the site…",
     "button": "Search"
   }

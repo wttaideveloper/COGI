@@ -1,26 +1,44 @@
+import { useEffect, useRef, useState } from 'react'
 import { AboutHero } from '@/components/layout/AboutHero'
 import { SEO } from '@/components/ui/SEO'
-import { Card } from '@/components/ui/Card'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
 
 export function BeliefsPage() {
   const { copy } = useSiteConfig()
   const beliefs = copy.beliefs
+  const list = useRef<HTMLOListElement>(null)
+  const [active, setActive] = useState(0)
+
+  // Highlight whichever belief is crossing the middle of the viewport.
+  useEffect(() => {
+    const items = Array.from(list.current?.children ?? [])
+    if (!items.length || !('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(items.indexOf(entry.target))
+      })
+    }, { rootMargin: '-45% 0px -45% 0px' })
+    items.forEach(item => observer.observe(item))
+    return () => observer.disconnect()
+  }, [beliefs.items.length])
 
   return (
     <>
       <SEO title={beliefs.heroTitle} description={beliefs.intro} path="/about/beliefs" />
       <AboutHero title={beliefs.heroTitle} subtitle={beliefs.heroSubtitle} imageUrl={beliefs.imageUrl} />
-      <div className="beliefs-content about-body mx-auto max-w-6xl px-4 py-16">
-        <p className="mb-12 font-display text-2xl font-semibold leading-relaxed text-teal-deep md:text-3xl">{beliefs.intro}</p>
-        <div className="grid gap-5 md:grid-cols-2">
-          {beliefs.items.map((belief) => (
-            <Card key={belief.id} as="article">
-              <h2 className="font-display text-xl text-teal-deep">{belief.title}</h2>
-              <p className="mt-3 text-lg leading-relaxed text-ink-muted">{belief.content}</p>
-            </Card>
+      <div className="beliefs-content mx-auto max-w-4xl px-4 py-16 md:py-24">
+        <p className="beliefs-statement">{beliefs.intro}</p>
+        <ol ref={list} className="beliefs-list">
+          {beliefs.items.map((belief, index) => (
+            <li key={belief.id} className="belief-item" data-active={index === active}>
+              <span className="belief-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2 className="belief-title">{belief.title}</h2>
+                <p className="belief-body">{belief.content}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </>
   )

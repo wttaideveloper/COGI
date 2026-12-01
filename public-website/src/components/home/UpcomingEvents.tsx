@@ -29,16 +29,16 @@ export function UpcomingEvents() {
 
   if (isLoading || isError) return null
   if (!upcoming.length) return (
-    <section id="upcoming-events" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16" aria-label="Upcoming events">
-      <h2 className="font-display text-3xl text-teal-deep">Upcoming events</h2>
+    <section id="upcoming-events" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16" aria-labelledby="upcoming-events-title">
+      <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">What’s new · Upcoming events</h2>
       <p className="mt-4 text-lg text-ink-muted">New event dates will be announced here. Check back for opportunities to learn, connect, and serve.</p>
       <Link to="/events" className="mt-5 inline-block font-semibold text-teal-deep underline">View event calendar</Link>
     </section>
   )
   return (
-    <section id="upcoming-events" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-16" aria-label="Upcoming events">
+    <section id="upcoming-events" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-16" aria-labelledby="upcoming-events-title">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h2 className="font-display text-3xl text-teal-deep">Upcoming events</h2>
+        <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">What’s new · Upcoming events</h2>
         <Link to="/events" className="text-sm font-semibold underline">View calendar</Link>
       </div>
       <div

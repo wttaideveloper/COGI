@@ -23,6 +23,9 @@
     "authorTitle": {
       "type": "string"
     },
+    "caption": {
+      "type": "string"
+    },
     "mediaType": {
       "type": "enumeration",
       "enum": ["written", "video"],

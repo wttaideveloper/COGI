@@ -37,7 +37,7 @@
     "metaTitle": "COGI – Companions of Grace International",
     "metaDescription": "Equipping healthcare professionals for Kingdom engagement through training, community, and missional healthcare programs worldwide.",
     "keywords": "COGI, Companions of Grace, healthcare missions, missional healthcare, Christian healthcare",
-    "ogImageUrl": "/images/cogi-hero.png",
+    "ogImageUrl": "/images/cogi-hero.jpg",
     "siteUrl": "https://coginternational.org"
   },
   "headerNav": [
@@ -86,7 +86,7 @@
         {
           "id": "where-we-serve",
           "label": "Where We Serve",
-          "href": "/about#map",
+          "href": "/#map",
           "visible": true
         }
       ]
@@ -125,8 +125,8 @@
     },
     {
       "id": "ev",
-      "label": "Events",
-      "href": "/events",
+      "label": "What's New",
+      "href": "/#upcoming-events",
       "visible": true
     },
     {
@@ -252,7 +252,7 @@
         "id": "portfolio",
         "label": "What we do",
         "enabled": true,
-        "order": 3,
+        "order": 4,
         "summary": "Ministry areas",
         "kind": "built-in"
       },
@@ -260,7 +260,7 @@
         "id": "methods",
         "label": "How we work",
         "enabled": true,
-        "order": 4,
+        "order": 3,
         "summary": "Encourage, Equip, Envision, Empower",
         "kind": "built-in"
       },
@@ -331,7 +331,7 @@
         "kind": "built-in",
         "title": "Programs",
         "content": "Training, formation, and Kingdom of God seminars that help healthcare professionals think, live, and work missionally — in clinics, hospitals, and communities around the world.",
-        "imageUrl": "/images/cogi-train.png",
+        "imageUrl": "/images/cogi-train.jpg",
         "imageAlt": "Healthcare professionals in training",
         "imageSide": "right",
         "buttonLabel": "Learn more",
@@ -347,7 +347,7 @@
         "kind": "built-in",
         "title": "Stories of transformation",
         "content": "From the bedside to the mission field, Companions of Grace walk with healthcare workers whose ordinary work is becoming extraordinary witness. Watch and read how communities of grace are taking shape.",
-        "imageUrl": "/images/cogi-kenya.png",
+        "imageUrl": "/images/cogi-kenya.jpg",
         "imageAlt": "Healthcare workers serving a community",
         "imageSide": "left",
         "buttonLabel": "See stories",
@@ -391,7 +391,7 @@
     "homepage": {
       "closingTitle": "Your calling can make a difference",
       "closingBody": "Pray with us, join a learning community, or help bring training to healthcare professionals around the world.",
-      "closingImageUrl": "/images/cogi-give.png",
+      "closingImageUrl": "/images/cogi-community.jpg",
       "closingPrimaryLabel": "Join the movement",
       "closingPrimaryHref": "/get-involved",
       "closingSecondaryLabel": "Support the mission",
@@ -410,7 +410,7 @@
       "legacyBody": "We are a global fellowship of Christ-followers cultivating Communities of Grace in healthcare by accompanying individuals and communities to develop a Kingdom perspective that shapes life, vocation, and service.",
       "videoTitle": "Meet Companions of Grace",
       "videoDescription": "A glimpse of our community, our calling, and the people we serve.",
-      "videoImageUrl": "/images/cogi-video-thumb.png",
+      "videoImageUrl": "/images/cogi-video-thumb.jpg",
       "videoUrl": "",
       "methodsTitle": "Our methods",
       "methodsSubtitle": "Companionship for a life of mission",
@@ -432,35 +432,35 @@
           "title": "Encourage",
           "subtitle": "",
           "description": "Encourage healthcare professionals through intentional companionship and mutual encouragement.",
-          "imageUrl": "/images/cogi-gathering.png"
+          "imageUrl": "/images/cogi-gathering.jpg"
         },
         {
           "id": "equip",
           "title": "Equip",
           "subtitle": "",
           "description": "Equip healthcare professionals for missional healthcare engagement.",
-          "imageUrl": "/images/cogi-train.png"
+          "imageUrl": "/images/cogi-train.jpg"
         },
         {
           "id": "envision",
           "title": "Envision",
           "subtitle": "",
           "description": "Envision healthcare professionals to become Christ-centered in life and vocation.",
-          "imageUrl": "/images/cogi-india.png"
+          "imageUrl": "/images/cogi-india.jpg"
         },
         {
           "id": "empower",
           "title": "Empower",
           "subtitle": "",
           "description": "Empower healthcare professionals to embrace a biblical and missional perspective for healthcare.",
-          "imageUrl": "/images/cogi-support.png"
+          "imageUrl": "/images/cogi-support.jpg"
         }
       ]
     },
     "about": {
       "heroTitle": "Vision & mission",
       "heroSubtitle": "Equipping healthcare professionals for Kingdom engagement",
-      "imageUrl": "/images/cogi-enable.png",
+      "imageUrl": "/images/cogi-enable.jpg",
       "visionTitle": "Our vision",
       "visionBody": "The Global Christian Healthcare Community actively on Mission for God.",
       "missionTitle": "Our mission",
@@ -494,7 +494,7 @@
       "heroTitle": "Our beliefs",
       "heroSubtitle": "Essential convictions that underlie our mission and purpose",
       "intro": "We subscribe to the central beliefs of the Church.",
-      "imageUrl": "/images/cogi-video-thumb.png",
+      "imageUrl": "/images/cogi-video-thumb.jpg",
       "items": [
         {
           "id": "belief-1",
@@ -556,7 +556,7 @@
       "heroSubtitle": "Individual engagement and organizational partnership",
       "formTitle": "Join the movement",
       "formIntro": "Join a growing global fellowship of healthcare students, professionals, churches, and organizations committed to serving Christ and advancing God’s Kingdom through healthcare.",
-      "imageUrl": "/images/cogi-kenya.png",
+      "imageUrl": "/images/cogi-kenya.jpg",
       "pathways": [
         {
           "title": "Individual engagement",
@@ -572,7 +572,7 @@
       "heroTitle": "Donate",
       "heroSubtitle": "You may not be able to travel, but your gift can.",
       "intro": "Help faculty travel to equip healthcare workers. Your support brings training and companionship to communities and helps missional healthcare grow.",
-      "imageUrl": "/images/cogi-give.png",
+      "imageUrl": "/images/cogi-community.jpg",
       "giveTitle": "Buy Us a Coffee",
       "giveBody": "Turn the cost of your next coffee into encouragement for someone who cares for others. Your gift helps COGI faculty travel, train, and walk alongside healthcare professionals. Give once or make it a monthly act of kindness—choose an amount that works for you.",
       "giveCta": "Give a coffee-sized gift",
@@ -610,20 +610,20 @@
           "title": "Stories of transformation",
           "body": "Watch and read how God is at work through healthcare professionals.",
           "href": "/resources/stories",
-          "imageUrl": "/images/cogi-india.png",
+          "imageUrl": "/images/cogi-india.jpg",
           "cta": "Watch stories"
         },
         {
           "title": "Written testimonials",
           "body": "Reflections from program participants, churches, and partners.",
           "href": "/resources/testimonials",
-          "imageUrl": "/images/cogi-support.png"
+          "imageUrl": "/images/cogi-support.jpg"
         },
         {
           "title": "Blog",
           "body": "Articles on missional living, programs, and partnerships.",
           "href": "/resources/blog",
-          "imageUrl": "/images/cogi-gathering.png"
+          "imageUrl": "/images/cogi-gathering.jpg"
         }
       ]
     },
@@ -634,7 +634,7 @@
       "submitLabel": "Send Message",
       "heroTitle": "Contact us",
       "heroSubtitle": "We'd love to hear from you",
-      "imageUrl": "/images/cogi-hero.png",
+      "imageUrl": "/images/cogi-hero.jpg",
       "formTitle": "Send a message",
       "infoTitle": "Contact information",
       "socialTitle": "Connect on social",
@@ -643,7 +643,7 @@
     "programs": {
       "heroTitle": "Our programs",
       "heroSubtitle": "Four ministry areas equipping healthcare professionals for Kingdom engagement",
-      "imageUrl": "/images/cogi-train.png",
+      "imageUrl": "/images/cogi-train.jpg",
       "learnMore": "Learn more",
       "expressInterest": "Express interest"
     },
@@ -652,12 +652,12 @@
       "detailsLabel": "View details",
       "heroTitle": "Events",
       "heroSubtitle": "Seminars, trainings, and immersive experiences",
-      "imageUrl": "/images/cogi-gathering.png"
+      "imageUrl": "/images/cogi-gathering.jpg"
     },
     "board": {
       "heroTitle": "Board members",
       "heroSubtitle": "Leaders committed to equipping healthcare professionals for Kingdom engagement",
-      "imageUrl": "/images/cogi-support.png",
+      "imageUrl": "/images/cogi-support.jpg",
       "members": [
         {
           "id": "abraham-thomas",
@@ -713,7 +713,7 @@
     "globalTeam": {
       "heroTitle": "Global team",
       "heroSubtitle": "The faces of COGI",
-      "imageUrl": "/images/cogi-hero.png",
+      "imageUrl": "/images/cogi-hero.jpg",
       "members": [
         {
           "id": "uganda-proscovia",
@@ -944,28 +944,28 @@
     "partners": {
       "heroTitle": "Our partners",
       "heroSubtitle": "Collaborating to multiply missional healthcare impact",
-      "imageUrl": "/images/cogi-give.png"
+      "imageUrl": "/images/cogi-community.jpg"
     },
     "storiesPage": {
       "heroTitle": "Stories of transformation",
       "heroSubtitle": "Watch and read how God is at work through healthcare professionals",
-      "imageUrl": "/images/cogi-india.png"
+      "imageUrl": "/images/cogi-india.jpg"
     },
     "testimonials": {
       "heroTitle": "Written testimonials",
       "heroSubtitle": "Voices from the COGI global fellowship",
-      "imageUrl": "/images/cogi-support.png"
+      "imageUrl": "/images/cogi-support.jpg"
     },
     "blog": {
       "heroTitle": "Blog",
       "heroSubtitle": "Insights on missional healthcare, programs, and partnerships",
-      "imageUrl": "/images/cogi-gathering.png",
+      "imageUrl": "/images/cogi-gathering.jpg",
       "migrationNote": ""
     },
     "search": {
       "heroTitle": "Search",
       "heroSubtitle": "Find programs, articles, events, and pages",
-      "imageUrl": "/images/cogi-hero.png",
+      "imageUrl": "/images/cogi-hero.jpg",
       "placeholder": "Search the site…",
       "button": "Search"
     }
@@ -1222,7 +1222,9 @@
       {
         "id": "india",
         "country": "India",
-    "partners": ["Emmanuel Hospital Association (EHA)"],
+        "partners": [
+          "Emmanuel Hospital Association (EHA)"
+        ],
         "lat": 20.6,
         "lng": 79,
         "programs": [
@@ -1380,7 +1382,7 @@
         "country": "Kenya",
         "program": "Missional Healthcare Courses",
         "featured": true,
-        "imageUrl": "/images/cogi-kenya.png",
+        "imageUrl": "/images/cogi-kenya.jpg",
         "videoUrl": "/videos/kenya-story.mp4",
         "content": "Through communities of learning, mentoring, and mission, healthcare professionals in Kenya are being equipped to think, live, and work missionally.",
         "status": "published"
@@ -1394,7 +1396,7 @@
         "country": "India",
         "program": "Discover the Kingdom of God",
         "featured": true,
-        "imageUrl": "/images/cogi-india.png",
+        "imageUrl": "/images/cogi-india.jpg",
         "videoUrl": "/videos/india-story.mp4",
         "content": "What began as God knitting hearts together among healthcare leaders has become a growing fellowship. In India, Kingdom of God seminars help professionals develop a perspective that shapes life, vocation, and service.",
         "status": "published"
@@ -1409,7 +1411,7 @@
         "country": "Singapore",
         "program": "Care for the Caregiver",
         "featured": true,
-        "imageUrl": "/images/cogi-support.png",
+        "imageUrl": "/images/cogi-support.jpg",
         "status": "published"
       },
       {
@@ -1422,7 +1424,7 @@
         "country": "India",
         "program": "Discover the Kingdom of God",
         "featured": true,
-        "imageUrl": "/images/cogi-india.png",
+        "imageUrl": "/images/cogi-india.jpg",
         "status": "published"
       },
       {
@@ -1435,7 +1437,7 @@
         "country": "India",
         "program": "Discover the Kingdom of God",
         "featured": true,
-        "imageUrl": "/images/cogi-india.png",
+        "imageUrl": "/images/cogi-india.jpg",
         "status": "published"
       }
     ]

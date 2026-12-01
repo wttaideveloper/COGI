@@ -163,6 +163,9 @@ export interface Testimonial {
   id: string
   quote: string
   author: string
+  /** Short headline shown with the testimonial, e.g. "A Calling Renewed, A Mission to Share". */
+  caption?: string
+  photoUrl?: string
   role?: string
   country?: string
   program?: string

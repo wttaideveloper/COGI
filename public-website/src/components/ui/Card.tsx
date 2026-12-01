@@ -67,7 +67,7 @@ export function SectionHeading({
 export function PageHero({ title, subtitle, imageUrl }: { title: string; subtitle?: string; imageUrl?: string }) {
   return (
     <section className="page-intro relative isolate grid min-h-72 place-items-center overflow-hidden px-5 py-16 text-center text-white md:min-h-96">
-      <img src={imageUrl || '/images/cogi-gathering.png'} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <img src={imageUrl || '/images/cogi-gathering.jpg'} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="absolute inset-0 -z-10 bg-black/65" />
       <div className="max-w-4xl">
         <h1 id="page-heading" className="font-display text-4xl font-bold md:text-5xl">{title}</h1>

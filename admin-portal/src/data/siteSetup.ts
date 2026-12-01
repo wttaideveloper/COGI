@@ -108,7 +108,7 @@ export const mockSeo: SeoSettings = {
   metaTitle: 'COGI – Companions of Grace International',
   metaDescription: 'Equipping healthcare professionals for Kingdom engagement through training, community, and missional healthcare programs worldwide.',
   keywords: 'COGI, Companions of Grace, healthcare missions, missional healthcare, Christian healthcare',
-  ogImageUrl: '/images/cogi-hero.png',
+  ogImageUrl: '/images/cogi-hero.jpg',
   siteUrl: 'https://coginternational.org',
 }
 

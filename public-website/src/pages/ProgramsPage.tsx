@@ -5,45 +5,80 @@ import { SEO } from '@/components/ui/SEO'
 import { PageHero, Skeleton } from '@/components/ui/Card'
 import { ButtonLink } from '@/components/ui/Button'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
+import { programImage } from '@/lib/programImages'
+
+/** Named in the review as the next programme area; no programme page exists yet. */
+const UPCOMING_PROGRAM = 'Crossing the Faultline of Work'
 
 export function ProgramsPage() {
   const { data: programs, isLoading } = useQuery({ queryKey: ['programs'], queryFn: getPrograms })
   const { copy } = useSiteConfig()
   const page = copy.programs
+  const list = programs ?? []
+  const showUpcoming = !list.some(program => program.title.toLowerCase().includes('faultline'))
 
   return (
     <>
       <SEO title={page.heroTitle} description={page.heroSubtitle} path="/programs" />
       <PageHero title={page.heroTitle} subtitle={page.heroSubtitle} imageUrl={page.imageUrl} />
-      <div className="mx-auto max-w-7xl px-4 py-16">
+      <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
         {isLoading ? (
-          <div className="grid gap-6 md:grid-cols-2">{[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-56" />)}</div>
+          <div className="space-y-10">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-80" />)}</div>
         ) : (
-          <div className="program-editorial">
-            {programs?.map((program, index) => (
-              <article key={program.id} className="program-row"><span className="program-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div>
-                <span className="text-xs font-semibold uppercase tracking-wide text-accent-ink">{program.area}</span>
-                <h2 className="mt-2 font-display text-2xl text-teal-deep">
-                  <Link to={`/programs/${program.slug}`} className="hover:text-accent-ink">{program.title}</Link>
-                </h2>
-                <p className="mt-3 flex-1 text-ink-muted">{program.summary}</p>
-                <ul className="mt-4 space-y-1">
-                  {program.experiences.map((exp) => (
-                    <li key={exp.id} className="text-sm text-ink-muted">
-                      · {exp.title}
-                      {exp.status === 'development' && <span className="ml-2 text-xs text-accent-ink">(under development)</span>}
-                      {exp.status === 'placeholder' && <span className="ml-2 text-xs text-accent-ink">(coming soon)</span>}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 flex gap-3">
-                  {/* Learn more opens this program’s own page: /programs/{slug}. Express interest goes to the Get Involved form. */}
-                  <ButtonLink to={`/programs/${program.slug}`} size="sm">{page.learnMore}</ButtonLink>
-                  <ButtonLink to="/get-involved" variant="outline" size="sm">{page.expressInterest}</ButtonLink>
-                </div>
-              </div></article>
-            ))}
-          </div>
+          <>
+            <nav className="program-index" aria-label="Programmes on this page">
+              {list.map((program, index) => (
+                <a key={program.id} href={`#program-${program.slug}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{program.title}</a>
+              ))}
+              {showUpcoming ? <a href="#program-upcoming"><span aria-hidden="true">{String(list.length + 1).padStart(2, '0')}</span>{UPCOMING_PROGRAM}</a> : null}
+            </nav>
+
+            <div className="program-features">
+              {list.map((program, index) => (
+                <article key={program.id} id={`program-${program.slug}`} className="program-feature">
+                  <Link to={`/programs/${program.slug}`} className="program-feature-media" tabIndex={-1} aria-hidden="true">
+                    <img src={programImage(program.slug, index)} alt="" loading="lazy" />
+                    <span className="program-feature-number">{String(index + 1).padStart(2, '0')}</span>
+                  </Link>
+                  <div className="program-feature-copy">
+                    {program.area && program.area !== program.title ? <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent-ink">{program.area}</p> : null}
+                    <h2 className="program-feature-title">
+                      <Link to={`/programs/${program.slug}`}>{program.title}</Link>
+                    </h2>
+                    <p className="mt-4 text-lg leading-relaxed text-ink-muted">{program.summary}</p>
+                    {program.experiences.length ? (
+                      <ul className="program-experiences">
+                        {program.experiences.map((exp) => (
+                          <li key={exp.id}>
+                            {exp.title}
+                            {exp.status === 'development' && <span> · under development</span>}
+                            {exp.status === 'placeholder' && <span> · coming soon</span>}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {/* Learn more opens this programme's own page: /programs/{slug}. Express interest goes to the Get Involved form. */}
+                      <ButtonLink to={`/programs/${program.slug}`}>{page.learnMore}</ButtonLink>
+                      <ButtonLink to="/get-involved" variant="outline">{page.expressInterest}</ButtonLink>
+                    </div>
+                  </div>
+                </article>
+              ))}
+
+              {showUpcoming ? (
+                <article id="program-upcoming" className="program-upcoming">
+                  <span className="program-feature-number" aria-hidden="true">{String(list.length + 1).padStart(2, '0')}</span>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent-ink">In development</p>
+                    <h2 className="program-feature-title">{UPCOMING_PROGRAM}</h2>
+                    <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-muted">Details of this programme will be shared soon. Register your interest to hear first.</p>
+                  </div>
+                  <ButtonLink to="/get-involved" variant="outline">{page.expressInterest}</ButtonLink>
+                </article>
+              ) : null}
+            </div>
+          </>
         )}
       </div>
     </>
