@@ -12,15 +12,13 @@ type FocusCarouselProps<T> = {
   getKey: (item: T) => string
   /** Renders the slide's single link; `tabIndex` and `onFocus` must be passed through to it. */
   renderSlide: (item: T, link: { tabIndex?: number; onFocus: () => void }, itemIndex: number) => ReactNode
-  /** 'coverflow' turns the neighbouring cards away in 3D as the track moves. */
-  variant?: 'flat' | 'coverflow'
 }
 
 /**
  * Centred, looping track. The list is rendered three times so the track can keep
  * moving in one direction; after each move past the middle copy it silently re-centres.
  */
-export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, renderSlide, variant = 'flat' }: FocusCarouselProps<T>) {
+export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, renderSlide }: FocusCarouselProps<T>) {
   const reduced = useReducedMotion()
   const count = stories.length
   const loop = count > 1
@@ -64,7 +62,7 @@ export function FocusCarousel<T>({ items: stories, label, itemLabel, getKey, ren
 
   return (
     <div
-      className={variant === 'coverflow' ? 'story-carousel story-carousel--coverflow' : 'story-carousel'}
+      className="story-carousel"
       role="region"
       aria-label={label}
       aria-roledescription="carousel"
