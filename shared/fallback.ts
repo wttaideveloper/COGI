@@ -150,7 +150,7 @@ export const fallbackPrograms: Program[] = [
     "id": "1",
     "slug": "kingdom-of-god",
     "title": "Discover the Kingdom of God",
-    "summary": "Formational studies that reshape how you see, serve, and shape healthcare.",
+    "summary": "Train and develop Christian healthcare providers to build effective Communities in the Kingdom of God through seminars and small group study.",
     "description": "The Kingdom of God Program is a progressive formational journey that helps you align your life, calling, and service with God’s grand narrative.",
     "area": "Discover the Kingdom of God",
     "order": 1,
@@ -175,7 +175,7 @@ export const fallbackPrograms: Program[] = [
     "id": "2",
     "slug": "missional-training",
     "title": "Missional Healthcare Courses",
-    "summary": "Missional trainings that shape you for Kingdom engagement.",
+    "summary": "Equipping and building a missional heart and mind among healthcare providers for the extension of God’s Kingdom.",
     "description": "The Missional Training Program helps healthcare students and professionals discern their place within God’s mission in the world. Grounded in Scripture, it invites you to see healthcare as missional.",
     "area": "Missional Healthcare Courses",
     "order": 2,
@@ -193,6 +193,18 @@ export const fallbackPrograms: Program[] = [
         "title": "Missional Health Course",
         "description": "A five-day residential training program that invites you to see your life and healthcare calling within the bigger picture of God’s mission in the world.",
         "status": "active"
+      },
+      {
+        "id": "mentoring",
+        "title": "Mentoring Program",
+        "description": "Intentional mentoring and coaching for those in healthcare.",
+        "status": "active"
+      },
+      {
+        "id": "institute",
+        "title": "Institute of Missional Healthcare",
+        "description": "A planned institute to expand training pathways in missional healthcare.",
+        "status": "development"
       }
     ]
   },
@@ -200,7 +212,7 @@ export const fallbackPrograms: Program[] = [
     "id": "3",
     "slug": "care-for-the-caregiver",
     "title": "Care for the Caregiver",
-    "summary": "Trainings and workshops that equip you to navigate the emotional, relational, and vocational challenges of caregiving.",
+    "summary": "Helping healthcare providers handle the stress and emotional challenges as a caregiver.",
     "description": "Caregivers need care too. Those who devote themselves to caring for others often find it difficult to receive care themselves. The demands of caregiving can take a toll on emotional, relational, and personal well-being.",
     "area": "Care for the Caregiver",
     "order": 3,
@@ -219,7 +231,7 @@ export const fallbackPrograms: Program[] = [
     "id": "4",
     "slug": "missional-church-healthcare",
     "title": "The Church and Missional Healthcare",
-    "summary": "Seminars and programs envisioning church leaders and healthcare professionals for collaborative, missional engagement.",
+    "summary": "Enabling church leaders and key healthcare professionals within the church to engage collaboratively in God’s mission through healthcare.",
     "description": "Equipping church leaders and healthcare workers to embrace healthcare as a vital expression of God’s redemptive work in the world.",
     "area": "The Church and Missional Healthcare",
     "order": 4,
@@ -453,7 +465,8 @@ export const fallbackTestimonials: Testimonial[] = [
     "program": "Care for the Caregiver",
     "featured": true,
     "mediaType": "written",
-    "quote": "The Care for the Caregiver (C4C) Program helps create a safe space for reflection, emotional renewal, and spiritual strengthening. Through practical sessions on listening, communication, caring for the grieving, resilience, and Christ-centered caregiving, it equips us with valuable tools to care for ourselves and others more effectively. A deeply enriching and transformative experience that affirms the vital importance of caring for caregivers."
+    "quote": "The Care for the Caregiver (C4C) Program helps create a safe space for reflection, emotional renewal, and spiritual strengthening. Through practical sessions on listening, communication, caring for the grieving, resilience, and Christ-centered caregiving, it equips us with valuable tools to care for ourselves and others more effectively. A deeply enriching and transformative experience that affirms the vital importance of caring for caregivers.",
+    "photoUrl": "/images/people/stella-osorio.jpg"
   },
   {
     "id": "olawale-igbekoyi",
@@ -462,7 +475,8 @@ export const fallbackTestimonials: Testimonial[] = [
     "program": "The Church and Missional Healthcare",
     "featured": true,
     "mediaType": "written",
-    "quote": "The HEAL Seminar renewed my sense of calling as a physician and minister, deepening my understanding of the Church’s role in health, healing, and wholeness. It strengthened my conviction to bring healthcare and the Church closer together and inspired me to share this vision with fellow pastors and healthcare professionals."
+    "quote": "The HEAL Seminar renewed my sense of calling as a physician and minister, deepening my understanding of the Church’s role in health, healing, and wholeness. It strengthened my conviction to bring healthcare and the Church closer together and inspired me to share this vision with fellow pastors and healthcare professionals.",
+    "photoUrl": "/images/people/olawale-igbekoyi.jpg"
   },
   {
     "id": "abhilash-pappala",
@@ -471,7 +485,8 @@ export const fallbackTestimonials: Testimonial[] = [
     "program": "Discover the Kingdom of God",
     "featured": true,
     "mediaType": "written",
-    "quote": "Kingdom of God studies have transformed the way I understand and live my faith. They led me to genuine repentance and a deeper understanding of God’s grace and Kingdom purpose. Seeing life through a Kingdom lens has reshaped my attitudes, relationships, decisions, and stewardship, bringing greater clarity, purpose, and joy to everyday life."
+    "quote": "Kingdom of God studies have transformed the way I understand and live my faith. They led me to genuine repentance and a deeper understanding of God’s grace and Kingdom purpose. Seeing life through a Kingdom lens has reshaped my attitudes, relationships, decisions, and stewardship, bringing greater clarity, purpose, and joy to everyday life.",
+    "photoUrl": "/images/people/abhilash-pappala.jpg"
   },
   {
     "id": "joash",
@@ -480,7 +495,8 @@ export const fallbackTestimonials: Testimonial[] = [
     "program": "Missional Healthcare Courses",
     "featured": true,
     "mediaType": "written",
-    "quote": "The Missional Health Course has changed the way I see my faith, my identity, and my calling as a healthcare professional. It helped me understand more deeply what it means to live by God’s grace and be a co-worker with Christ in bringing His Shalom into the world. Its lessons continue to shape my daily walk with God and how I practise healthcare, strengthening my desire to live out my faith and share this GOOD NEWS with others."
+    "quote": "The Missional Health Course has changed the way I see my faith, my identity, and my calling as a healthcare professional. It helped me understand more deeply what it means to live by God’s grace and be a co-worker with Christ in bringing His Shalom into the world. Its lessons continue to shape my daily walk with God and how I practise healthcare, strengthening my desire to live out my faith and share this GOOD NEWS with others.",
+    "photoUrl": "/images/people/joash.jpg"
   },
   {
     "id": "frances-anne-catipay",
@@ -498,7 +514,17 @@ export const fallbackTestimonials: Testimonial[] = [
     "program": "Discover the Kingdom of God",
     "featured": false,
     "mediaType": "written",
-    "quote": "Kingdom of God studies are highly interactive and practical, helping translate biblical teaching into everyday Kingdom living. They move beyond theory, guiding participants toward intentional steps shaped by God’s reign. The “I WILL” statements provide a simple framework for reflection and accountability, helping participants recognize and sustain their growth toward a Kingdom-centered lifestyle."
+    "quote": "Kingdom of God studies are highly interactive and practical, helping translate biblical teaching into everyday Kingdom living. They move beyond theory, guiding participants toward intentional steps shaped by God’s reign. The “I WILL” statements provide a simple framework for reflection and accountability, helping participants recognize and sustain their growth toward a Kingdom-centered lifestyle.",
+    "photoUrl": "/images/people/blessena.jpg"
+  },
+  {
+    "id": "nsenga-gideon",
+    "author": "Nsenga Gideon",
+    "country": "Uganda",
+    "program": "Missional Healthcare Courses",
+    "featured": false,
+    "mediaType": "written",
+    "quote": "Having experienced the Missional Health Course as a participant in 2023, I had the privilege of coordinating it in Uganda in 2026. It was deeply encouraging to see how the course shaped participants' understanding of their faith, calling, and purpose in healthcare. Their personal stories reflected a renewed commitment to living out their faith through their profession. Many are now serving in hospitals across Uganda, carrying this missional vision into practice. My prayer is to see this impact multiply across the country."
   }
 ]
 

@@ -189,8 +189,8 @@
   "customPages": [],
   "homepage": {
     "heroHeadline": "Equipping healthcare professionals to advance the Kingdom of God",
-    "heroIntro": "Join our global Christian community actively on mission for God.",
-    "heroHeadlineSize": 96,
+    "heroIntro": "",
+    "heroHeadlineSize": 56,
     "heroHeadlineCase": "as-typed",
     "heroMedia": "video",
     "heroVideoUrl": "/videos/intro.mp4",
@@ -244,7 +244,7 @@
         "id": "mission",
         "label": "Mission",
         "enabled": true,
-        "order": 2,
+        "order": 3,
         "summary": "Mission statement and scripture",
         "kind": "built-in"
       },
@@ -252,7 +252,7 @@
         "id": "portfolio",
         "label": "What we do",
         "enabled": true,
-        "order": 4,
+        "order": 5,
         "summary": "Ministry areas",
         "kind": "built-in"
       },
@@ -260,7 +260,7 @@
         "id": "methods",
         "label": "How we work",
         "enabled": true,
-        "order": 3,
+        "order": 4,
         "summary": "Encourage, Equip, Envision, Empower",
         "kind": "built-in"
       },
@@ -268,7 +268,7 @@
         "id": "impact",
         "label": "Key numbers",
         "enabled": true,
-        "order": 5,
+        "order": 6,
         "summary": "Countries, people, and programs",
         "kind": "built-in",
         "animation": "zoom"
@@ -277,7 +277,7 @@
         "id": "stories",
         "label": "Featured stories",
         "enabled": true,
-        "order": 6,
+        "order": 7,
         "summary": "Story cards from the library",
         "kind": "built-in",
         "animation": "fade"
@@ -286,7 +286,7 @@
         "id": "events",
         "label": "Next event",
         "enabled": true,
-        "order": 7,
+        "order": 9,
         "summary": "The upcoming featured event",
         "kind": "built-in"
       },
@@ -294,7 +294,7 @@
         "id": "donate",
         "label": "Give",
         "enabled": true,
-        "order": 8,
+        "order": 10,
         "summary": "Invite people to donate",
         "kind": "built-in"
       },
@@ -302,7 +302,7 @@
         "id": "newsletterBanner",
         "label": "Highlight banner",
         "enabled": false,
-        "order": 9,
+        "order": 12,
         "summary": "A short callout under the welcome",
         "kind": "built-in"
       },
@@ -310,7 +310,7 @@
         "id": "legacy",
         "label": "Our story",
         "enabled": false,
-        "order": 10,
+        "order": 13,
         "summary": "Who we are and why we exist",
         "kind": "built-in"
       },
@@ -318,7 +318,7 @@
         "id": "video",
         "label": "Intro video",
         "enabled": true,
-        "order": 2.5,
+        "order": 2,
         "summary": "Film or photo introduction",
         "kind": "built-in"
       },
@@ -326,7 +326,7 @@
         "id": "splitPrograms",
         "label": "Programs (photo + text)",
         "enabled": false,
-        "order": 12,
+        "order": 14,
         "summary": "Photo on one side, words on the other",
         "kind": "built-in",
         "title": "Programs",
@@ -342,7 +342,7 @@
         "id": "splitStories",
         "label": "Stories (photo + text)",
         "enabled": false,
-        "order": 13,
+        "order": 15,
         "summary": "Photo on one side, words on the other",
         "kind": "built-in",
         "title": "Stories of transformation",
@@ -357,16 +357,16 @@
         "id": "map",
         "label": "Where we serve",
         "enabled": true,
-        "order": 14,
+        "order": 11,
         "summary": "Map of countries",
         "kind": "built-in"
       },
       {
         "id": "testimonials",
         "label": "Testimonials",
-        "enabled": false,
-        "order": 15,
-        "summary": "Rotating quotes and short clips",
+        "enabled": true,
+        "order": 8,
+        "summary": "All full written testimonials (Read more lands here)",
         "kind": "built-in"
       },
       {
@@ -394,12 +394,12 @@
       "closingImageUrl": "/images/cogi-community.jpg",
       "closingPrimaryLabel": "Join the movement",
       "closingPrimaryHref": "/get-involved",
-      "closingSecondaryLabel": "Support the mission",
+      "closingSecondaryLabel": "Give now",
       "closingSecondaryHref": "/donate",
       "newsletterTitle": "Stay connected",
       "newsletterDescription": "Subscribe to receive updates on programs, events, and stories from the COGI community.",
-      "testimonialsEyebrow": "Voices from the fellowship",
-      "testimonialsTitle": "From volunteers and partners",
+      "testimonialsEyebrow": "Testimonials",
+      "testimonialsTitle": "In their own words",
       "eyebrow": "Companions of Grace International",
       "secondaryCtaLabel": "Explore Our Programs",
       "secondaryCtaHref": "/programs",
@@ -409,7 +409,7 @@
       "legacyTitle": "Communities of Grace in healthcare",
       "legacyBody": "We are a global fellowship of Christ-followers cultivating Communities of Grace in healthcare by accompanying individuals and communities to develop a Kingdom perspective that shapes life, vocation, and service.",
       "videoTitle": "Meet Companions of Grace",
-      "videoDescription": "A glimpse of our community, our calling, and the people we serve.",
+      "videoDescription": "",
       "videoImageUrl": "/images/cogi-video-thumb.jpg",
       "videoUrl": "",
       "methodsTitle": "Our methods",
@@ -459,7 +459,7 @@
     },
     "about": {
       "heroTitle": "Vision & mission",
-      "heroSubtitle": "Equipping healthcare professionals for Kingdom engagement",
+      "heroSubtitle": "",
       "imageUrl": "/images/cogi-enable.jpg",
       "visionTitle": "Our vision",
       "visionBody": "The Global Christian Healthcare Community actively on Mission for God.",
@@ -664,21 +664,24 @@
           "name": "Abraham Thomas",
           "title": "Chairman",
           "country": "United States",
-          "bio": "With over three decades of experience in healthcare and church leadership, Abe serves as Chairman of the COGI Board. Based in New Jersey, he is a practicing pediatrician, President of the U.S. Chapter of Helping Hands for Hospitals, and an Elder at The Life Christian Church in West Orange. He and his wife, Ruby, have two sons, Ashish and Vivek; Vivek is married to Savannah, and they have a daughter, Georgia."
+          "bio": "With over three decades of experience in healthcare and church leadership, Abe serves as Chairman of the COGI Board. Based in New Jersey, he is a practicing pediatrician, President of the U.S. Chapter of Helping Hands for Hospitals, and an Elder at The Life Christian Church in West Orange. He and his wife, Ruby, have two sons, Ashish and Vivek; Vivek is married to Savannah, and they have a daughter, Georgia.",
+          "imageUrl": "/images/people/abraham-thomas.jpg"
         },
         {
           "id": "mathew-george",
           "name": "Mathew George Mulavelil",
           "title": "CEO & President",
           "country": "India",
-          "bio": "Mathew George Mulavelil has devoted much of his career to healthcare mission, leadership, and formation. He spent two decades with the Emmanuel Hospital Association (EHA), based at Duncan Hospital, where he and his wife, Latha Mathew, pioneered its dental missions, establishing 14 dental units across the network, including the first at Duncan Hospital. He later served as Managing Director of Duncan Hospital. He then spent seven years with the Evangelical Medical Fellowship of India (EMFI), leading its Missions Department, where he developed mission training initiatives and strengthened its graduate ministry. As CEO and President of COGI, he continues to equip and mentor healthcare professionals for Kingdom engagement. He and Latha have a daughter, Rachel."
+          "bio": "Mathew George Mulavelil has devoted much of his career to healthcare mission, leadership, and formation. He spent two decades with the Emmanuel Hospital Association (EHA), based at Duncan Hospital, where he and his wife, Latha Mathew, pioneered its dental missions, establishing 14 dental units across the network, including the first at Duncan Hospital. He later served as Managing Director of Duncan Hospital. He then spent seven years with the Evangelical Medical Fellowship of India (EMFI), leading its Missions Department, where he developed mission training initiatives and strengthened its graduate ministry. As CEO and President of COGI, he continues to equip and mentor healthcare professionals for Kingdom engagement. He and Latha have a daughter, Rachel.",
+          "imageUrl": "/images/people/mathew-george.jpg"
         },
         {
           "id": "charles-faust",
           "name": "Charles Faust",
           "title": "Treasurer",
           "country": "United States",
-          "bio": "Chuck is a retired business executive who brings extensive global leadership experience from senior operating and financial roles with multinational companies headquartered in the United States, Japan, and Hong Kong. As COGI’s Treasurer and a close advisor to the CEO, he provides leadership in the development and oversight of the organization’s financial and administrative systems. He also contributes to COGI’s curriculum, particularly the Care for the Caregiver program, and assists with editing training resources. Chuck serves as an Elder in his local church. He and his wife, Mary, have been married for 40 years and live near Boise, Idaho, where they enjoy time with their three children and six grandchildren."
+          "bio": "Chuck is a retired business executive who brings extensive global leadership experience from senior operating and financial roles with multinational companies headquartered in the United States, Japan, and Hong Kong. As COGI’s Treasurer and a close advisor to the CEO, he provides leadership in the development and oversight of the organization’s financial and administrative systems. He also contributes to COGI’s curriculum, particularly the Care for the Caregiver program, and assists with editing training resources. Chuck serves as an Elder in his local church. He and his wife, Mary, have been married for 40 years and live near Boise, Idaho, where they enjoy time with their three children and six grandchildren.",
+          "imageUrl": "/images/people/charles-faust.jpg"
         },
         {
           "id": "ted-lang",
@@ -699,14 +702,16 @@
           "name": "Enoch Osafo",
           "title": "Board Member",
           "country": "Ghana",
-          "bio": "Mr. Enoch Osafo is a Lay Preacher in the Methodist Church Ghana, a registered Pharmacist with a Master’s in Public Health and an LLB. He is deeply committed to discipleship, initiatives of compassion, and the integration of faith and work. As former Health Director of the Methodist Church Ghana and Acting Director of Methodist Development and Relief Services, he helped strengthen the Church’s health and humanitarian ministries. His commitment to equipping healthcare professionals for mission led to the formation of the Annual Methodist Health Professionals Conference and Methodist Health Students in Mission. He has also engaged with US-based 501(c) organizations and the World Bank, strengthening systems that promote health and human dignity. He and his wife, Dr. Charlotte Osafo, a nephrologist and pioneer in kidney transplantation in Ghana, have four children—Sally, Benny, Lisbeth, and Lizette."
+          "bio": "Mr. Enoch Osafo is a Lay Preacher in the Methodist Church Ghana, a registered Pharmacist with a Master’s in Public Health and an LLB. He is deeply committed to discipleship, initiatives of compassion, and the integration of faith and work. As former Health Director of the Methodist Church Ghana and Acting Director of Methodist Development and Relief Services, he helped strengthen the Church’s health and humanitarian ministries. His commitment to equipping healthcare professionals for mission led to the formation of the Annual Methodist Health Professionals Conference and Methodist Health Students in Mission. He has also engaged with US-based 501(c) organizations and the World Bank, strengthening systems that promote health and human dignity. He and his wife, Dr. Charlotte Osafo, a nephrologist and pioneer in kidney transplantation in Ghana, have four children—Sally, Benny, Lisbeth, and Lizette.",
+          "imageUrl": "/images/people/enoch-osafo.jpg"
         },
         {
           "id": "molly-thomas",
           "name": "Molly Thomas",
           "title": "Board Member",
           "country": "United Kingdom",
-          "bio": "Molly is a dermatologist with over two decades of experience in mission healthcare, having served as a Consultant and Head of the Department at two mission hospitals in rural India before relocating to the United Kingdom. She remains deeply committed to nurturing Kingdom-minded healthcare professionals and strengthening healthcare mission initiatives. She and her husband, Viju John, a pediatric surgeon, have three children."
+          "bio": "Molly is a dermatologist with over two decades of experience in mission healthcare, having served as a Consultant and Head of the Department at two mission hospitals in rural India before relocating to the United Kingdom. She remains deeply committed to nurturing Kingdom-minded healthcare professionals and strengthening healthcare mission initiatives. She and her husband, Viju John, a pediatric surgeon, have three children.",
+          "imageUrl": "/images/people/molly-thomas.jpg"
         }
       ]
     },
@@ -938,6 +943,22 @@
           "region": "Asia-Pacific",
           "title": "",
           "bio": ""
+        },
+        {
+          "id": "usa-frank",
+          "name": "Frank",
+          "country": "United States",
+          "region": "North America",
+          "title": "",
+          "bio": ""
+        },
+        {
+          "id": "usa-joyce",
+          "name": "Joyce",
+          "country": "United States",
+          "region": "North America",
+          "title": "",
+          "bio": ""
         }
       ]
     },
@@ -977,7 +998,7 @@
         "id": "1",
         "slug": "kingdom-of-god",
         "title": "Discover the Kingdom of God",
-        "summary": "Formational studies that reshape how you see, serve, and shape healthcare.",
+        "summary": "Train and develop Christian healthcare providers to build effective Communities in the Kingdom of God through seminars and small group study.",
         "description": "The Kingdom of God Program is a progressive formational journey that helps you align your life, calling, and service with God’s grand narrative.",
         "area": "Discover the Kingdom of God",
         "order": 1,
@@ -1004,7 +1025,7 @@
         "id": "2",
         "slug": "missional-training",
         "title": "Missional Healthcare Courses",
-        "summary": "Missional trainings that shape you for Kingdom engagement.",
+        "summary": "Equipping and building a missional heart and mind among healthcare providers for the extension of God’s Kingdom.",
         "description": "The Missional Training Program helps healthcare students and professionals discern their place within God’s mission in the world. Grounded in Scripture, it invites you to see healthcare as missional.",
         "area": "Missional Healthcare Courses",
         "order": 2,
@@ -1022,6 +1043,18 @@
             "title": "Missional Health Course",
             "description": "A five-day residential training program that invites you to see your life and healthcare calling within the bigger picture of God’s mission in the world.",
             "status": "active"
+          },
+          {
+            "id": "mentoring",
+            "title": "Mentoring Program",
+            "description": "Intentional mentoring and coaching for those in healthcare.",
+            "status": "active"
+          },
+          {
+            "id": "institute",
+            "title": "Institute of Missional Healthcare",
+            "description": "A planned institute to expand training pathways in missional healthcare.",
+            "status": "development"
           }
         ],
         "body": "The Missional Training Program helps healthcare students and professionals discern their place within God’s mission in the world. Grounded in Scripture, it invites you to see healthcare as missional.",
@@ -1031,7 +1064,7 @@
         "id": "3",
         "slug": "care-for-the-caregiver",
         "title": "Care for the Caregiver",
-        "summary": "Trainings and workshops that equip you to navigate the emotional, relational, and vocational challenges of caregiving.",
+        "summary": "Helping healthcare providers handle the stress and emotional challenges as a caregiver.",
         "description": "Caregivers need care too. Those who devote themselves to caring for others often find it difficult to receive care themselves. The demands of caregiving can take a toll on emotional, relational, and personal well-being.",
         "area": "Care for the Caregiver",
         "order": 3,
@@ -1052,7 +1085,7 @@
         "id": "4",
         "slug": "missional-church-healthcare",
         "title": "The Church and Missional Healthcare",
-        "summary": "Seminars and programs envisioning church leaders and healthcare professionals for collaborative, missional engagement.",
+        "summary": "Enabling church leaders and key healthcare professionals within the church to engage collaboratively in God’s mission through healthcare.",
         "description": "Equipping church leaders and healthcare workers to embrace healthcare as a vital expression of God’s redemptive work in the world.",
         "area": "The Church and Missional Healthcare",
         "order": 4,
@@ -1195,7 +1228,8 @@
         "featured": true,
         "mediaType": "written",
         "quote": "The Care for the Caregiver (C4C) Program helps create a safe space for reflection, emotional renewal, and spiritual strengthening. Through practical sessions on listening, communication, caring for the grieving, resilience, and Christ-centered caregiving, it equips us with valuable tools to care for ourselves and others more effectively. A deeply enriching and transformative experience that affirms the vital importance of caring for caregivers.",
-        "status": "published"
+        "status": "published",
+        "imageUrl": "/images/people/stella-osorio.jpg"
       },
       {
         "id": "olawale-igbekoyi",
@@ -1205,7 +1239,8 @@
         "featured": true,
         "mediaType": "written",
         "quote": "The HEAL Seminar renewed my sense of calling as a physician and minister, deepening my understanding of the Church’s role in health, healing, and wholeness. It strengthened my conviction to bring healthcare and the Church closer together and inspired me to share this vision with fellow pastors and healthcare professionals.",
-        "status": "published"
+        "status": "published",
+        "imageUrl": "/images/people/olawale-igbekoyi.jpg"
       },
       {
         "id": "abhilash-pappala",
@@ -1215,7 +1250,8 @@
         "featured": true,
         "mediaType": "written",
         "quote": "Kingdom of God studies have transformed the way I understand and live my faith. They led me to genuine repentance and a deeper understanding of God’s grace and Kingdom purpose. Seeing life through a Kingdom lens has reshaped my attitudes, relationships, decisions, and stewardship, bringing greater clarity, purpose, and joy to everyday life.",
-        "status": "published"
+        "status": "published",
+        "imageUrl": "/images/people/abhilash-pappala.jpg"
       },
       {
         "id": "joash",
@@ -1225,7 +1261,8 @@
         "featured": true,
         "mediaType": "written",
         "quote": "The Missional Health Course has changed the way I see my faith, my identity, and my calling as a healthcare professional. It helped me understand more deeply what it means to live by God’s grace and be a co-worker with Christ in bringing His Shalom into the world. Its lessons continue to shape my daily walk with God and how I practise healthcare, strengthening my desire to live out my faith and share this GOOD NEWS with others.",
-        "status": "published"
+        "status": "published",
+        "imageUrl": "/images/people/joash.jpg"
       },
       {
         "id": "frances-anne-catipay",
@@ -1245,6 +1282,17 @@
         "featured": false,
         "mediaType": "written",
         "quote": "Kingdom of God studies are highly interactive and practical, helping translate biblical teaching into everyday Kingdom living. They move beyond theory, guiding participants toward intentional steps shaped by God’s reign. The “I WILL” statements provide a simple framework for reflection and accountability, helping participants recognize and sustain their growth toward a Kingdom-centered lifestyle.",
+        "status": "published",
+        "imageUrl": "/images/people/blessena.jpg"
+      },
+      {
+        "id": "nsenga-gideon",
+        "author": "Nsenga Gideon",
+        "country": "Uganda",
+        "program": "Missional Healthcare Courses",
+        "featured": false,
+        "mediaType": "written",
+        "quote": "Having experienced the Missional Health Course as a participant in 2023, I had the privilege of coordinating it in Uganda in 2026. It was deeply encouraging to see how the course shaped participants' understanding of their faith, calling, and purpose in healthcare. Their personal stories reflected a renewed commitment to living out their faith through their profession. Many are now serving in hospitals across Uganda, carrying this missional vision into practice. My prayer is to see this impact multiply across the country.",
         "status": "published"
       }
     ],

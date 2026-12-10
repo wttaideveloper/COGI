@@ -19,11 +19,14 @@ async function notifyInbox(payload: Record<string, unknown>) {
 export async function submitGetInvolved(data: GetInvolvedFormData): Promise<{ success: boolean; message: string }> {
   const message = [
     data.message,
-    data.profession ? `Profession / course: ${data.profession}` : '',
+    data.pathway === 'register' ? 'Request: register for a program' : '',
+    data.profession ? `Profession: ${data.profession}` : '',
+    data.course ? `Course: ${data.course}` : '',
     data.organization ? `Organization / church: ${data.organization}` : '',
     data.country ? `Country: ${data.country}` : '',
     data.preferredContact ? `Preferred contact: ${data.preferredContact}` : '',
-    data.roleArea ? `Role / area: ${data.roleArea}` : '',
+    data.role ? `Role: ${data.role}` : '',
+    data.roleArea ? `Area of preference: ${data.roleArea}` : '',
     data.programInterest ? `Program: ${data.programInterest}` : '',
   ].filter(Boolean).join('\n')
 
@@ -33,7 +36,7 @@ export async function submitGetInvolved(data: GetInvolvedFormData): Promise<{ su
     phone: data.phone,
     type: 'join',
     pathway: data.pathway,
-    roleArea: data.roleArea,
+    roleArea: [data.role, data.roleArea].filter(Boolean).join(' · ') || undefined,
     programInterest: data.programInterest,
     message,
   })

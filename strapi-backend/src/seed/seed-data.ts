@@ -295,31 +295,7 @@ export const partnersData = [
   { name: 'Healthcare Missions Network', slug: 'healthcare-missions', region: 'International', order: 5, url: 'https://coginternational.org/', description: 'A collaborative network of healthcare mission partners walking with COGI.' },
 ];
 
-export const testimonialsData = [
-  {
-    author: 'Mr. Charles Faust',
-    authorTitle: 'Secretary, COGI Board',
-    quote: '<p>It was in February, 2013 that God opened a pathway to my being a part of this movement. Only a few months earlier I would have scoffed if someone had told me I would shortly be headed to India, but God is amazing!</p>',
-    mediaType: 'written',
-    country: 'United States',
-    featured: true,
-  },
-  {
-    author: 'Mr. Paul East',
-    authorTitle: 'Board Member',
-    quote: '<p>Healthcare professionals have a unique opportunity to come alongside, to care and to witness, by action and words, to persons who are often at critical times in their lives and open to respond to the Good News.</p>',
-    mediaType: 'written',
-    country: 'United States',
-    featured: true,
-  },
-  {
-    author: 'Dr. Sunil Abraham',
-    authorTitle: 'Board Member',
-    quote: '<p>COG provides healthcare workers resources and people who will walk with them in this often hard and lonely journey.</p>',
-    mediaType: 'written',
-    featured: false,
-  },
-];
+export const testimonialsData: Array<Record<string, unknown>> = [];
 
 export const locationsData = [
   { country: 'United States', region: 'Americas & Africa', summary: 'Board leadership and North American healthcare fellowship.', latitude: 40.7128, longitude: -74.006, featured: true },

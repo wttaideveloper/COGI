@@ -31,7 +31,7 @@
     },
     "pathway": {
       "type": "enumeration",
-      "enum": ["pray", "participate", "partner"]
+      "enum": ["pray", "register", "participate", "partner"]
     },
     "message": {
       "type": "text",

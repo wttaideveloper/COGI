@@ -12,7 +12,7 @@ export function AboutPage() {
   const defaults = defaultSiteCopy.about
   const page = copy.about
   const heroTitle = page.heroTitle?.trim() || defaults.heroTitle
-  const heroSubtitle = page.heroSubtitle?.trim() || defaults.heroSubtitle
+  const heroSubtitle = (page.heroSubtitle ?? defaults.heroSubtitle)?.trim()
   const visionTitle = page.visionTitle?.trim() || defaults.visionTitle
   const visionBody = page.visionBody?.trim() || defaults.visionBody
   const missionTitle = page.missionTitle?.trim() || defaults.missionTitle

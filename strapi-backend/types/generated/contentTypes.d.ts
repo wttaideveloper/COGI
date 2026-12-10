@@ -507,7 +507,7 @@ export interface ApiContactEnquiryContactEnquiry
     message: Schema.Attribute.Text & Schema.Attribute.Required;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     notes: Schema.Attribute.Text & Schema.Attribute.Private;
-    pathway: Schema.Attribute.Enumeration<['pray', 'participate', 'partner']>;
+    pathway: Schema.Attribute.Enumeration<['pray', 'register', 'participate', 'partner']>;
     phone: Schema.Attribute.String;
     program: Schema.Attribute.Relation<'manyToOne', 'api::program.program'>;
     publishedAt: Schema.Attribute.DateTime;

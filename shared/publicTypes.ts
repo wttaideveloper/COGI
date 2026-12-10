@@ -244,8 +244,10 @@ export interface GetInvolvedFormData {
   name: string
   email: string
   phone?: string
-  pathway: 'pray' | 'participate' | 'partner'
+  pathway: 'pray' | 'register' | 'participate' | 'partner'
   profession?: string
+  course?: string
+  role?: string
   organization?: string
   country?: string
   preferredContact?: 'email' | 'whatsapp'

@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { getTestimonials, testimonialAnchor } from '@/api/testimonials'
 import { SEO } from '@/components/ui/SEO'
 import { PageHero, Skeleton } from '@/components/ui/Card'
-import { TestimonialPortrait } from '@/components/home/TestimonialThumbnails'
+import { TestimonialList, highlightTestimonial } from '@/components/home/TestimonialList'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
 
 export function TestimonialsPage() {
@@ -23,7 +23,7 @@ export function TestimonialsPage() {
     if (!node) return
     const timer = window.setTimeout(() => {
       node.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      node.focus({ preventScroll: true })
+      highlightTestimonial(node)
     }, 60)
     return () => window.clearTimeout(timer)
   }, [hash, isLoading])
@@ -37,28 +37,7 @@ export function TestimonialsPage() {
           <div className="space-y-8">{[1, 2, 3].map(i => <Skeleton key={i} className="h-56" />)}</div>
         ) : (
           <>
-            {written.length ? (
-              <nav className="testimonial-index" aria-label="Testimonials on this page">
-                {written.map(t => <a key={t.id} href={`#${testimonialAnchor(t)}`}>{t.author}</a>)}
-              </nav>
-            ) : null}
-
-            <div className="testimonial-list">
-              {written.map(t => (
-                <article key={t.id} id={testimonialAnchor(t)} tabIndex={-1} className="testimonial-full">
-                  <TestimonialPortrait testimonial={t} className="testimonial-full-portrait" />
-                  <div>
-                    {t.caption ? <h2 className="testimonial-full-caption">{t.caption}</h2> : null}
-                    <blockquote className="testimonial-full-quote"><p>{t.quote}</p></blockquote>
-                    <footer className="mt-5">
-                      <cite className="not-italic font-semibold text-teal-deep">{t.author}</cite>
-                      {t.role ? <span className="text-ink-muted"> · {t.role}</span> : null}
-                      {(t.country || t.program) ? <p className="mt-1 text-sm text-accent-ink">{[t.program, t.country].filter(Boolean).join(' · ')}</p> : null}
-                    </footer>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <TestimonialList items={written} />
 
             {videos.length ? (
               <section className="mt-16">

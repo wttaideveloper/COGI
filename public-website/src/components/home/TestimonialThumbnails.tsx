@@ -25,10 +25,13 @@ function firstSentence(text: string) {
   return text.split(/(?<=[.!?])\s/)[0]
 }
 
-function TestimonialCard({ item, index, hidden }: { item: Testimonial; index: number; hidden?: boolean }) {
+type HrefFor = (item: Testimonial) => string
+const testimonialsPageHref: HrefFor = item => `/resources/testimonials#${testimonialAnchor(item)}`
+
+function TestimonialCard({ item, index, hidden, hrefFor }: { item: Testimonial; index: number; hidden?: boolean; hrefFor: HrefFor }) {
   return (
     <Link
-      to={`/resources/testimonials#${testimonialAnchor(item)}`}
+      to={hrefFor(item)}
       className="testimonial-card"
       style={{ ['--accent' as string]: ACCENTS[index % ACCENTS.length] } as CSSProperties}
       tabIndex={hidden ? -1 : undefined}
@@ -61,7 +64,7 @@ function TestimonialCard({ item, index, hidden }: { item: Testimonial; index: nu
  * focus and with the Pause button; with reduced motion it becomes a still, swipeable row.
  * Each card opens the full testimonial on the Testimonials page.
  */
-export function TestimonialThumbnails({ items }: { items: Testimonial[] }) {
+export function TestimonialThumbnails({ items, hrefFor = testimonialsPageHref }: { items: Testimonial[]; hrefFor?: HrefFor }) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
   if (!items.length) return null
@@ -80,7 +83,7 @@ export function TestimonialThumbnails({ items }: { items: Testimonial[] }) {
             const copy = set > 0 || position >= items.length
             return (
               <li key={`${set}-${position}-${item.id}`} className="testimonial-marquee-item" aria-hidden={copy || undefined}>
-                <TestimonialCard item={item} index={position % items.length} hidden={copy} />
+                <TestimonialCard item={item} index={position % items.length} hidden={copy} hrefFor={hrefFor} />
               </li>
             )
           }))}

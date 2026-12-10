@@ -81,7 +81,7 @@ export const SECTION_HINTS: Record<string, string> = {
   portfolio: 'Programmes as a 2 × 2 grid (photos from Programs)',
   map: 'Rotating globe with country panel',
   stories: 'Four featured testimonials, moving carousel',
-  testimonials: 'Rotating quotes and clips',
+  testimonials: 'All full testimonials (Read more lands here)',
   events: "What's new: upcoming events",
   newsletter: 'Signup form',
   donate: 'Closing invitation and buttons',

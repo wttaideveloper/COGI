@@ -18,9 +18,9 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
 import { WhereWeServeSection } from '@/components/home/WhereWeServeSection'
 import { CustomHomeSection, SplitBand, isCustomHomeSection, isSplitHomeSection } from '@/components/home/CustomSection'
-import { TestimonialCarousel } from '@/components/home/TestimonialCarousel'
 import { TestimonialThumbnails } from '@/components/home/TestimonialThumbnails'
-import { homepageTestimonials } from '@/api/testimonials'
+import { homepageTestimonials, testimonialAnchor } from '@/api/testimonials'
+import { TestimonialList, highlightTestimonial } from '@/components/home/TestimonialList'
 import { siteImages } from '@/data/siteCopy'
 import { MediaPreview } from '@/components/ui/MediaPreview'
 import { programImage } from '@/lib/programImages'
@@ -51,7 +51,10 @@ export function HomePage() {
     if (!target) return
     const node = document.getElementById(target)
     if (!node) return
-    const timer = window.setTimeout(() => node.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80)
+    const timer = window.setTimeout(() => {
+      node.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      highlightTestimonial(node)
+    }, 80)
     return () => window.clearTimeout(timer)
   }, [isLoading, locationParam, locations, hash])
 
@@ -72,8 +75,9 @@ export function HomePage() {
   const matchedStories = stories?.filter((s) => homepage.storiesTeaser.featuredStoryIds.includes(s.id)) ?? []
   const featuredStories = [...matchedStories, ...(stories || []).filter(story => !matchedStories.some(item => item.id === story.id))]
   const heroHeadline = site.homepage.heroHeadline || homepage.hero.headline
-  const heroIntro = site.homepage.heroIntro || homepage.hero.intro
-  const heroHeadlineSize = site.homepage.heroHeadlineSize || 64
+  // An empty sub-line saved in the admin hides it; only a missing value falls back to the default.
+  const heroIntro = site.homepage.heroIntro ?? homepage.hero.intro
+  const heroHeadlineSize = site.homepage.heroHeadlineSize || 56
   const heroHeadlineCase = site.homepage.heroHeadlineCase || 'uppercase'
   const primaryCtaLabel = site.homepage.primaryCtaLabel || homepage.hero.primaryCta.label
   const primaryCtaHref = site.homepage.primaryCtaHref || homepage.hero.primaryCta.href
@@ -104,11 +108,13 @@ export function HomePage() {
   ])]
     .sort((a, b) => a.order - b.order)
     .filter((section) => section.enabled !== false)
+  const testimonialsOnHome = orderedSections.some((section) => section.id === 'testimonials')
+  const writtenTestimonials = (testimonials ?? []).filter((t) => t.mediaType !== 'video' || !t.videoUrl)
 
 
   return (
     <div className="home-experience">
-      <SEO description={heroIntro} />
+      <SEO description={heroIntro || homepage.hero.intro} />
       {orderedSections.map((section) => {
         if (isCustomHomeSection(section)) return <CustomHomeSection key={section.id} section={section} />
         if (isSplitHomeSection(section)) {
@@ -129,17 +135,18 @@ export function HomePage() {
           </div>
         <div className="home-scroll-layout">
           <div className="home-scroll-copy">
-          <div>
+          {/* Text sits directly over the video, no panel (review, 10 Dec 2026). */}
+          <div className="hero-glass">
             <h1
-              className="max-w-5xl font-display font-bold leading-[0.95] tracking-wide text-[#16324a]"
+              className="font-display font-bold leading-[1.02] tracking-wide"
               style={{
-                fontSize: `clamp(2.9rem, 6.5vw, ${heroHeadlineSize}px)`,
+                fontSize: `clamp(2rem, 4.4vw, ${heroHeadlineSize}px)`,
                 textTransform: heroHeadlineCase === 'lowercase' ? 'lowercase' : heroHeadlineCase === 'as-typed' ? 'none' : 'uppercase',
               }}
             >
               {heroHeadline}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#2f4659] md:text-xl">{heroIntro}</p>
+            {heroIntro ? <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#2f4659] md:text-xl">{heroIntro}</p> : null}
             <div className="pointer-events-auto mt-8 flex w-fit flex-wrap items-center gap-6">
               <ButtonLink to={primaryCtaHref} size="lg" className="rounded-sm uppercase tracking-[0.22em]">
                 {primaryCtaLabel}
@@ -185,7 +192,7 @@ export function HomePage() {
         )
         if (section.id === 'video') return (
           <section key="video" id="intro-video" className="mx-auto max-w-5xl scroll-mt-28 px-4 py-16">
-            <SectionHeading title={copy.videoTitle} subtitle={copy.videoDescription} />
+            <SectionHeading title={copy.videoTitle} subtitle={copy.videoDescription || undefined} />
             {copy.videoUrl ? <MediaPreview video src={copy.videoUrl} poster={copy.videoImageUrl || siteImages.videoThumb} alt={copy.videoTitle} className="aspect-video w-full" /> : (
               <figure>
                 <div className="intro-video-placeholder relative overflow-hidden rounded-2xl bg-mist shadow-lg">
@@ -203,7 +210,6 @@ export function HomePage() {
                       <p className="mt-1 font-display text-2xl md:text-3xl">{copy.videoPlaceholderTitle || 'Our story, coming soon'}</p>
                     </div>                  </div>
                 </div>
-                <figcaption className="mt-4 text-center text-sm text-ink-muted">Preview image · Our introductory video will appear here.</figcaption>
               </figure>
             )}
           </section>
@@ -303,20 +309,24 @@ export function HomePage() {
           </div>
           {homepageTestimonials(testimonials ?? []).length ? (
             <>
-              <TestimonialThumbnails items={homepageTestimonials(testimonials ?? [])} />
+              <TestimonialThumbnails
+                items={homepageTestimonials(testimonials ?? [])}
+                // With the full testimonials on the homepage, Read more scrolls down to them.
+                hrefFor={testimonialsOnHome ? item => `/#${testimonialAnchor(item)}` : undefined}
+              />
               <p className="mt-6 text-center"><Link to="/resources/testimonials" className="text-sm font-bold uppercase tracking-[0.16em] text-accent-ink hover:text-teal-deep">{copy.allTestimonialsLabel || 'All testimonials'} →</Link></p>
             </>
           ) : <StoryCarousel stories={featuredStories} />}
         </div>
       </section>
         )
-        if (section.id === 'testimonials') return testimonials?.length ? (
-      <section key="testimonials" className="bg-mist-gradient py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{copy.testimonialsEyebrow}</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl text-teal-deep md:text-5xl">{copy.testimonialsTitle}</h2>
-          <div className="mt-12">
-            <TestimonialCarousel items={testimonials} />
+        if (section.id === 'testimonials') return writtenTestimonials.length ? (
+      <section key="testimonials" id="testimonials" className="home-testimonials scroll-mt-28 bg-mist-gradient py-14 md:py-20" aria-labelledby="home-testimonials-title">
+        <div className="mx-auto max-w-5xl px-4">
+          {copy.testimonialsEyebrow ? <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{copy.testimonialsEyebrow}</p> : null}
+          <h2 id="home-testimonials-title" className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl text-teal-deep md:text-5xl">{copy.testimonialsTitle}</h2>
+          <div className="mt-10">
+            <TestimonialList items={writtenTestimonials} headingLevel="h3" />
           </div>
         </div>
       </section>

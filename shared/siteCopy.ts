@@ -155,12 +155,12 @@ export const defaultSiteCopy: SiteCopy = {
     "closingImageUrl": "/images/cogi-community.jpg",
     "closingPrimaryLabel": "Join the movement",
     "closingPrimaryHref": "/get-involved",
-    "closingSecondaryLabel": "Support the mission",
+    "closingSecondaryLabel": "Give now",
     "closingSecondaryHref": "/donate",
     "newsletterTitle": "Stay connected",
     "newsletterDescription": "Subscribe to receive updates on programs, events, and stories from the COGI community.",
-    "testimonialsEyebrow": "Voices from the fellowship",
-    "testimonialsTitle": "From volunteers and partners",
+    "testimonialsEyebrow": "Testimonials",
+    "testimonialsTitle": "In their own words",
     "eyebrow": "Companions of Grace International",
     "secondaryCtaLabel": "Explore Our Programs",
     "secondaryCtaHref": "/programs",
@@ -170,7 +170,7 @@ export const defaultSiteCopy: SiteCopy = {
     "legacyTitle": "Communities of Grace in healthcare",
     "legacyBody": "We are a global fellowship of Christ-followers cultivating Communities of Grace in healthcare by accompanying individuals and communities to develop a Kingdom perspective that shapes life, vocation, and service.",
     "videoTitle": "Meet Companions of Grace",
-    "videoDescription": "A glimpse of our community, our calling, and the people we serve.",
+    "videoDescription": "",
     "videoImageUrl": "/images/cogi-video-thumb.jpg",
     "videoUrl": "",
     "methodsTitle": "Our methods",
@@ -223,7 +223,7 @@ export const defaultSiteCopy: SiteCopy = {
   },
   "about": {
     "heroTitle": "Vision & mission",
-    "heroSubtitle": "Equipping healthcare professionals for Kingdom engagement",
+    "heroSubtitle": "",
     "imageUrl": "/images/cogi-enable.jpg",
     "visionTitle": "Our vision",
     "visionBody": "The Global Christian Healthcare Community actively on Mission for God.",
@@ -428,6 +428,7 @@ export const defaultSiteCopy: SiteCopy = {
       {
         "id": "abraham-thomas",
         "name": "Abraham Thomas",
+        "imageUrl": "/images/people/abraham-thomas.jpg",
         "title": "Chairman",
         "country": "United States",
         "bio": "With over three decades of experience in healthcare and church leadership, Abe serves as Chairman of the COGI Board. Based in New Jersey, he is a practicing pediatrician, President of the U.S. Chapter of Helping Hands for Hospitals, and an Elder at The Life Christian Church in West Orange. He and his wife, Ruby, have two sons, Ashish and Vivek; Vivek is married to Savannah, and they have a daughter, Georgia."
@@ -435,6 +436,7 @@ export const defaultSiteCopy: SiteCopy = {
       {
         "id": "mathew-george",
         "name": "Mathew George Mulavelil",
+        "imageUrl": "/images/people/mathew-george.jpg",
         "title": "CEO & President",
         "country": "India",
         "bio": "Mathew George Mulavelil has devoted much of his career to healthcare mission, leadership, and formation. He spent two decades with the Emmanuel Hospital Association (EHA), based at Duncan Hospital, where he and his wife, Latha Mathew, pioneered its dental missions, establishing 14 dental units across the network, including the first at Duncan Hospital. He later served as Managing Director of Duncan Hospital. He then spent seven years with the Evangelical Medical Fellowship of India (EMFI), leading its Missions Department, where he developed mission training initiatives and strengthened its graduate ministry. As CEO and President of COGI, he continues to equip and mentor healthcare professionals for Kingdom engagement. He and Latha have a daughter, Rachel."
@@ -442,6 +444,7 @@ export const defaultSiteCopy: SiteCopy = {
       {
         "id": "charles-faust",
         "name": "Charles Faust",
+        "imageUrl": "/images/people/charles-faust.jpg",
         "title": "Treasurer",
         "country": "United States",
         "bio": "Chuck is a retired business executive who brings extensive global leadership experience from senior operating and financial roles with multinational companies headquartered in the United States, Japan, and Hong Kong. As COGI’s Treasurer and a close advisor to the CEO, he provides leadership in the development and oversight of the organization’s financial and administrative systems. He also contributes to COGI’s curriculum, particularly the Care for the Caregiver program, and assists with editing training resources. Chuck serves as an Elder in his local church. He and his wife, Mary, have been married for 40 years and live near Boise, Idaho, where they enjoy time with their three children and six grandchildren."
@@ -463,6 +466,7 @@ export const defaultSiteCopy: SiteCopy = {
       {
         "id": "enoch-osafo",
         "name": "Enoch Osafo",
+        "imageUrl": "/images/people/enoch-osafo.jpg",
         "title": "Board Member",
         "country": "Ghana",
         "bio": "Mr. Enoch Osafo is a Lay Preacher in the Methodist Church Ghana, a registered Pharmacist with a Master’s in Public Health and an LLB. He is deeply committed to discipleship, initiatives of compassion, and the integration of faith and work. As former Health Director of the Methodist Church Ghana and Acting Director of Methodist Development and Relief Services, he helped strengthen the Church’s health and humanitarian ministries. His commitment to equipping healthcare professionals for mission led to the formation of the Annual Methodist Health Professionals Conference and Methodist Health Students in Mission. He has also engaged with US-based 501(c) organizations and the World Bank, strengthening systems that promote health and human dignity. He and his wife, Dr. Charlotte Osafo, a nephrologist and pioneer in kidney transplantation in Ghana, have four children—Sally, Benny, Lisbeth, and Lizette."
@@ -470,6 +474,7 @@ export const defaultSiteCopy: SiteCopy = {
       {
         "id": "molly-thomas",
         "name": "Molly Thomas",
+        "imageUrl": "/images/people/molly-thomas.jpg",
         "title": "Board Member",
         "country": "United Kingdom",
         "bio": "Molly is a dermatologist with over two decades of experience in mission healthcare, having served as a Consultant and Head of the Department at two mission hospitals in rural India before relocating to the United Kingdom. She remains deeply committed to nurturing Kingdom-minded healthcare professionals and strengthening healthcare mission initiatives. She and her husband, Viju John, a pediatric surgeon, have three children."
@@ -702,6 +707,22 @@ export const defaultSiteCopy: SiteCopy = {
         "name": "Junirita",
         "country": "Indonesia",
         "region": "Asia-Pacific",
+        "title": "",
+        "bio": ""
+      },
+      {
+        "id": "usa-frank",
+        "name": "Frank",
+        "country": "United States",
+        "region": "North America",
+        "title": "",
+        "bio": ""
+      },
+      {
+        "id": "usa-joyce",
+        "name": "Joyce",
+        "country": "United States",
+        "region": "North America",
         "title": "",
         "bio": ""
       }

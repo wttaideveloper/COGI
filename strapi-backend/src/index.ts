@@ -395,6 +395,266 @@ async function applyReviewNov30(strapi: Core.Strapi) {
   }
 }
 
+/**
+ * One-time content update from the 9 Dec 2026 review:
+ *  - programme descriptions use the COGI brochure wording;
+ *  - the duplicate "Missional healthcare" programme is unpublished (not deleted);
+ *  - the homepage intro film moves directly under the hero, its tagline is dropped,
+ *    and the Give section's second button reads "Give now".
+ * Runs once per database. A record with unpublished draft edits is left alone (and logged)
+ * so nobody's work in progress gets published by accident.
+ */
+const BROCHURE_SUMMARIES: Record<string, string> = {
+  'kingdom-of-god': 'Train and develop Christian healthcare providers to build effective Communities in the Kingdom of God through seminars and small group study.',
+  'missional-training': 'Equipping and building a missional heart and mind among healthcare providers for the extension of God’s Kingdom.',
+  'care-for-the-caregiver': 'Helping healthcare providers handle the stress and emotional challenges as a caregiver.',
+  'missional-church-healthcare': 'Enabling church leaders and key healthcare professionals within the church to engage collaboratively in God’s mission through healthcare.',
+};
+const DUPLICATE_PROGRAM_SLUGS = ['missional-healthcare'];
+
+function sameContent(a: any, b: any, keys: string[]) {
+  return keys.every((key) => JSON.stringify(a?.[key] ?? null) === JSON.stringify(b?.[key] ?? null));
+}
+
+async function applyReviewDec9(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'review-2026-12-09' })) return;
+  try {
+    const programs: any = strapi.documents('api::program.program' as any);
+    const programKeys = ['title', 'summary', 'body', 'experiences', 'order'];
+    for (const [slug, summary] of Object.entries(BROCHURE_SUMMARIES)) {
+      const live = await programs.findFirst({ filters: { slug }, status: 'published' });
+      const draft = await programs.findFirst({ filters: { slug }, status: 'draft' });
+      if (!live || live.summary === summary) continue;
+      if (!sameContent(live, draft, programKeys)) {
+        strapi.log.warn(`Review update: programme "${slug}" has unpublished edits; update its description in the admin.`);
+        continue;
+      }
+      await programs.update({ documentId: live.documentId, data: { summary } });
+      await programs.publish({ documentId: live.documentId });
+    }
+    for (const slug of DUPLICATE_PROGRAM_SLUGS) {
+      const live = await programs.findFirst({ filters: { slug }, status: 'published' });
+      if (live) await programs.unpublish({ documentId: live.documentId });
+    }
+
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const live = await configs.findFirst({ status: 'published' });
+    const draft = await configs.findFirst({ status: 'draft' });
+    if (live?.payload && typeof live.payload === 'object') {
+      if (!sameContent(live, draft, ['payload'])) {
+        strapi.log.warn('Review update: site configuration has unpublished edits; apply the homepage changes in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(live.payload));
+        const home = (payload.copy ||= {}).homepage ||= {};
+        home.closingSecondaryLabel = 'Give now';
+        home.videoDescription = '';
+        const sections: any[] = Array.isArray(payload.homepage?.sections) ? payload.homepage.sections : [];
+        const shown = sections.filter((s) => s?.enabled !== false).sort((a, b) => a.order - b.order);
+        const video = shown.find((s) => s.id === 'video');
+        const heroAt = shown.findIndex((s) => s.id === 'hero');
+        if (video && heroAt >= 0) {
+          shown.splice(shown.indexOf(video), 1);
+          shown.splice(heroAt + 1, 0, video);
+          const hidden = sections.filter((s) => !shown.includes(s)).sort((a, b) => a.order - b.order);
+          [...shown, ...hidden].forEach((s, index) => { s.order = index + 1; });
+        }
+        payload.updatedAt = new Date().toISOString();
+        await configs.update({ documentId: live.documentId, data: { payload } });
+        await configs.publish({ documentId: live.documentId });
+      }
+    }
+    await store.set({ key: 'review-2026-12-09', value: new Date().toISOString() });
+    strapi.log.info('Applied review content update (9 Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Review content update (9 Dec 2026) failed: ${String(error)}`);
+  }
+}
+
+/**
+ * One-time content update from "PENDING PHOTOS AND WRITE UP" (Dec 2026):
+ *  - unpublishes the board-member testimonials COGI asked to remove;
+ *  - adds Nsenga Gideon's written testimonial;
+ *  - attaches the supplied photos to testimonials that have none yet;
+ *  - adds the supplied board photos to the site configuration where none is set.
+ * Photos ship in src/seed/people. Records with unpublished draft edits are left alone (and logged).
+ */
+const REMOVED_TESTIMONIAL_AUTHORS = [/paul\s+east/i, /charles\s+faust/i, /chuck\s+faust/i, /sunil\s+abraham/i];
+const TESTIMONIAL_PHOTO_FILES: Array<[RegExp, string]> = [
+  [/stella/i, 'stella-osorio.jpg'],
+  [/olawale/i, 'olawale-igbekoyi.jpg'],
+  [/abh?ilash/i, 'abhilash-pappala.jpg'],
+  [/^joash\b/i, 'joash.jpg'],
+  [/blessena/i, 'blessena.jpg'],
+];
+const BOARD_PHOTO_URLS: Array<[RegExp, string]> = [
+  [/abraham\s+thomas/i, '/images/people/abraham-thomas.jpg'],
+  [/mathew\s+george/i, '/images/people/mathew-george.jpg'],
+  [/charles\s+faust/i, '/images/people/charles-faust.jpg'],
+  [/enoch/i, '/images/people/enoch-osafo.jpg'],
+  [/molly\s+thomas/i, '/images/people/molly-thomas.jpg'],
+];
+const GIDEON_TESTIMONIAL = {
+  author: 'Nsenga Gideon',
+  country: 'Uganda',
+  mediaType: 'written',
+  featured: false,
+  quote: "<p>Having experienced the Missional Health Course as a participant in 2023, I had the privilege of coordinating it in Uganda in 2026. It was deeply encouraging to see how the course shaped participants' understanding of their faith, calling, and purpose in healthcare. Their personal stories reflected a renewed commitment to living out their faith through their profession. Many are now serving in hospitals across Uganda, carrying this missional vision into practice. My prayer is to see this impact multiply across the country.</p>",
+};
+
+async function uploadSeedPhoto(strapi: Core.Strapi, file: string, alt: string) {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const filepath = path.join(process.cwd(), 'src', 'seed', 'people', file);
+  if (!fs.existsSync(filepath)) return null;
+  const existing = await strapi.db.query('plugin::upload.file').findOne({ where: { name: file } });
+  if (existing) return existing.id;
+  const [uploaded] = await strapi.plugin('upload').service('upload').upload({
+    data: { fileInfo: { name: file, alternativeText: alt } },
+    files: { filepath, originalFilename: file, mimetype: 'image/jpeg', size: fs.statSync(filepath).size },
+  });
+  return uploaded?.id ?? null;
+}
+
+async function applyContentDec10(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'content-2026-12-10' })) return;
+  try {
+    const docs: any = strapi.documents('api::testimonial.testimonial' as any);
+    const keys = ['author', 'quote', 'caption', 'featured', 'country', 'mediaType'];
+    const live: any[] = (await docs.findMany({ status: 'published', populate: ['image'] })) ?? [];
+    const drafts: any[] = (await docs.findMany({ status: 'draft' })) ?? [];
+    const draftOf = (row: any) => drafts.find((d) => d.documentId === row.documentId);
+
+    for (const row of live) {
+      if (REMOVED_TESTIMONIAL_AUTHORS.some((pattern) => pattern.test(String(row.author || '')))) {
+        await docs.unpublish({ documentId: row.documentId });
+      }
+    }
+
+    const hasGideon = drafts.some((row) => /gideon/i.test(String(row.author || '')));
+    if (!hasGideon) {
+      const created = await docs.create({ data: GIDEON_TESTIMONIAL });
+      if (created?.documentId) await docs.publish({ documentId: created.documentId });
+    }
+
+    for (const [pattern, file] of TESTIMONIAL_PHOTO_FILES) {
+      const row = live.find((item) => pattern.test(String(item.author || '')));
+      if (!row || row.image) continue;
+      if (!sameContent(row, draftOf(row), keys)) {
+        strapi.log.warn(`Photo update: testimonial "${row.author}" has unpublished edits; add its photo in the admin.`);
+        continue;
+      }
+      const mediaId = await uploadSeedPhoto(strapi, file, String(row.author));
+      if (!mediaId) continue;
+      await docs.update({ documentId: row.documentId, data: { image: mediaId } });
+      await docs.publish({ documentId: row.documentId });
+    }
+
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const config = await configs.findFirst({ status: 'published' });
+    const configDraft = await configs.findFirst({ status: 'draft' });
+    const members: any[] = config?.payload?.copy?.board?.members;
+    if (Array.isArray(members)) {
+      if (!sameContent(config, configDraft, ['payload'])) {
+        strapi.log.warn('Photo update: site configuration has unpublished edits; add the board photos in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(config.payload));
+        let changed = false;
+        for (const member of payload.copy.board.members) {
+          const match = BOARD_PHOTO_URLS.find(([pattern]) => pattern.test(String(member?.name || '')));
+          if (match && !member.imageUrl) { member.imageUrl = match[1]; changed = true; }
+        }
+        if (changed) {
+          payload.updatedAt = new Date().toISOString();
+          await configs.update({ documentId: config.documentId, data: { payload } });
+          await configs.publish({ documentId: config.documentId });
+        }
+      }
+    }
+    await store.set({ key: 'content-2026-12-10', value: new Date().toISOString() });
+    strapi.log.info('Applied content update (photos and testimonials, Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Content update (photos and testimonials) failed: ${String(error)}`);
+  }
+}
+
+/**
+ * One-time update from the annotated review screenshots (10 Dec 2026):
+ *  - "Missional Healthcare Courses" absorbs the mentoring and Institute items from the removed duplicate;
+ *  - the Vision & Mission header loses its subtitle;
+ *  - the Global Team gains a North America / United States group;
+ *  - the homepage hero headline is reduced and its intro line removed.
+ */
+const MERGED_EXPERIENCES = [
+  { id: 'mentoring', title: 'Mentoring Program', description: 'Intentional mentoring and coaching for those in healthcare.', status: 'active' },
+  { id: 'institute', title: 'Institute of Missional Healthcare', description: 'A planned institute to expand training pathways in missional healthcare.', status: 'development' },
+];
+const OLD_ABOUT_SUBTITLE = 'Equipping healthcare professionals for Kingdom engagement';
+const US_TEAM = [
+  { id: 'usa-frank', name: 'Frank', country: 'United States', region: 'North America', title: '', bio: '' },
+  { id: 'usa-joyce', name: 'Joyce', country: 'United States', region: 'North America', title: '', bio: '' },
+];
+
+async function applyReviewDec10(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'review-2026-12-10' })) return;
+  try {
+    const programs: any = strapi.documents('api::program.program' as any);
+    const live = await programs.findFirst({ filters: { slug: 'missional-training' }, status: 'published' });
+    const draft = await programs.findFirst({ filters: { slug: 'missional-training' }, status: 'draft' });
+    if (live) {
+      const current: any[] = Array.isArray(live.experiences) ? live.experiences : [];
+      const missing = MERGED_EXPERIENCES.filter((item) => !current.some((row) => String(row?.title || '').toLowerCase() === item.title.toLowerCase()));
+      if (missing.length) {
+        if (!sameContent(live, draft, ['title', 'summary', 'body', 'experiences', 'order'])) {
+          strapi.log.warn('Review update: "missional-training" has unpublished edits; add Mentoring and the Institute in the admin.');
+        } else {
+          await programs.update({ documentId: live.documentId, data: { experiences: [...current, ...missing] } });
+          await programs.publish({ documentId: live.documentId });
+        }
+      }
+    }
+
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const config = await configs.findFirst({ status: 'published' });
+    const configDraft = await configs.findFirst({ status: 'draft' });
+    if (config?.payload && typeof config.payload === 'object') {
+      if (!sameContent(config, configDraft, ['payload'])) {
+        strapi.log.warn('Review update: site configuration has unpublished edits; clear the Vision & Mission subtitle and add the US team in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(config.payload));
+        const copy = (payload.copy ||= {});
+        let changed = false;
+        if (copy.about && String(copy.about.heroSubtitle || '').trim() === OLD_ABOUT_SUBTITLE) {
+          copy.about.heroSubtitle = '';
+          changed = true;
+        }
+        const home = payload.homepage;
+        if (home && typeof home === 'object') {
+          // Smaller hero headline sitting directly over the video; drop the extra intro line.
+          if (!home.heroHeadlineSize || home.heroHeadlineSize > 56) { home.heroHeadlineSize = 56; changed = true; }
+          if (home.heroIntro) { home.heroIntro = ''; changed = true; }
+        }
+        const members: any[] | undefined = copy.globalTeam?.members;
+        if (Array.isArray(members) && !members.some((m) => /united states|usa/i.test(String(m?.country || '')))) {
+          members.push(...US_TEAM);
+          changed = true;
+        }
+        if (changed) {
+          payload.updatedAt = new Date().toISOString();
+          await configs.update({ documentId: config.documentId, data: { payload } });
+          await configs.publish({ documentId: config.documentId });
+        }
+      }
+    }
+    await store.set({ key: 'review-2026-12-10', value: new Date().toISOString() });
+    strapi.log.info('Applied review content update (10 Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Review content update (10 Dec 2026) failed: ${String(error)}`);
+  }
+}
+
 export default {
   register() {},
 
@@ -416,6 +676,9 @@ export default {
     await seedCollection(strapi, 'api::program.program', SEED_PROGRAM);
     await seedCollection(strapi, 'api::news-article.news-article', SEED_NEWS_ARTICLE);
     await applyReviewNov30(strapi);
+    await applyReviewDec9(strapi);
+    await applyContentDec10(strapi);
+    await applyReviewDec10(strapi);
 
     strapi.log.info('COGI public API permissions configured.');
   },

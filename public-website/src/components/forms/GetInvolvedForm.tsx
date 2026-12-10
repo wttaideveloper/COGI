@@ -7,17 +7,20 @@ import { submitGetInvolved } from '@/api/getInvolved'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
 
-const ROLE_AREAS = ['Medical', 'Dental', 'Nursing', 'Logistics', 'Administration', 'Prayer support', 'Other'] as const
+const ROLES = ['Participant', 'Volunteer', 'Mentor / facilitator', 'Prayer partner', 'Other'] as const
+const AREAS = ['Medical', 'Dental', 'Nursing', 'Allied health', 'Logistics', 'Administration', 'Prayer support', 'Other'] as const
 
 const schema = z.object({
   name: z.string().min(2, 'Name is required'),
   email: z.string().email('Valid email required'),
   phone: z.string().optional(),
-  profession: z.string().min(2, 'Profession or course is required'),
+  profession: z.string().optional(),
+  course: z.string().optional(),
   organization: z.string().optional(),
   country: z.string().min(2, 'Country is required'),
   preferredContact: z.enum(['email', 'whatsapp']),
-  pathway: z.enum(['pray', 'participate', 'partner']),
+  pathway: z.enum(['pray', 'register', 'participate', 'partner']),
+  role: z.string().optional(),
   roleArea: z.string().optional(),
   programInterest: z.string().optional(),
   message: z.string().optional(),
@@ -25,8 +28,14 @@ const schema = z.object({
   if (data.preferredContact === 'whatsapp' && !data.phone?.trim()) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Enter a WhatsApp number for WhatsApp replies', path: ['phone'] })
   }
+  if (!data.profession?.trim() && !data.course?.trim()) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Enter your profession, or your course if you are a student', path: ['profession'] })
+  }
   if (data.pathway !== 'pray' && !data.roleArea) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Select a role / area', path: ['roleArea'] })
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Select an area of preference', path: ['roleArea'] })
+  }
+  if (data.pathway === 'register' && !data.programInterest) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Select the program you want to register for', path: ['programInterest'] })
   }
 })
 
@@ -43,9 +52,10 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
     formState: { errors, isSubmitting },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { pathway: defaultPathway ?? 'participate', preferredContact: 'email', programInterest: params.get('program') || '' },
+    defaultValues: { pathway: defaultPathway ?? (params.get('program') ? 'register' : 'participate'), preferredContact: 'email', programInterest: params.get('program') || '' },
   })
   const pathway = watch('pathway')
+  const programLabel = pathway === 'register' ? 'Program to register for' : 'Program interest'
 
   const onSubmit = async (data: FormData) => {
     setStatus(null)
@@ -65,8 +75,9 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
       <div>
         <label htmlFor="gi-pathway" className="mb-2 block text-sm font-medium">How would you like to engage?</label>
         <select id="gi-pathway" {...register('pathway')} className={fieldClass(!!errors.pathway)}>
+          <option value="register">Register for a program</option>
           <option value="pray">Pray with our global community</option>
-          <option value="participate">Participate in programs or volunteer</option>
+          <option value="participate">Volunteer or get involved</option>
           <option value="partner">Partner as a church or organization</option>
         </select>
       </div>
@@ -91,30 +102,56 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
           {errors.phone && <p role="alert" className="text-sm text-red-600">{errors.phone.message}</p>}
         </div>
         <div>
-          <label htmlFor="gi-role" className="mb-1 block text-sm font-medium text-ink">Role / area preference {pathway !== 'pray' ? <span className="text-red-500">*</span> : null}</label>
-          <select id="gi-role" className={fieldClass(!!errors.roleArea)} {...register('roleArea')}>
-            <option value="">{pathway === 'pray' ? 'Prayer support (optional)' : 'Select an area'}</option>
-            {ROLE_AREAS.map((role) => <option key={role} value={role}>{role}</option>)}
+          <label htmlFor="gi-country" className="mb-1 block text-sm font-medium text-ink">Country <span className="text-red-500">*</span></label>
+          <input id="gi-country" {...register('country')} className={fieldClass(!!errors.country)} />
+          {errors.country && <p role="alert" className="mt-1 text-sm text-red-600">{errors.country.message}</p>}
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <label htmlFor="gi-profession" className="mb-1 block text-sm font-medium text-ink">Profession</label>
+          <input id="gi-profession" placeholder="e.g. Nurse, Physician" {...register('profession')} className={fieldClass(!!errors.profession)} />
+          {errors.profession && <p role="alert" className="mt-1 text-sm text-red-600">{errors.profession.message}</p>}
+        </div>
+        <div>
+          <label htmlFor="gi-course" className="mb-1 block text-sm font-medium text-ink">Course (students)</label>
+          <input id="gi-course" placeholder="e.g. MBBS, BSc Nursing" {...register('course')} className={fieldClass(false)} />
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <label htmlFor="gi-role" className="mb-1 block text-sm font-medium text-ink">Role</label>
+          <select id="gi-role" className={fieldClass(false)} {...register('role')}>
+            <option value="">Select a role (optional)</option>
+            {ROLES.map((role) => <option key={role} value={role}>{role}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="gi-area" className="mb-1 block text-sm font-medium text-ink">Area of preference {pathway !== 'pray' ? <span className="text-red-500">*</span> : null}</label>
+          <select id="gi-area" className={fieldClass(!!errors.roleArea)} {...register('roleArea')}>
+            <option value="">{pathway === 'pray' ? 'Select an area (optional)' : 'Select an area'}</option>
+            {AREAS.map((area) => <option key={area} value={area}>{area}</option>)}
           </select>
           {errors.roleArea && <p className="mt-1 text-sm text-red-600" role="alert">{errors.roleArea.message}</p>}
         </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div><label htmlFor="gi-profession" className="mb-1 block text-sm font-medium">Profession / course *</label><input id="gi-profession" {...register('profession')} className={fieldClass(!!errors.profession)} />{errors.profession && <p role="alert" className="text-sm text-red-600">{errors.profession.message}</p>}</div>
-        <div><label htmlFor="gi-country" className="mb-1 block text-sm font-medium">Country *</label><input id="gi-country" {...register('country')} className={fieldClass(!!errors.country)} />{errors.country && <p role="alert" className="text-sm text-red-600">{errors.country.message}</p>}</div>
         <div><label htmlFor="gi-organization" className="mb-1 block text-sm font-medium">Organization / church (optional)</label><input id="gi-organization" {...register('organization')} className={fieldClass(false)} /></div>
         <div><label htmlFor="gi-contact" className="mb-1 block text-sm font-medium">Preferred means of communication</label><select id="gi-contact" {...register('preferredContact')} className={fieldClass(false)}><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select></div>
       </div>
       <div>
-        <label htmlFor="gi-program" className="mb-1 block text-sm font-medium text-ink">Program interest</label>
-        <select id="gi-program" className={fieldClass(false)} {...register('programInterest')}>
+        <label htmlFor="gi-program" className="mb-1 block text-sm font-medium text-ink">{programLabel} {pathway === 'register' ? <span className="text-red-500">*</span> : null}</label>
+        <select id="gi-program" className={fieldClass(!!errors.programInterest)} {...register('programInterest')}>
           <option value="">Select a program</option>
-          <option value="kingdom-of-god">Kingdom of God</option>
-          <option value="missional-training">Missional Training</option>
+          <option value="kingdom-of-god">Discover the Kingdom of God</option>
+          <option value="missional-training">Missional Healthcare Courses</option>
           <option value="care-for-the-caregiver">Care for the Caregiver</option>
-          <option value="missional-church-healthcare">Missional Church & Healthcare</option>
+          <option value="missional-church-healthcare">The Church and Missional Healthcare</option>
         </select>
+        {errors.programInterest && <p className="mt-1 text-sm text-red-600" role="alert">{errors.programInterest.message}</p>}
       </div>
 
       <div>
