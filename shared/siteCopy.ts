@@ -39,6 +39,8 @@ export type SiteCopy = {
     closingTitle?: string
     closingBody?: string
     closingImageUrl?: string
+    /** Background photograph behind the mission statement. */
+    missionImageUrl?: string
     closingPrimaryLabel?: string
     closingPrimaryHref?: string
     closingSecondaryLabel?: string

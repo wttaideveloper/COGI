@@ -97,6 +97,9 @@ function homepageFromConfig(config: SiteConfig): HomepageRecord {
     heroMedia: home.heroMedia === 'video' ? 'video' : 'images',
     heroVideoUrl: home.heroVideoUrl ?? '',
     heroSlideDuration: home.heroSlideDuration ?? 6,
+    heroVideos: home.heroVideos ?? [],
+    heroVideoDuration: home.heroVideoDuration ?? 10,
+    heroTransition: home.heroTransition ?? 'fade',
     mapOceanColor: home.mapOceanColor,
     mapLandColor: home.mapLandColor,
     mapPinColor: home.mapPinColor,
@@ -150,6 +153,9 @@ export default function HomepageManagerPage() {
     heroMedia: data.heroMedia === 'video' ? 'video' : 'images',
     heroVideoUrl: data.heroVideoUrl ?? '',
     heroSlideDuration: data.heroSlideDuration ?? mockHomepage.heroSlideDuration ?? 6,
+    heroVideos: Array.isArray(data.heroVideos) ? data.heroVideos : [],
+    heroVideoDuration: data.heroVideoDuration ?? 10,
+    heroTransition: data.heroTransition ?? 'fade',
     heroSlides: Array.isArray(data.heroSlides)
       ? data.heroSlides
       : data.heroImageUrl
@@ -201,6 +207,9 @@ export default function HomepageManagerPage() {
         heroMedia: values.heroMedia === 'video' ? 'video' : 'images',
         heroVideoUrl: values.heroVideoUrl || '',
         heroSlideDuration: Number(values.heroSlideDuration) || 6,
+        heroVideos: (values.heroVideos || []).map((url) => url.trim()).filter(Boolean),
+        heroVideoDuration: Number.isFinite(Number(values.heroVideoDuration)) ? Number(values.heroVideoDuration) : 10,
+        heroTransition: values.heroTransition || 'fade',
         heroImageUrl: first?.imageUrl || '',
         heroImageAlt: first?.alt || '',
         heroSlides: slides,
@@ -221,6 +230,9 @@ export default function HomepageManagerPage() {
           heroImageUrl: payload.heroImageUrl,
           heroImageAlt: payload.heroImageAlt,
           heroSlideDuration: payload.heroSlideDuration,
+          heroVideos: payload.heroVideos,
+          heroVideoDuration: payload.heroVideoDuration,
+          heroTransition: payload.heroTransition,
           mapOceanColor: payload.mapOceanColor,
           mapLandColor: payload.mapLandColor,
           mapPinColor: payload.mapPinColor,
@@ -367,6 +379,9 @@ export default function HomepageManagerPage() {
       : []
   const previewSlide = bannerSlides[Math.min(activeSlide, Math.max(0, bannerSlides.length - 1))]
   const slideDuration = Number(form.watch('heroSlideDuration') || 6)
+  const clipDuration = Number(form.watch('heroVideoDuration') ?? 10)
+  const extraVideos = form.watch('heroVideos') || []
+  const heroTransition = form.watch('heroTransition') || 'fade'
   const headlineSize = Number(form.watch('heroHeadlineSize') || 64)
   const headlineCase = (form.watch('heroHeadlineCase') || 'uppercase') as HeroHeadlineCase
   const heroMedia = (form.watch('heroMedia') === 'video' ? 'video' : 'images') as HeroMedia
@@ -753,6 +768,31 @@ export default function HomepageManagerPage() {
                       }}
                     />
                     <p className="hp-hint">Use either YouTube or an uploaded file — the last one you add is what visitors see. Optional poster photo below is shown while the video loads.</p>
+                    <Field label="More videos (play in turn)" hint="One video link per line (uploaded .mp4/.webm files work best). The homepage moves through the main video and these, one after another.">
+                      <textarea
+                        className="admin-input"
+                        rows={3}
+                        value={extraVideos.join('\n')}
+                        onChange={(e) => form.setValue('heroVideos', e.target.value.split('\n'), { shouldDirty: true })}
+                        placeholder="/videos/kenya-story.mp4"
+                      />
+                    </Field>
+                    <MediaUpload
+                      kind="video"
+                      label="Upload another video for the rotation"
+                      value=""
+                      onLoaded={async (url, file) => {
+                        const remote = await promoteRemoteUrl(url, file.name.replace(/\.[^.]+$/, '') || 'Hero video')
+                        form.setValue('heroVideos', [...(form.getValues('heroVideos') || []).filter(Boolean), remote], { shouldDirty: true })
+                      }}
+                      onClear={() => {}}
+                    />
+                    <Field label="Time per video" hint="Seconds each video plays before the next one. 0 plays each video to the end.">
+                      <div className="hp-size">
+                        <input className="hp-range" type="range" min={0} max={30} step={1} {...form.register('heroVideoDuration', { valueAsNumber: true })} />
+                        <output>{clipDuration ? `${clipDuration}s` : 'Full'}</output>
+                      </div>
+                    </Field>
                   </>
                 ) : (
                   <Field label="Slide duration" hint={bannerSlides.length > 1 ? 'How long each photo stays before the next one.' : 'Add more than one photo to create a slideshow.'}>
@@ -762,6 +802,16 @@ export default function HomepageManagerPage() {
                     </div>
                   </Field>
                 )}
+                <Field label="Transition" hint="How the homepage moves from one video or photo to the next.">
+                  <select className="admin-input" {...form.register('heroTransition')} value={heroTransition}>
+                    <option value="fade">Cross-fade</option>
+                    <option value="slide">Slide</option>
+                    <option value="zoom">Zoom</option>
+                    <option value="blur">Soft blur</option>
+                    <option value="wipe">Circle wipe</option>
+                    <option value="mix">Mixed (a different effect for each video)</option>
+                  </select>
+                </Field>
                 {heroMedia === 'images' ? (
                 <div className="hp-slides">
                   {bannerSlides.map((slide, index) => (
@@ -933,6 +983,7 @@ export default function HomepageManagerPage() {
                 <Field label="Scripture" hint="Optional. Shown under the statement.">
                   <input className="admin-input" {...form.register('missionScripture')} />
                 </Field>
+                <MediaUpload kind="image" label="Background photo" value={copyHome.missionImageUrl} onLoaded={async url => patchCopy('missionImageUrl', await promoteRemoteUrl(url, 'Mission background'))} onClear={() => patchCopy('missionImageUrl', '')} />
               </div>
               <div>
                 <p className="hp-preview-label">Visitor preview</p>

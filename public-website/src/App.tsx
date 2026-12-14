@@ -1,32 +1,37 @@
+import { lazy } from 'react'
+import { HomePage } from '@/pages/HomePage'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HelmetProvider } from 'react-helmet-async'
 import { SiteConfigProvider } from '@/contexts/SiteConfigContext'
 import { BootSplash } from '@/components/layout/BootSplash'
 import { MainLayout } from '@/components/layout/MainLayout'
-import { HomePage } from '@/pages/HomePage'
-import { AboutPage } from '@/pages/AboutPage'
-import { OurStoryPage } from '@/pages/OurStoryPage'
-import { BoardPage } from '@/pages/BoardPage'
-import { GlobalTeamPage } from '@/pages/GlobalTeamPage'
-import { BeliefsPage } from '@/pages/BeliefsPage'
-import { PartnersPage } from '@/pages/PartnersPage'
-import { ProgramsPage } from '@/pages/ProgramsPage'
-import { ProgramDetailPage } from '@/pages/ProgramDetailPage'
-import { ResourcesPage } from '@/pages/ResourcesPage'
-import { StoriesPage } from '@/pages/StoriesPage'
-import { StoryDetailPage } from '@/pages/StoryDetailPage'
-import { TestimonialsPage } from '@/pages/TestimonialsPage'
-import { BlogPage } from '@/pages/BlogPage'
-import { BlogDetailPage } from '@/pages/BlogDetailPage'
-import { EventsPage } from '@/pages/EventsPage'
-import { EventDetailPage } from '@/pages/EventDetailPage'
-import { GetInvolvedPage } from '@/pages/GetInvolvedPage'
-import { DonatePage } from '@/pages/DonatePage'
-import { ContactPage } from '@/pages/ContactPage'
-import { SearchPage } from '@/pages/SearchPage'
-import { LegalPage } from '@/pages/LegalPage'
-import { CustomPage } from '@/pages/CustomPage'
+
+// The homepage loads with the app; every other page downloads only when it is first visited.
+const HomeDesign2Page = lazy(() => import('@/pages/HomeDesign2Page').then(module => ({ default: module.HomeDesign2Page })))
+const HomeDesignPage = lazy(() => import('@/pages/HomeDesignPage').then(module => ({ default: module.HomeDesignPage })))
+const AboutPage = lazy(() => import('@/pages/AboutPage').then(module => ({ default: module.AboutPage })))
+const OurStoryPage = lazy(() => import('@/pages/OurStoryPage').then(module => ({ default: module.OurStoryPage })))
+const BoardPage = lazy(() => import('@/pages/BoardPage').then(module => ({ default: module.BoardPage })))
+const GlobalTeamPage = lazy(() => import('@/pages/GlobalTeamPage').then(module => ({ default: module.GlobalTeamPage })))
+const BeliefsPage = lazy(() => import('@/pages/BeliefsPage').then(module => ({ default: module.BeliefsPage })))
+const PartnersPage = lazy(() => import('@/pages/PartnersPage').then(module => ({ default: module.PartnersPage })))
+const ProgramsPage = lazy(() => import('@/pages/ProgramsPage').then(module => ({ default: module.ProgramsPage })))
+const ProgramDetailPage = lazy(() => import('@/pages/ProgramDetailPage').then(module => ({ default: module.ProgramDetailPage })))
+const ResourcesPage = lazy(() => import('@/pages/ResourcesPage').then(module => ({ default: module.ResourcesPage })))
+const StoriesPage = lazy(() => import('@/pages/StoriesPage').then(module => ({ default: module.StoriesPage })))
+const StoryDetailPage = lazy(() => import('@/pages/StoryDetailPage').then(module => ({ default: module.StoryDetailPage })))
+const TestimonialsPage = lazy(() => import('@/pages/TestimonialsPage').then(module => ({ default: module.TestimonialsPage })))
+const BlogPage = lazy(() => import('@/pages/BlogPage').then(module => ({ default: module.BlogPage })))
+const BlogDetailPage = lazy(() => import('@/pages/BlogDetailPage').then(module => ({ default: module.BlogDetailPage })))
+const EventsPage = lazy(() => import('@/pages/EventsPage').then(module => ({ default: module.EventsPage })))
+const EventDetailPage = lazy(() => import('@/pages/EventDetailPage').then(module => ({ default: module.EventDetailPage })))
+const GetInvolvedPage = lazy(() => import('@/pages/GetInvolvedPage').then(module => ({ default: module.GetInvolvedPage })))
+const DonatePage = lazy(() => import('@/pages/DonatePage').then(module => ({ default: module.DonatePage })))
+const ContactPage = lazy(() => import('@/pages/ContactPage').then(module => ({ default: module.ContactPage })))
+const SearchPage = lazy(() => import('@/pages/SearchPage').then(module => ({ default: module.SearchPage })))
+const LegalPage = lazy(() => import('@/pages/LegalPage').then(module => ({ default: module.LegalPage })))
+const CustomPage = lazy(() => import('@/pages/CustomPage').then(module => ({ default: module.CustomPage })))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -49,6 +54,8 @@ export default function App() {
           <Routes>
             <Route element={<MainLayout />}>
               <Route index element={<HomePage />} />
+              <Route path="home-design" element={<HomeDesignPage />} />
+              <Route path="home-design-2" element={<HomeDesign2Page />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="about/our-story" element={<OurStoryPage />} />
               <Route path="about/board" element={<BoardPage />} />

@@ -128,11 +128,29 @@ export function WorldMap({ locations, activeCountry, onSelect }: Props) {
   const flight = useRef<{ from: View; to: View; start: number } | null>(null)
   const drag = useRef<{ x: number; y: number; lat: number; lng: number; moved: boolean } | null>(null)
   const pointerInside = useRef(false)
+  // The globe only loads its texture and animates while it is on (or near) the screen and the tab is visible.
+  const [onScreen, setOnScreen] = useState(false)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => {
+    const node = canvas.current
+    if (!node) return
+    let inView = false
+    const update = () => setOnScreen(inView && document.visibilityState === 'visible')
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      if (inView) setSeen(true)
+      update()
+    }, { rootMargin: '300px 0px' })
+    observer.observe(node)
+    document.addEventListener('visibilitychange', update)
+    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update) }
+  }, [])
 
   const commitView = (next: View) => { viewRef.current = next; setView(next) }
 
   // One animation loop: fly to a selected country, otherwise keep turning slowly.
   useEffect(() => {
+    if (!onScreen) return
     let frame = 0
     let last = performance.now()
     const tick = (now: number) => {
@@ -152,7 +170,7 @@ export function WorldMap({ locations, activeCountry, onSelect }: Props) {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [autoSpin, reduced])
+  }, [autoSpin, reduced, onScreen])
 
   useEffect(() => {
     if (selected?.lat == null || selected.lng == null) return
@@ -162,10 +180,17 @@ export function WorldMap({ locations, activeCountry, onSelect }: Props) {
   }, [selected?.lat, selected?.lng, reduced])
 
   useEffect(() => {
+    if (!seen) return
     if (canvas.current) renderer.current = createEarthRenderer(canvas.current)
+    // Created on first view, so apply what was set up before then.
+    if (renderer.current) {
+      renderer.current.setTints(palette.land, palette.active)
+      if (mask.current) renderer.current.setMask(mask.current)
+      renderer.current.draw(viewRef.current)
+    }
     const image = new Image()
     image.onload = () => {
-      if (renderer.current) { renderer.current.setImage(image); return }
+      if (renderer.current) { renderer.current.setImage(image); renderer.current.draw(viewRef.current); return }
       const texture = document.createElement('canvas')
       texture.width = 2048
       texture.height = 1024
@@ -174,9 +199,10 @@ export function WorldMap({ locations, activeCountry, onSelect }: Props) {
       ctx.drawImage(image, 0, 0, 2048, 1024)
       setLand(ctx.getImageData(0, 0, 2048, 1024).data)
     }
-    image.src = '/images/earth-blue-marble-hd.jpg'
+    image.src = '/images/earth-blue-marble.jpg'
     return () => { image.onload = null; renderer.current?.destroy(); renderer.current = null }
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seen])
 
   useEffect(() => {
     let cancelled = false

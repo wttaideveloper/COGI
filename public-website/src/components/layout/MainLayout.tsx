@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { SkipToContent } from './SkipToContent'
@@ -28,7 +28,9 @@ export function MainLayout() {
       <ScrollToTop />
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[70vh]" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppWidget />

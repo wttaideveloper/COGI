@@ -17,7 +17,7 @@ export type SiteConfig = {
   headerNav: NavItem[]
   footerNav: NavItem[]
   customPages: CustomPagePublic[]
-  homepage: Pick<HomepageRecord, 'heroHeadline' | 'heroIntro' | 'heroHeadlineSize' | 'heroHeadlineCase' | 'heroMedia' | 'heroVideoUrl' | 'heroImageUrl' | 'heroImageAlt' | 'heroSlideDuration' | 'heroSlides' | 'primaryCtaLabel' | 'primaryCtaHref' | 'missionTitle' | 'missionStatement' | 'missionScripture' | 'mapOceanColor' | 'mapLandColor' | 'mapPinColor' | 'mapActiveColor'> & {
+  homepage: Pick<HomepageRecord, 'heroHeadline' | 'heroIntro' | 'heroHeadlineSize' | 'heroHeadlineCase' | 'heroMedia' | 'heroVideoUrl' | 'heroImageUrl' | 'heroImageAlt' | 'heroSlideDuration' | 'heroVideos' | 'heroVideoDuration' | 'heroTransition' | 'heroSlides' | 'primaryCtaLabel' | 'primaryCtaHref' | 'missionTitle' | 'missionStatement' | 'missionScripture' | 'mapOceanColor' | 'mapLandColor' | 'mapPinColor' | 'mapActiveColor'> & {
     impactStats?: Array<{ id: string; value: string; label: string; description?: string }>
     sections?: HomepageSection[]
   }

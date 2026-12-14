@@ -62,6 +62,7 @@ export interface HomepageSection {
 export interface HeroSlide { id: string; imageUrl: string; alt?: string }
 export type HeroHeadlineCase = 'as-typed' | 'uppercase' | 'lowercase'
 export type HeroMedia = 'video' | 'images'
+export type HeroTransition = 'fade' | 'slide' | 'zoom' | 'blur' | 'wipe' | 'mix'
 export interface HomepageRecord {
   heroHeadline: string
   heroIntro: string
@@ -72,6 +73,11 @@ export interface HomepageRecord {
   heroImageUrl?: string
   heroImageAlt?: string
   heroSlideDuration?: number
+  /** Extra clips played in turn after heroVideoUrl. */
+  heroVideos?: string[]
+  /** Seconds each hero clip plays before the next one (0 = play the whole clip). */
+  heroVideoDuration?: number
+  heroTransition?: HeroTransition
   mapOceanColor?: string
   mapLandColor?: string
   mapPinColor?: string

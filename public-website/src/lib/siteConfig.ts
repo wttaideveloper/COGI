@@ -87,6 +87,9 @@ export type SiteConfig = {
     heroImageUrl?: string
     heroImageAlt?: string
     heroSlideDuration?: number
+    heroVideos?: string[]
+    heroVideoDuration?: number
+    heroTransition?: 'fade' | 'slide' | 'zoom' | 'blur' | 'wipe' | 'mix'
     mapOceanColor?: string
     mapLandColor?: string
     mapPinColor?: string
