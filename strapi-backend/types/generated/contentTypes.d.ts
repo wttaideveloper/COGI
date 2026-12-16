@@ -507,7 +507,9 @@ export interface ApiContactEnquiryContactEnquiry
     message: Schema.Attribute.Text & Schema.Attribute.Required;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     notes: Schema.Attribute.Text & Schema.Attribute.Private;
-    pathway: Schema.Attribute.Enumeration<['pray', 'register', 'participate', 'partner']>;
+    pathway: Schema.Attribute.Enumeration<
+      ['pray', 'register', 'participate', 'partner']
+    >;
     phone: Schema.Attribute.String;
     program: Schema.Attribute.Relation<'manyToOne', 'api::program.program'>;
     publishedAt: Schema.Attribute.DateTime;
@@ -883,6 +885,10 @@ export interface ApiLocationLocation extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    isoCode: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 3;
+      }>;
     latitude: Schema.Attribute.Decimal;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -1152,6 +1158,7 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
         'missional-church-healthcare',
       ]
     >;
+    audience: Schema.Attribute.String;
     body: Schema.Attribute.RichText;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1161,6 +1168,7 @@ export interface ApiProgramProgram extends Struct.CollectionTypeSchema {
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     featuredImage: Schema.Attribute.Media<'images'>;
     gallery: Schema.Attribute.Media<'images' | 'videos', true>;
+    highlights: Schema.Attribute.JSON;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1385,6 +1393,7 @@ export interface ApiTestimonialTestimonial extends Struct.CollectionTypeSchema {
   attributes: {
     author: Schema.Attribute.String & Schema.Attribute.Required;
     authorTitle: Schema.Attribute.String;
+    caption: Schema.Attribute.String;
     country: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
