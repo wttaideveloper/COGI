@@ -119,6 +119,8 @@ export interface HeaderSettings {
   ctaText: string
   ctaLink: string
   sticky: boolean
+  loginLabel?: string
+  loginUrl?: string
 }
 export interface FooterSettings {
   backgroundColor: string

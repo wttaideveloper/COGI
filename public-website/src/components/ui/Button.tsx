@@ -1,5 +1,6 @@
 import { Link, type LinkProps } from 'react-router-dom'
 import { cn } from '@/lib/utils'
+import { isExternalHref } from '@/lib/giving'
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -45,6 +46,10 @@ export function Button({ variant = 'primary', size = 'md', className, children, 
 interface ButtonLinkProps extends ButtonBaseProps, Omit<LinkProps, 'className'> {}
 
 export function ButtonLink({ variant = 'primary', size = 'md', className, children, ...props }: ButtonLinkProps) {
+  if (typeof props.to === 'string' && isExternalHref(props.to)) {
+    const { to, replace: _replace, state: _state, relative: _relative, preventScrollReset: _psr, reloadDocument: _rd, viewTransition: _vt, discover: _d, ...anchor } = props
+    return <a href={to} className={buttonClasses(variant, size, className)} {...anchor}>{children}</a>
+  }
   return (
     <Link className={buttonClasses(variant, size, className)} {...props}>
       {children}

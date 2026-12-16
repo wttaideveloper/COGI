@@ -3,8 +3,8 @@ import { SEO } from '@/components/ui/SEO'
 import { PageHero, Card } from '@/components/ui/Card'
 import { NewsletterForm } from '@/components/forms/NewsletterForm'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
+import { GIVELIVELY_URL as giveLivelyUrl } from '@/lib/giving'
 
-const giveLivelyUrl = import.meta.env.VITE_GIVELIVELY_URL || 'https://secure.givelively.org/donate/companions-of-grace-international'
 
 export function DonatePage() {
   const { copy } = useSiteConfig()

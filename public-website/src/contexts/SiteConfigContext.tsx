@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { applyTheme, defaultSiteConfig, fetchSiteConfig, type SiteConfig } from '@/lib/siteConfig'
+import { applyTheme, defaultSiteConfig, fetchSiteConfig, fetchSiteConfigFileOnly, type SiteConfig } from '@/lib/siteConfig'
 
 const SiteConfigContext = createContext<SiteConfig>(defaultSiteConfig)
 const SiteReadyContext = createContext(false)
@@ -33,7 +33,17 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
       }
     }
 
+    // The CMS can take several seconds to answer, so show the page from the bundled
+    // site-config.json first and switch to the CMS version when it arrives.
+    let fullLoaded = false
+    void fetchSiteConfigFileOnly().then(fast => {
+      if (!active || fullLoaded || !fast) return
+      setConfig(fast)
+      applyTheme(fast.theme, fast)
+      setReady(true)
+    })
     void load(true).finally(() => {
+      fullLoaded = true
       if (active) setReady(true)
     })
 

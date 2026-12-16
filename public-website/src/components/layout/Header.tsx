@@ -6,6 +6,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
 import type { PublicCustomPage, SiteNavItem } from '@/lib/siteConfig'
 import { isLightColor } from '@/lib/utils'
+import { giveHref } from '@/lib/giving'
 
 const fallbackNav: SiteNavItem[] = [
   {
@@ -24,7 +25,10 @@ const fallbackNav: SiteNavItem[] = [
   { id: 'programs', label: 'Programs', href: '/programs' },
   { id: 'resources', label: 'Resources', href: '/resources' },
   { id: 'events', label: 'Events', href: '/events' },
-  { id: 'involved', label: 'Get Involved', href: '/get-involved' },
+  { id: 'involved', label: 'Get Involved', href: '#get-involved', children: [
+    { id: 'involved-donate', label: 'Donate', href: '/donate' },
+    { id: 'involved-join', label: 'Join the Movement', href: '/get-involved' },
+  ] },
   { id: 'contact', label: 'Contact', href: '/contact' },
 ]
 
@@ -94,6 +98,32 @@ export function mergeCustomPageNav(items: SiteNavItem[], pages: PublicCustomPage
   ]
 }
 
+const canonicalPath = (href: string) => href.replace(/\/+$/, '') || '/'
+
+/** A dropdown parent whose link is just "#…" opens its menu instead of going to a page. */
+export function isMenuOnly(item: SiteNavItem): boolean {
+  return Boolean(item.children?.some(child => child.visible !== false)) && (item.href || '').trim().startsWith('#')
+}
+
+/**
+ * Get Involved is a dropdown (review, 14 Dec 2026): "Donate" goes to the /donate page and
+ * "Join the Movement" to /get-involved. A separate top-level Donate link folds into it.
+ * Children set in the admin are kept; the defaults apply only when it has none.
+ */
+export function withGetInvolvedMenu(items: SiteNavItem[]): SiteNavItem[] {
+  const index = items.findIndex(item => /^get involved$/i.test(item.label.trim()) || canonicalPath(resolveNavHref(item)) === '/get-involved')
+  if (index < 0) return items
+  const involved = items[index]
+  const children = involved.children?.some(child => child.visible !== false) ? involved.children : [
+    { id: `${involved.id}-donate`, label: 'Donate', href: '/donate', visible: true },
+    { id: `${involved.id}-join`, label: 'Join the Movement', href: '/get-involved', visible: true },
+  ]
+  return items.flatMap((item, i) => {
+    if (i === index) return [{ ...involved, href: '#get-involved', children }]
+    return canonicalPath(resolveNavHref(item)) === '/donate' && !item.children?.length ? [] : [item]
+  })
+}
+
 /**
  * Links to a section of a page (e.g. /#map, /#upcoming-events) never show as the current
  * page, so they don't light up together with Home or Vision & Mission.
@@ -113,7 +143,7 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   )
 
 export function uniqueHeaderNav(items: SiteNavItem[], ctaHref: string): SiteNavItem[] {
-  const canonical = (href: string) => href.replace(/\/+$/, '') || '/'
+  const canonical = canonicalPath
   const seen = new Set(['/', canonical(ctaHref)])
   const filter = (entries: SiteNavItem[]): SiteNavItem[] => entries.flatMap(item => {
     const href = canonical(resolveNavHref(item))
@@ -125,7 +155,7 @@ export function uniqueHeaderNav(items: SiteNavItem[], ctaHref: string): SiteNavI
 }
 
 export function Header() {
-  const { header, headerNav, customPages, updatedAt } = useSiteConfig()
+  const { header, headerNav, customPages, updatedAt, copy } = useSiteConfig()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -134,8 +164,27 @@ export function Header() {
     customPages,
     'header',
   )
-  const ctaHref = resolveNavHref({ href: header.ctaLink || '/donate', label: header.ctaText || 'Donate' })
-  const items = uniqueHeaderNav(configuredItems, ctaHref)
+  // "Give now" goes straight to GiveLively, like the current coginternational.org site.
+  const ctaHref = giveHref(resolveNavHref({ href: header.ctaLink || '/donate', label: header.ctaText || 'Donate' }), copy.donate?.giveUrl)
+  const items = uniqueHeaderNav(withGetInvolvedMenu(configuredItems), ctaHref)
+  const [loginNote, setLoginNote] = useState(false)
+  useEffect(() => {
+    if (!loginNote) return
+    const timer = window.setTimeout(() => setLoginNote(false), 3500)
+    return () => window.clearTimeout(timer)
+  }, [loginNote])
+  const loginButton = (className: string) => header.loginUrl ? (
+    <a href={header.loginUrl} className={className}>{header.loginLabel || 'Login'}</a>
+  ) : (
+    <span className="relative inline-flex">
+      <button type="button" className={className} aria-describedby={loginNote ? 'login-note' : undefined} onClick={() => setLoginNote(true)}>
+        {header.loginLabel || 'Login'}
+      </button>
+      {loginNote ? (
+        <span id="login-note" role="status" className="login-note">Facilitator, trainer and partner login is coming soon.</span>
+      ) : null}
+    </span>
+  )
   const { pathname, key } = useLocation()
   useEffect(() => { setMobileOpen(false); setOpenId(null) }, [key])
   useEffect(() => {
@@ -195,6 +244,14 @@ export function Header() {
                   onMouseEnter={() => setOpenId(item.id)}
                   onMouseLeave={() => setOpenId(null)}
                 >
+                  {isMenuOnly(item) ? (
+                    <button type="button" className="flex items-center gap-1 rounded-md px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-current hover:bg-mist-dark" aria-expanded={open} aria-haspopup="true" onClick={() => setOpenId(open ? null : item.id)}>
+                      {item.label}
+                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M3 5l3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" />
+                      </svg>
+                    </button>
+                  ) : (<>
                   <SiteNavLink
                     to={href}
                     className="flex items-center gap-1 rounded-md px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-current"
@@ -207,6 +264,7 @@ export function Header() {
                       <path d="M3 5l3 3 3-3" stroke="currentColor" strokeWidth="1.5" fill="none" />
                     </svg>
                   </button>
+                  </>)}
                   {open ? (
                     <ul className="absolute left-0 top-full min-w-[200px] rounded-lg border border-mist-dark bg-white py-2 shadow-lg">
                       {children.map((child) => (
@@ -246,6 +304,7 @@ export function Header() {
           >
             {header.ctaText || 'Donate'}
           </ButtonLink>
+          {loginButton('site-login ml-1 rounded-sm border-2 border-current px-4 py-[0.4rem] text-sm font-semibold uppercase tracking-[0.2em] text-current hover:bg-mist-dark')}
         </nav>
 
         <button
@@ -274,9 +333,13 @@ export function Header() {
           <ul className="space-y-1">
             {items.map((item) => (
               <li key={item.id}>
-                <SiteNavLink to={resolveNavHref(item)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
-                  {item.label}
-                </SiteNavLink>
+                {isMenuOnly(item) ? (
+                  <span className="block px-3 pb-1 pt-3 text-[0.7rem] font-bold uppercase tracking-[0.22em] opacity-70">{item.label}</span>
+                ) : (
+                  <SiteNavLink to={resolveNavHref(item)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
+                    {item.label}
+                  </SiteNavLink>
+                )}
                 {(item.children || []).filter((c) => c.visible !== false).map((child) => (
                   <SiteNavLink key={child.id} to={resolveNavHref(child)} className={navLinkClass} onClick={() => setMobileOpen(false)}>
                     {child.label}
@@ -294,6 +357,7 @@ export function Header() {
                 {header.ctaText || 'Donate'}
               </ButtonLink>
             </li>
+            <li className="pt-2">{loginButton('site-login w-full rounded-md border-2 border-current px-6 py-3 text-center font-semibold uppercase tracking-[0.2em] text-current')}</li>
           </ul>
         </nav>
       ) : null}

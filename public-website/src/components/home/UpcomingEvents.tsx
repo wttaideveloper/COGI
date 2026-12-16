@@ -31,10 +31,15 @@ export function UpcomingEvents() {
 
   if (isLoading || isError) return null
   if (!upcoming.length) return (
-    <section id="upcoming-events" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-16" aria-labelledby="upcoming-events-title">
-      <h2 id="upcoming-events-title" className="font-display text-3xl text-teal-deep">{eventsTitle}</h2>
-      <p className="mt-4 text-lg text-ink-muted">New event dates will be announced here. Check back for opportunities to learn, connect, and serve.</p>
-      <Link to="/events" className="mt-5 inline-block font-semibold text-teal-deep underline">View event calendar</Link>
+    <section id="upcoming-events" className="events-empty mx-auto max-w-7xl scroll-mt-28 px-4" aria-labelledby="upcoming-events-title">
+      <div className="events-empty-card">
+        <span className="events-empty-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg>
+        </span>
+        <h2 id="upcoming-events-title" className="font-display text-teal-deep">{eventsTitle}</h2>
+        <p className="text-ink-muted">New event dates will be announced here. Check back for opportunities to learn, connect, and serve.</p>
+        <Link to="/events" className="events-empty-link">View event calendar →</Link>
+      </div>
     </section>
   )
   return (

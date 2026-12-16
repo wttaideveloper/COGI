@@ -16,8 +16,10 @@
     "logoAlt": "Companions of Grace International",
     "logoHeight": 64,
     "ctaText": "Give now",
-    "ctaLink": "/donate",
-    "sticky": false
+    "ctaLink": "https://secure.givelively.org/donate/companions-of-grace-international",
+    "sticky": true,
+    "loginLabel": "Login",
+    "loginUrl": ""
   },
   "footer": {
     "backgroundColor": "#203548",
@@ -138,14 +140,22 @@
     {
       "id": "e",
       "label": "Get Involved",
-      "href": "/get-involved",
-      "visible": true
-    },
-    {
-      "id": "f",
-      "label": "Donate",
-      "href": "/donate",
-      "visible": true
+      "href": "#get-involved",
+      "visible": true,
+      "children": [
+        {
+          "id": "e1",
+          "label": "Donate",
+          "href": "/donate",
+          "visible": true
+        },
+        {
+          "id": "e2",
+          "label": "Join the Movement",
+          "href": "/get-involved",
+          "visible": true
+        }
+      ]
     },
     {
       "id": "g",
@@ -190,12 +200,12 @@
   "homepage": {
     "heroHeadline": "Equipping healthcare professionals to advance the Kingdom of God",
     "heroIntro": "",
-    "heroHeadlineSize": 56,
+    "heroHeadlineSize": 48,
     "heroHeadlineCase": "as-typed",
-    "heroMedia": "video",
-    "heroVideoUrl": "/videos/intro.mp4",
-    "heroImageUrl": "/images/homepage-workshop.jpg",
-    "heroImageAlt": "Participants seated around tables during a workshop",
+    "heroMedia": "images",
+    "heroVideoUrl": "",
+    "heroImageUrl": "/images/cogi-community.jpg",
+    "heroImageAlt": "COGI participants gathered outdoors for a group photograph",
     "heroSlideDuration": 6,
     "mapOceanColor": "#F7FAFC",
     "mapLandColor": "#F4B740",
@@ -203,13 +213,43 @@
     "mapActiveColor": "#FF8A1F",
     "heroSlides": [
       {
-        "id": "hero",
+        "id": "cogi-community",
+        "imageUrl": "/images/cogi-community.jpg",
+        "alt": "COGI participants gathered outdoors for a group photograph"
+      },
+      {
+        "id": "cogi-workshop",
         "imageUrl": "/images/homepage-workshop.jpg",
-        "alt": "Participants seated around tables during a workshop"
+        "alt": "Participants seated at tables during a COGI workshop"
+      },
+      {
+        "id": "cogi-kenya",
+        "imageUrl": "/images/cogi-kenya.jpg",
+        "alt": "COGI participants together in Kenya"
+      },
+      {
+        "id": "cogi-church",
+        "imageUrl": "/images/cogi-church.jpg",
+        "alt": "A COGI speaker addressing a gathering"
+      },
+      {
+        "id": "cogi-train",
+        "imageUrl": "/images/cogi-train.jpg",
+        "alt": "A COGI facilitator teaching a training session"
+      },
+      {
+        "id": "cogi-india",
+        "imageUrl": "/images/homepage-c4c-india.jpg",
+        "alt": "Care for the Caregiver participants in India"
+      },
+      {
+        "id": "cogi-gathering",
+        "imageUrl": "/images/cogi-gathering.jpg",
+        "alt": "Healthcare professionals at a COGI gathering"
       }
     ],
     "primaryCtaLabel": "Give now",
-    "primaryCtaHref": "/donate",
+    "primaryCtaHref": "https://secure.givelively.org/donate/companions-of-grace-international",
     "missionTitle": "Our Mission",
     "missionStatement": "Inspire and enable Christian healthcare workers to think, live and work missionally through Christ-centered training and companionship - advancing the Kingdom of God.",
     "missionScripture": "Colossians 3:17  ·  Romans 12:2",
@@ -395,7 +435,7 @@
       "closingPrimaryLabel": "Join the movement",
       "closingPrimaryHref": "/get-involved",
       "closingSecondaryLabel": "Give now",
-      "closingSecondaryHref": "/donate",
+      "closingSecondaryHref": "https://secure.givelively.org/donate/companions-of-grace-international",
       "newsletterTitle": "Stay connected",
       "newsletterDescription": "Subscribe to receive updates on programs, events, and stories from the COGI community.",
       "testimonialsEyebrow": "Testimonials",
@@ -599,7 +639,8 @@
           "question": "How does my gift support training?",
           "answer": "Gifts help faculty travel to training locations and equip healthcare workers. Contact us to discuss supporting a particular country or training journey."
         }
-      ]
+      ],
+      "giveUrl": "https://secure.givelively.org/donate/companions-of-grace-international"
     },
     "resources": {
       "exploreLabel": "Explore",
@@ -991,7 +1032,7 @@
       "button": "Search"
     }
   },
-  "updatedAt": "2026-11-26T08:36:29.4016366Z",
+  "updatedAt": "2026-12-16T09:00:00.000Z",
   "content": {
     "/programs": [
       {

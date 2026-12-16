@@ -6,11 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Companions of Grace International — Equipping Healthcare Professionals for Kingdom Engagement" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- First homepage hero photo: fetch it alongside the app so the hero shows straight away. -->
+    <link rel="preload" as="image" href="/images/cogi-community.jpg" fetchpriority="high" />
     <title>Companions of Grace International</title>
   </head>
   <body>
     <div id="boot-splash" role="status" aria-live="polite" aria-label="Loading Companions of Grace International">
-      <img data-splash-bg class="boot-splash-bg" src="/images/cogi-hero.jpg" alt="" hidden />
+      <img data-splash-bg class="boot-splash-bg" alt="" hidden />
       <div class="boot-splash-scrim"></div>
       <div class="boot-splash-inner">
         <img data-splash-logo class="boot-splash-logo" src="/images/cogi-logo.png" alt="Companions of Grace International" />

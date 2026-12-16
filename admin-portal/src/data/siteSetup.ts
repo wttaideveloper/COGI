@@ -85,8 +85,10 @@ export const mockHeader: HeaderSettings = {
   logoAlt: 'Companions of Grace International',
   logoHeight: 48,
   ctaText: 'Give now',
-  ctaLink: '/donate',
-  sticky: false,
+  ctaLink: 'https://secure.givelively.org/donate/companions-of-grace-international',
+  loginLabel: 'Login',
+  loginUrl: '',
+  sticky: true,
 }
 
 export const mockFooter: FooterSettings = {

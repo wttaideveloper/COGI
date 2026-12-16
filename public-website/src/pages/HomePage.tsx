@@ -1,11 +1,15 @@
 import { StoryCarousel } from '@/components/home/StoryCarousel'
 import { UpcomingEvents } from '@/components/home/UpcomingEvents'
 import { HeroBackground } from '@/components/home/HeroBackground'
+import { heroMedia } from '@/lib/heroMedia'
+import { CountUp } from '@/components/home/CountUp'
+import { giveHref } from '@/lib/giving'
 import { getPrograms } from '@/api/programs'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
+import { fallbackHomepage } from '@/data/fallback'
 import { getHomepage } from '@/api/homepage'
 import { getStories } from '@/api/stories'
 import { getTestimonials } from '@/api/testimonials'
@@ -20,7 +24,8 @@ import { WhereWeServeSection } from '@/components/home/WhereWeServeSection'
 import { CustomHomeSection, SplitBand, isCustomHomeSection, isSplitHomeSection } from '@/components/home/CustomSection'
 import { TestimonialThumbnails } from '@/components/home/TestimonialThumbnails'
 import { homepageTestimonials, testimonialAnchor } from '@/api/testimonials'
-import { TestimonialList, highlightTestimonial } from '@/components/home/TestimonialList'
+import { highlightTestimonial } from '@/components/home/TestimonialList'
+import { TestimonialSpotlight } from '@/components/home/TestimonialSpotlight'
 import { siteImages } from '@/data/siteCopy'
 import { MediaPreview } from '@/components/ui/MediaPreview'
 import { programImage } from '@/lib/programImages'
@@ -33,7 +38,7 @@ export function HomePage() {
   const site = useSiteConfig()
   const [searchParams] = useSearchParams()
   const { hash } = useLocation()
-  const { data: homepage, isLoading, isError, refetch } = useQuery({ queryKey: ['homepage'], queryFn: getHomepage })
+  const { data: homepage, isLoading, isError, refetch } = useQuery({ queryKey: ['homepage'], queryFn: getHomepage, placeholderData: fallbackHomepage })
   const { data: programs } = useQuery({ queryKey: ['programs'], queryFn: getPrograms })
   const { data: stories } = useQuery({ queryKey: ['stories'], queryFn: getStories })
   const { data: testimonials } = useQuery({ queryKey: ['testimonials'], queryFn: getTestimonials })
@@ -84,8 +89,8 @@ export function HomePage() {
   const missionTitle = site.homepage.missionTitle || homepage.mission.title
   const missionStatement = site.homepage.missionStatement || homepage.mission.statement
   const missionScripture = site.homepage.missionScripture || homepage.mission.scripture
-  const heroVideo = site.homepage.heroVideoUrl || ''
-  const placeholderClip = /\.(mp4|webm)$/i.test(heroVideo) ? heroVideo : ''
+  const giveUrl = site.copy.donate?.giveUrl
+  const hero = heroMedia(site.homepage)
   const impactStats =site.homepage.impactStats?.length ? site.homepage.impactStats : homepage.impactStats
   const orderedSections = [...(site.homepage.sections?.length ? site.homepage.sections : [
     { id: 'hero', label: 'Hero', enabled: true, order: 1, summary: '' },
@@ -131,7 +136,7 @@ export function HomePage() {
         <div className="home-scroll-stage">
         <div className="home-scene-backdrop" aria-hidden="true" />
           <div className="hero-cover-media">
-            <HeroBackground mode={site.homepage.heroMedia || 'images'} videoUrl={site.homepage.heroVideoUrl} poster={site.homepage.heroImageUrl} slides={site.homepage.heroSlides || []} intervalMs={(site.homepage.heroSlideDuration ?? 6) * 1000} reduced={reduced} />
+            <HeroBackground mode={hero.mode} videoUrl={hero.videoUrl} poster={hero.slides[0]?.imageUrl} slides={hero.slides} intervalMs={(site.homepage.heroSlideDuration ?? 6) * 1000} reduced={reduced} />
           </div>
         <div className="home-scroll-layout">
           <div className="home-scroll-copy">
@@ -140,7 +145,7 @@ export function HomePage() {
             <h1
               className="font-display font-bold leading-[1.02] tracking-wide"
               style={{
-                fontSize: `clamp(2rem, 4.4vw, ${heroHeadlineSize}px)`,
+                fontSize: `clamp(1.9rem, 3.4vw, ${heroHeadlineSize}px)`,
                 textTransform: heroHeadlineCase === 'lowercase' ? 'lowercase' : heroHeadlineCase === 'as-typed' ? 'none' : 'uppercase',
               }}
             >
@@ -148,7 +153,7 @@ export function HomePage() {
             </h1>
             {heroIntro ? <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#2f4659] md:text-xl">{heroIntro}</p> : null}
             <div className="pointer-events-auto mt-8 flex w-fit flex-wrap items-center gap-6">
-              <ButtonLink to={primaryCtaHref} size="lg" className="rounded-sm uppercase tracking-[0.22em]">
+              <ButtonLink to={giveHref(primaryCtaHref, giveUrl)} size="lg" className="rounded-sm uppercase tracking-[0.22em]">
                 {primaryCtaLabel}
               </ButtonLink>
               {copy.secondaryCtaLabel ? (
@@ -196,11 +201,7 @@ export function HomePage() {
             {copy.videoUrl ? <MediaPreview video src={copy.videoUrl} poster={copy.videoImageUrl || siteImages.videoThumb} alt={copy.videoTitle} className="aspect-video w-full" /> : (
               <figure>
                 <div className="intro-video-placeholder relative overflow-hidden rounded-2xl bg-mist shadow-lg">
-                  {placeholderClip ? (
-                    <video src={`${placeholderClip}#t=6`} poster={copy.videoImageUrl || siteImages.videoThumb} preload="metadata" muted playsInline aria-label="Still from our stock footage, standing in for the introductory film" className="aspect-video w-full object-cover" />
-                  ) : (
-                    <img src={copy.videoImageUrl || siteImages.videoThumb} alt="A COGI training session" className="aspect-video w-full object-cover" loading="lazy" />
-                  )}
+                  <img src={copy.videoImageUrl || siteImages.videoThumb} alt="A COGI training session" className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
                   <span className="intro-video-play" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
                   </span>
@@ -215,12 +216,13 @@ export function HomePage() {
           </section>
         )
         if (section.id === 'mission') return (
-      <section key="mission" className="home-mission bg-white py-14 md:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center">
+      <section key="mission" className="home-mission mission-photo py-16 md:py-24">
+        <img className="mission-photo-bg" src={copy.missionImageUrl || siteImages.historicGathering} alt="" loading="lazy" decoding="async" />
+        <div className="relative mx-auto max-w-4xl px-4 text-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{missionTitle}</p>
-            <p className="mt-6 font-display text-2xl leading-relaxed text-ink md:text-3xl">{missionStatement}</p>
-            <p className="mt-8 text-sm font-semibold uppercase tracking-[0.2em] text-teal-deep">{missionScripture}</p>
+            <p className="mission-photo-kicker text-xs font-bold uppercase tracking-[0.3em]">{missionTitle}</p>
+            <p className="mission-photo-statement mt-6 font-display text-2xl leading-relaxed md:text-3xl">{missionStatement}</p>
+            <p className="mission-photo-scripture mt-8 text-sm font-semibold uppercase tracking-[0.2em]">{missionScripture}</p>
           </div>
         </div>
       </section>
@@ -228,9 +230,8 @@ export function HomePage() {
         if (section.id === 'methods') return (
       <section key="methods" className="home-methods bg-mist py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{copy.methodsTitle}</p>
-          <h2 className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl font-semibold text-teal-deep md:text-5xl">
-            {copy.methodsSubtitle}
+          <h2 className="methods-heading mx-auto max-w-3xl text-center font-display font-bold text-teal-deep">
+            {copy.methodsSubtitle || copy.methodsTitle}
           </h2>
           <ol className="method-path mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {(copy.methods || homepage.methods).map((method, i) => (
@@ -256,10 +257,10 @@ export function HomePage() {
             {copy.impactIntro ? <p className="impact-intro">{copy.impactIntro}</p> : null}
           </div>
           <dl className="impact-stats">
-            {impactStats.map((stat) => (
-              <div key={stat.id} className="impact-stat">
+            {impactStats.map((stat, i) => (
+              <div key={stat.id} className="impact-stat" style={{ '--i': i } as CSSProperties}>
                 <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
+                <dd><CountUp value={stat.value} /></dd>
               </div>
             ))}
           </dl>
@@ -325,8 +326,8 @@ export function HomePage() {
         <div className="mx-auto max-w-5xl px-4">
           {copy.testimonialsEyebrow ? <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{copy.testimonialsEyebrow}</p> : null}
           <h2 id="home-testimonials-title" className="mx-auto mt-4 max-w-3xl text-center font-display text-3xl text-teal-deep md:text-5xl">{copy.testimonialsTitle}</h2>
-          <div className="mt-10">
-            <TestimonialList items={writtenTestimonials} headingLevel="h3" />
+          <div className="mt-8 md:mt-10">
+            <TestimonialSpotlight items={writtenTestimonials} />
           </div>
         </div>
       </section>
@@ -341,14 +342,16 @@ export function HomePage() {
       </section>
         )
         if (section.id === 'donate') return (
-      <section key="donate" className="home-donate border-y border-mist-dark bg-white py-14 text-ink md:py-20">
-        <div className="mx-auto max-w-3xl px-4 text-center">
+      <section key="donate" className="home-donate donate-modern">
+        <div className="donate-card mx-auto max-w-6xl">
           {siteImages.give ? (
-            <MediaPreview src={copy.closingImageUrl || siteImages.give} alt="" className="mb-8 h-52 w-full rounded-xl object-cover" />
+            <MediaPreview src={copy.closingImageUrl || siteImages.give} alt="" className="donate-card-photo" />
           ) : null}
-          <h2 className="font-display text-4xl uppercase tracking-wide text-teal-deep md:text-5xl">{copy.closingTitle}</h2>
-          <p className="mt-5 text-lg text-ink-muted">{copy.closingBody}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4"><ButtonLink to={copy.closingPrimaryHref || '/get-involved'} size="lg">{copy.closingPrimaryLabel}</ButtonLink><ButtonLink to={copy.closingSecondaryHref || '/donate'} variant="outline" size="lg">{copy.closingSecondaryLabel}</ButtonLink></div>
+          <div className="donate-card-copy">
+            <h2 className="font-display">{copy.closingTitle}</h2>
+            <p>{copy.closingBody}</p>
+            <div className="donate-card-actions"><ButtonLink to={copy.closingPrimaryHref || '/get-involved'} size="lg">{copy.closingPrimaryLabel}</ButtonLink><ButtonLink to={giveHref(copy.closingSecondaryHref, giveUrl)} variant="outline" size="lg" className="donate-card-outline">{copy.closingSecondaryLabel}</ButtonLink></div>
+          </div>
         </div>
       </section>
         )

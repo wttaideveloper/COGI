@@ -1,5 +1,5 @@
 import { MediaPreview } from '@/components/ui/MediaPreview'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { clsx } from 'clsx'
 
 export type HeroSlide = {
@@ -20,6 +20,11 @@ type Props = {
 export function HeroSlider({ slides, intervalMs = 6000, className, objectPosition = 'center', showControls = true, children }: Props) {
   const valid = slides.filter((slide) => Boolean(slide.imageUrl))
   const [active, setActive] = useState(0)
+  // Only the first photo loads up front; each next one is fetched just before it is shown,
+  // so the hero appears immediately instead of waiting on every image.
+  const mounted = useRef(new Set<number>())
+  mounted.current.add(active)
+  if (valid.length > 1) mounted.current.add((active + 1) % valid.length)
 
   useEffect(() => {
     setActive(0)
@@ -43,10 +48,13 @@ export function HeroSlider({ slides, intervalMs = 6000, className, objectPositio
 
   return (
     <div className={clsx('absolute inset-0', className)}>
-      {valid.map((slide, index) => (
+      {valid.map((slide, index) => mounted.current.has(index) ? (
         <img
           key={slide.id}
           src={slide.imageUrl}
+          loading="eager"
+          decoding="async"
+          fetchPriority={index === 0 ? 'high' : 'low'}
           alt={index === active ? (slide.alt || 'Hero banner') : ''}
           className={clsx(
             'absolute inset-0 h-full w-full object-cover transition-opacity duration-700',
@@ -55,7 +63,7 @@ export function HeroSlider({ slides, intervalMs = 6000, className, objectPositio
           style={{ objectPosition }}
           aria-hidden={index !== active}
         />
-      ))}
+      ) : null)}
       <div className="hero-video-shade absolute inset-0 bg-gradient-to-t from-black/55 via-black/25 to-black/10" />
       {valid[active] && <MediaPreview overlay src={valid[active].imageUrl} alt={valid[active].alt || "Hero photograph"} className="absolute inset-0" />}
       {children}
@@ -83,7 +91,7 @@ export function HeroSlider({ slides, intervalMs = 6000, className, objectPositio
             type="button"
             className="absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm hover:bg-black/50 md:inline-flex"
             aria-label="Previous slide"
-            onClick={() => setActive((current) => (current + 1 + valid.length) % valid.length)}
+            onClick={() => setActive((current) => (current - 1 + valid.length) % valid.length)}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>

@@ -424,7 +424,7 @@ header nav a { transition: background-color .2s, color .2s; }
 .nav-disclosure[aria-expanded="true"] svg { transform: rotate(180deg); }
 #mobile-menu { max-height: 75dvh; overflow: auto; }
 #mobile-menu li > a { display: block; }
-#mobile-menu li > a ~ a { margin-left: 1rem; font-weight: 500; text-transform: none; }
+#mobile-menu li > a ~ a, #mobile-menu li > span:first-child ~ a { margin-left: 1rem; font-weight: 500; text-transform: none; }
 .video-viewer[open] { width: min(96vw, 146dvh); }
 @media (prefers-reduced-motion: no-preference) {
   header nav ul.absolute, #mobile-menu { animation: navigation-reveal .24s cubic-bezier(.22,.72,.22,1) both; }
@@ -1002,3 +1002,294 @@ a.partner-tile:hover, a.partner-tile:focus-visible { border-color: #9fbad0; box-
 @media (max-width: 700px) {
   .home-hero-light .home-scroll-stage::after { background: linear-gradient(180deg, #ffffffc4 0%, #ffffff00 22%), radial-gradient(ellipse 80% 45% at 50% 60%, #ffffff99, transparent 80%); }
 }
+
+/* Hero (review, 14 Dec 2026): a shorter band, top to bottom, instead of a full-screen cover. */
+.home-hero-light .home-scroll-stage .home-scroll-layout {
+  min-height: clamp(34rem, 88svh, 58rem);
+  padding-top: clamp(7rem, 15svh, 9rem);
+  padding-bottom: 2.5rem;
+}
+@media (max-width: 700px) {
+  .home-hero-light .home-scroll-stage .home-scroll-layout { min-height: clamp(26rem, 70svh, 36rem); padding-bottom: 2rem; }
+}
+
+/* Login placeholder (review, 14 Dec 2026): the portal for facilitators, trainers and partners is not built yet. */
+.login-note {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 50; width: 15rem;
+  padding: .65rem .8rem; border-radius: .5rem; background: #16324a; color: #fff;
+  font-size: .8rem; font-weight: 500; letter-spacing: normal; text-transform: none; line-height: 1.4;
+  box-shadow: 0 .5rem 1.25rem #0b18284d;
+}
+#mobile-menu .login-note { position: static; width: auto; margin-top: .5rem; }
+#mobile-menu li > span.relative { display: block; }
+
+
+/* Hero polish (16 Dec 2026): same layout, softer light wash so the menu and headline read
+   clearly over busy group photos. */
+.home-hero-light .home-scroll-stage::after {
+  background:
+    linear-gradient(180deg, #ffffffe8 0%, #ffffffb8 11%, #ffffff00 24%),
+    radial-gradient(ellipse 50% 46% at 50% 56%, #ffffffd1 0%, #ffffff94 45%, #ffffff26 72%, transparent 88%);
+}
+.home-hero-light .hero-cover-media img { filter: saturate(.92) brightness(1.03); }
+.hero-glass h1 { color: #16324a; text-shadow: 0 0 2rem #ffffff, 0 1px 3px #ffffffcc; }
+.hero-glass .site-action + a, .hero-glass > .pointer-events-auto > a:last-child { color: #16324a; font-weight: 800; }
+body:has(.home-hero-light) header[data-home-cover="true"] nav :is(a, button) { text-shadow: 0 0 .75rem #ffffff, 0 0 2px #ffffff; }
+body:has(.home-hero-light) header[data-home-cover="true"] nav .site-action { text-shadow: none; }
+
+/* Hero polish 2 (16 Dec 2026): smaller headline set low in the frame so people's faces stay
+   visible, with a clean fade from the bottom instead of a cloudy patch in the middle. */
+.home-hero-light .home-scroll-stage::after {
+  background:
+    linear-gradient(180deg, #ffffffe6 0%, #ffffffa6 10%, #ffffff00 22%),
+    linear-gradient(0deg, #ffffffeb 0%, #ffffffc7 22%, #ffffff66 40%, #ffffff00 56%);
+}
+.home-hero-light .home-scroll-stage .home-scroll-copy { align-self: end; max-width: 52rem; padding-block-end: 1.5rem; }
+.home-hero-light .hero-glass h1 { line-height: 1.1; letter-spacing: -.02em; text-shadow: 0 0 1.25rem #ffffffcc; }
+.home-hero-light .hero-glass > .pointer-events-auto { margin-top: 1.5rem; }
+.home-hero-light .hero-cover-media [role="tablist"] { bottom: 1rem; }
+.home-hero-light .hero-cover-media img { object-position: center 30%; }
+
+/* No fade over the hero photos (16 Dec 2026): photos show at full brightness. */
+.home-hero-light .home-scroll-stage::after { content: none; }
+.home-hero-light .hero-cover-media img { filter: none; }
+.home-hero-light .hero-glass h1, .home-hero-light .hero-glass p,
+.home-hero-light .hero-glass .site-action + a, .home-hero-light .hero-glass > .pointer-events-auto > a:last-child,
+body:has(.home-hero-light) header[data-home-cover="true"] nav :is(a, button) { text-shadow: 0 1px 2px #ffffff99; }
+
+/* Hero, final (16 Dec 2026): the header still sits over the photos (Nov 30 review) and the
+   headline is white over a soft dark base at the bottom of the photo, so every word stays
+   readable on any slide. */
+.home-hero-light .home-scroll-stage::after {
+  content: ""; z-index: 0;
+  background: linear-gradient(0deg, #0a1826e0 0%, #0a1826a6 26%, #0a182640 46%, #0a182600 62%);
+}
+.home-hero-light .home-scroll-stage .home-scroll-layout {
+  min-height: clamp(34rem, 88svh, 58rem); padding-top: clamp(7rem, 15svh, 9rem); padding-bottom: 2.75rem;
+}
+.home-hero-light .hero-glass h1 { color: #fff; text-shadow: 0 2px 14px #0a182680; }
+.home-hero-light .hero-glass p { color: #f1f5f9; text-shadow: 0 1px 8px #0a182680; }
+.home-hero-light .hero-glass .site-action + a,
+.home-hero-light .hero-glass > .pointer-events-auto > a:last-child {
+  color: #fff; text-shadow: 0 1px 8px #0a182680; border-bottom-color: #ffffffb3;
+}
+.home-hero-light .hero-cover-media [role="tablist"] { bottom: .9rem; }
+@media (max-width: 700px) {
+  .home-hero-light .home-scroll-stage .home-scroll-layout { min-height: clamp(26rem, 76svh, 38rem); padding-bottom: 2.5rem; }
+  .home-hero-light .home-scroll-stage::after { background: linear-gradient(0deg, #0a1826e6 0%, #0a1826b3 34%, #0a182640 58%, #0a182600 74%); }
+}
+
+
+/* ---- Review, 16 Dec 2026 (homepage polish) ---- */
+
+/* Menu: hover/active highlight uses the Give now colour and appears quickly. */
+header nav a:not(.site-action), header nav button:not(.site-action) {
+  --button-fill: var(--color-gold);
+  --button-fill-ink: var(--color-on-accent);
+  --button-fill-duration: .12s;
+}
+header nav a[aria-current="page"]:not(.site-action) { background-color: var(--color-gold) !important; color: var(--color-on-accent) !important; }
+header nav a, header nav button { transition-duration: .12s !important; }
+/* Sticky menu: once scrolled, it stays on top with a white background. */
+header[data-sticky="true"] { position: sticky; top: 0; }
+body:has(.home-scroll-scene) header[data-sticky="true"] { position: fixed; inset: 0 0 auto; }
+header[data-sticky="true"][data-scrolled="true"] { box-shadow: 0 .4rem 1.2rem #0b18281f; }
+
+/* Explore Our Programs: one underline only. */
+.hero-glass .pointer-events-auto > a:last-child,
+.home-scroll-copy .site-action + a { text-decoration: none !important; border-bottom: 2px solid currentColor; padding-block: .3rem; }
+.hero-glass .pointer-events-auto > a:last-child:hover { opacity: .85; }
+
+/* Mission: COGI photo background under a deep navy tint, white text. */
+.home-experience section.home-mission.mission-photo { position: relative; isolation: isolate; overflow: hidden; background: #10243a; }
+.mission-photo-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.mission-photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0d2135d9 0%, #12304ad1 55%, #0d2135e6 100%); }
+.home-mission.mission-photo > div { border-inline-start: 0; text-align: center; }
+.mission-photo-kicker { color: #f4b740; }
+#main-content .mission-photo p.mission-photo-statement { color: #fff; font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.1rem); line-height: 1.55; }
+.mission-photo-scripture { color: #c9dbe8; }
+
+/* Methods heading: larger, with an accent rule; no small label above it. */
+.methods-heading { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.methods-heading::after { content: ""; display: block; width: 4rem; height: 4px; margin: 1.25rem auto 0; border-radius: 4px; background: linear-gradient(90deg, var(--color-gold), #f4b740); }
+.method-step { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+@media (hover: hover) { .method-step:hover { transform: translateY(-6px); box-shadow: 0 1.25rem 2.5rem #12304a24; } }
+
+/* Our impact: deep navy band with a COGI photo, glass cards and counting numbers. */
+.home-experience section.home-impact.impact-clean {
+  position: relative; isolation: isolate; overflow: hidden; border: 0; color: #fff;
+  background: linear-gradient(135deg, #0f2a43f2 0%, #16405ee6 55%, #1d5a7ae0 100%), url('/images/cogi-community.jpg') center 35% / cover no-repeat;
+}
+.impact-clean::before, .impact-clean::after { content: ""; position: absolute; z-index: -1; border-radius: 999px; filter: blur(60px); opacity: .45; }
+.impact-clean::before { width: 22rem; height: 22rem; left: -6rem; top: -8rem; background: #5b8fb5; }
+.impact-clean::after { width: 18rem; height: 18rem; right: -5rem; bottom: -7rem; background: #f4b740; opacity: .25; }
+.impact-clean .impact-title { color: #fff; }
+#main-content .impact-clean p.impact-intro { color: #d5e3ee; }
+.impact-clean .impact-stat, .impact-clean .impact-stat + .impact-stat {
+  padding: 2rem 1.25rem 1.75rem; border: 1px solid #ffffff2e; border-radius: 1.25rem;
+  background: #ffffff14; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 1rem 2rem #06121f33; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s;
+}
+@media (hover: hover) { .impact-clean .impact-stat:hover { transform: translateY(-6px); background: #ffffff21; } }
+.impact-clean .impact-stat dd { color: #fff; }
+.impact-clean .impact-stat dd::after { background: #f4b740; }
+.impact-clean .impact-stat dt { color: #c9dbe8; }
+@media (prefers-reduced-motion: no-preference) {
+  .impact-clean .impact-stat { animation: impact-rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes impact-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+
+/* Testimonials: cards grow clearly on hover. */
+.testimonial-marquee-viewport { padding-block: 2rem 2.75rem; }
+.testimonial-marquee-item { position: relative; }
+.testimonial-marquee-item:hover { z-index: 2; }
+.testimonial-marquee-item .testimonial-card:hover, .testimonial-marquee-item .testimonial-card:focus-visible { transform: translateY(-6px) scale(1.08); }
+.testimonial-full { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+@media (hover: hover) { .testimonial-full:hover { transform: scale(1.02); box-shadow: 0 1.25rem 2.75rem #12304a24; border-color: #5b8fb566; } }
+
+/* ==== Homepage, modern pass (16 Dec 2026): one heading style, roomier sections, softer cards,
+   gentle reveal on scroll. Content and section order are unchanged. ==== */
+
+/* Section headings: same size, weight and accent bar everywhere. */
+.home-experience :is(#intro-video, .home-portfolio, .home-stories, .home-testimonials, #upcoming-events, #map) h2 {
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; line-height: 1.12;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.2rem); color: var(--color-teal-deep); text-transform: none; text-wrap: balance;
+}
+.home-experience :is(#intro-video, .home-portfolio, .home-stories, .home-testimonials, #map) h2::after,
+.home-experience #upcoming-events:not(.events-empty) h2::after {
+  content: ""; display: block; width: 4rem; height: 4px; margin: 1.1rem auto 0; border-radius: 4px;
+  background: linear-gradient(90deg, var(--color-gold), #f4b740);
+}
+.home-experience #upcoming-events:not(.events-empty) h2::after { margin-left: 0; }
+#main-content .home-experience :is(#intro-video, .home-portfolio, .home-stories, #map) h2 + p,
+#main-content .home-experience #intro-video .text-center p { font-size: clamp(1rem, .95rem + .3vw, 1.15rem); color: #4a5d6e; }
+
+/* Roomier, consistent section spacing with a soft alternating tint. */
+.home-experience :is(#intro-video, .home-methods, .home-portfolio, .home-stories, .home-testimonials, #map) { padding-block: clamp(4rem, 7vw, 6.5rem); }
+.home-experience section.home-methods { background: linear-gradient(180deg, #f5f9fc, #ffffff); }
+.home-experience section.home-testimonials { background: linear-gradient(180deg, #f5f9fc, #eef4f8); }
+
+/* Intro film: larger rounded frame with depth. */
+#intro-video .intro-video-placeholder, #intro-video .aspect-video { border-radius: 1.5rem; box-shadow: 0 2rem 4rem #12304a29; }
+#intro-video .intro-video-play { transition: transform .3s; }
+#intro-video .intro-video-placeholder:hover .intro-video-play { transform: scale(1.1); }
+
+/* What we do: cards lift, photos zoom gently. */
+.portfolio-card { border-radius: 1.5rem; border-color: #e3ebf1; box-shadow: 0 .75rem 2rem #12304a0f; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+.portfolio-card-media img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) {
+  .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 1.5rem 3rem #12304a24; }
+  .portfolio-card:hover .portfolio-card-media img { transform: scale(1.06); }
+}
+.method-step { border-radius: 1.25rem; border-color: #e3ebf1; box-shadow: 0 .75rem 2rem #12304a0f; }
+
+/* Testimonials: two columns on wide screens, photo above the quote, so the section is shorter. */
+@media (min-width: 1024px) {
+  .home-testimonials > div { max-width: 80rem; }
+  .home-testimonials .testimonial-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; align-items: start; }
+  .home-testimonials .testimonial-full { grid-template-columns: 1fr; }
+}
+.testimonial-full { border-radius: 1.5rem; border-color: #e3ebf1; box-shadow: 0 .75rem 2rem #12304a0f; }
+.testimonial-index a { background: white; box-shadow: 0 .25rem .75rem #12304a0d; transition: background .15s, color .15s; }
+.testimonial-index a:hover { background: var(--color-gold); color: var(--color-on-accent); }
+
+/* Upcoming events, when none are scheduled: a tidy centred card. */
+.events-empty { padding-block: clamp(3rem, 6vw, 5rem); }
+.events-empty-card { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 4vw, 3rem); border: 1px solid #e3ebf1; border-radius: 1.5rem; background: linear-gradient(180deg, #ffffff, #f5f9fc); text-align: center; box-shadow: 0 .75rem 2rem #12304a0f; }
+.events-empty-icon { display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #5b8fb51f; color: var(--color-gold); }
+.home-experience .events-empty h2 { margin-top: 1rem; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); font-weight: 700; letter-spacing: -.02em; }
+#main-content .events-empty p { margin-top: .75rem; font-size: 1.05rem; }
+.events-empty-link { display: inline-block; margin-top: 1.25rem; font-weight: 700; color: var(--color-teal-deep); border-bottom: 2px solid var(--color-gold); padding-bottom: .15rem; }
+
+/* Make a difference: a navy card with the photo beside the call to action. */
+.home-experience section.home-donate.donate-modern { background: white; padding: clamp(3rem, 6vw, 5rem) 1rem; border: 0; }
+.donate-card { display: grid; overflow: hidden; border-radius: 1.75rem; background: linear-gradient(135deg, #10283f 0%, #16405e 60%, #1d5a7a 100%); color: white; box-shadow: 0 2rem 4rem #0b182840; }
+.donate-card .donate-card-photo, .donate-card .home-media { width: 100%; height: 100%; min-height: 16rem; margin: 0; float: none; border-radius: 0; object-fit: cover; }
+.donate-card-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 4vw, 3.5rem); text-align: left; }
+.donate-card-copy h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-transform: none; color: white; }
+#main-content .donate-card-copy p { margin-top: 1rem; font-size: 1.1rem; line-height: 1.7; color: #d5e3ee; }
+.donate-card-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.donate-card .donate-card-outline { border-color: #ffffffb3; color: white; }
+@media (min-width: 860px) { .donate-card { grid-template-columns: 1fr 1.1fr; } }
+
+/* Gentle reveal as each section scrolls into view (browsers that support scroll timelines). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-experience :where(.method-step, .portfolio-card, .testimonial-full, .donate-card, .events-empty-card, #intro-video figure) {
+      animation: home-reveal both cubic-bezier(.2,.8,.2,1); animation-timeline: view(); animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes home-reveal { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+.home-experience .home-donate > .donate-card { display: grid; max-width: 72rem; text-align: left; }
+.home-experience .home-donate .donate-card > .home-media { float: none; width: 100%; height: 100%; min-height: 18rem; margin: 0; border-radius: 0; }
+@media (min-width: 860px) { .home-experience .home-donate > .donate-card { grid-template-columns: 1fr 1.1fr; } }
+
+/* ==== In their own words (16 Dec 2026): compact navy spotlight, one testimonial at a time,
+   people as a row of portraits. Homepage only; the Testimonials page keeps its full list. ==== */
+.home-experience section.home-testimonials {
+  position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(3.25rem, 6vw, 5rem);
+  background: radial-gradient(circle at 10% 0%, #1d5a7a 0%, transparent 45%),
+              radial-gradient(circle at 95% 100%, #2a6a8a66 0%, transparent 40%),
+              linear-gradient(160deg, #0d2135 0%, #12304a 55%, #0f2a43 100%);
+}
+.home-testimonials > div > p:first-child { color: #f4b740; }
+#main-content .home-experience .home-testimonials h2 { color: #fff; }
+
+.spotlight { position: relative; max-width: 60rem; margin: 0 auto; }
+.spotlight-stage { display: grid; }
+.spotlight-slide {
+  grid-area: 1 / 1; display: grid; gap: 1.5rem 2.5rem; align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem); border-radius: 1.75rem;
+  background: #ffffff0f; border: 1px solid #ffffff1f; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; translate: 0 12px; outline: none;
+  transition: opacity .5s ease, translate .5s cubic-bezier(.2,.8,.2,1), visibility 0s linear .5s, box-shadow .3s;
+}
+.spotlight-slide[data-active="true"] { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.spotlight-slide[data-highlight="true"] { box-shadow: 0 0 0 3px #f4b740; }
+@media (min-width: 760px) { .spotlight-slide { grid-template-columns: 13rem 1fr; } }
+.spotlight-portrait { position: relative; justify-self: center; }
+.spotlight-portrait::after {
+  content: "\201C"; position: absolute; right: -.6rem; bottom: -1.4rem;
+  display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 999px;
+  background: #f4b740; color: #10283f; font-family: Georgia, serif; font-size: 2.6rem; line-height: 1; padding-top: 1rem;
+}
+.spotlight .spotlight-photo { width: clamp(8rem, 20vw, 13rem); height: clamp(8rem, 20vw, 13rem); border-radius: 1.5rem; object-fit: cover; font-size: 2.5rem; box-shadow: 0 1rem 2rem #04101c66; }
+.spotlight-caption { font-family: var(--font-display); font-size: clamp(1.35rem, 1.15rem + .8vw, 1.9rem); font-weight: 700; line-height: 1.2; color: #fff; text-wrap: balance; }
+#main-content .spotlight .spotlight-quote p { margin-top: .85rem; font-size: clamp(1rem, .96rem + .2vw, 1.1rem); line-height: 1.75; color: #d5e3ee; }
+.spotlight-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #ffffff1f; }
+.spotlight-meta cite { font-style: normal; font-weight: 700; color: #f4b740; }
+.spotlight-meta span { font-size: .9rem; color: #a9c1d4; }
+
+.spotlight-controls { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+.spotlight-people { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.home-experience .spotlight button.spotlight-person {
+  padding: 0; border-radius: 999px; background: none; box-shadow: none; opacity: .55;
+  transition: opacity .2s, transform .2s, box-shadow .2s;
+}
+.spotlight .spotlight-person-photo { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; object-fit: cover; font-size: .9rem; }
+.home-experience .spotlight button.spotlight-person:hover { opacity: .9; transform: translateY(-2px); background: none; }
+.home-experience .spotlight button.spotlight-person.is-active { opacity: 1; transform: scale(1.12); box-shadow: 0 0 0 3px #f4b740; }
+.home-experience .spotlight button.spotlight-arrow {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 999px;
+  border: 1px solid #ffffff38; background-color: #ffffff12; color: #fff; --button-fill: #f4b740; --button-fill-ink: #10283f;
+}
+.spotlight-progress { height: 3px; max-width: 12rem; margin: 1.25rem auto 0; border-radius: 3px; background: #f4b740; transform-origin: left; animation: spotlight-progress linear forwards; }
+@keyframes spotlight-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .spotlight-slide { transition: none; } }
+.home-experience .spotlight .spotlight-slide { animation: none; transform: none; }
+@media (min-width: 760px) { .home-testimonials .spotlight .spotlight-slide { grid-template-columns: 9.5rem 1fr; } }
+@media (hover: hover) { .home-testimonials .spotlight .spotlight-slide:hover { transform: none; box-shadow: none; } }
+
+/* Testimonials spotlight, smaller (16 Dec 2026). */
+.home-experience section.home-testimonials { padding-block: clamp(2.75rem, 5vw, 4rem); }
+.home-testimonials .spotlight { max-width: 52rem; }
+.home-testimonials .spotlight .spotlight-slide { padding: clamp(1.25rem, 2.5vw, 1.75rem); gap: 1rem 1.75rem; border-radius: 1.35rem; }
+.home-testimonials .spotlight .spotlight-photo { width: clamp(6.5rem, 14vw, 9.5rem); height: clamp(6.5rem, 14vw, 9.5rem); border-radius: 1.1rem; font-size: 1.8rem; }
+.home-testimonials .spotlight-portrait::after { width: 2.5rem; height: 2.5rem; font-size: 2rem; padding-top: .8rem; right: -.45rem; bottom: -1rem; }
+.home-testimonials .spotlight-caption { font-size: clamp(1.15rem, 1.05rem + .45vw, 1.45rem); }
+#main-content .home-testimonials .spotlight .spotlight-quote p { margin-top: .6rem; font-size: .95rem; line-height: 1.65; }
+.home-testimonials .spotlight-meta { margin-top: .9rem; padding-top: .75rem; }
+.home-testimonials .spotlight-controls { margin-top: 1.25rem; }
+.home-testimonials .spotlight .spotlight-person-photo { width: 2.5rem; height: 2.5rem; font-size: .8rem; }
+.home-experience .home-testimonials .spotlight button.spotlight-arrow { width: 2.35rem; height: 2.35rem; }

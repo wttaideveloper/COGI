@@ -52,6 +52,9 @@ export type SiteConfig = {
     ctaText: string
     ctaLink: string
     sticky: boolean
+    /** Facilitator / trainer / partner portal. Empty: the Login button shows a "coming soon" note. */
+    loginUrl?: string
+    loginLabel?: string
   }
   footer: {
     backgroundColor: string
@@ -142,7 +145,7 @@ const defaults: SiteConfig = {
     logoHeight: 64,
     ctaText: 'Give now',
     ctaLink: '/donate',
-    sticky: false,
+    sticky: true,
   },
   footer: {
     backgroundColor: '#203548',
@@ -284,6 +287,12 @@ async function fetchSiteConfigFile(): Promise<Partial<SiteConfig> | null> {
   } catch {
     return null
   }
+}
+
+/** The bundled /site-config.json alone: fast, so the page can render before the CMS answers. */
+export async function fetchSiteConfigFileOnly(): Promise<SiteConfig | null> {
+  const fromFile = await fetchSiteConfigFile()
+  return fromFile ? mergeSiteConfig(fromFile) : null
 }
 
 export async function fetchSiteConfig(): Promise<SiteConfig> {

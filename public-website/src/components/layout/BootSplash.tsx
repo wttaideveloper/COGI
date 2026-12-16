@@ -3,9 +3,9 @@ import { useSiteConfig, useSiteReady } from '@/contexts/SiteConfigContext'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
 const SPLASH_ID = 'boot-splash'
-const MIN_MS = 1600
+const MIN_MS = 300
 const MIN_REDUCED_MS = 250
-const MAX_MS = 5000
+const MAX_MS = 2000
 
 function splashEl() {
   return document.getElementById(SPLASH_ID)

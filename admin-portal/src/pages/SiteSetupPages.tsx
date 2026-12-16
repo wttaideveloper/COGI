@@ -391,8 +391,14 @@ export function HeaderEditorPage() {
             <Field label="CTA button text">
               <input className="admin-input" value={header.ctaText} onChange={(e) => patch('ctaText', e.target.value)} />
             </Field>
-            <Field label="CTA link">
-              <input className="admin-input" value={header.ctaLink} onChange={(e) => patch('ctaLink', e.target.value)} placeholder="/donate" />
+            <Field label="CTA link" hint="A /donate link goes straight to the GiveLively form.">
+              <input className="admin-input" value={header.ctaLink} onChange={(e) => patch('ctaLink', e.target.value)} placeholder="https://secure.givelively.org/donate/companions-of-grace-international" />
+            </Field>
+            <Field label="Login button text">
+              <input className="admin-input" value={header.loginLabel ?? ''} onChange={(e) => patch('loginLabel', e.target.value)} placeholder="Login" />
+            </Field>
+            <Field label="Login link" hint="Facilitator, trainer and partner portal. Leave empty to show a 'coming soon' note.">
+              <input className="admin-input" value={header.loginUrl ?? ''} onChange={(e) => patch('loginUrl', e.target.value)} placeholder="https://" />
             </Field>
             <label className="flex items-center gap-2 text-sm font-semibold md:col-span-2">
               <input type="checkbox" checked={header.sticky} onChange={(e) => patch('sticky', e.target.checked)} />
