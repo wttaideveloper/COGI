@@ -3,6 +3,7 @@ import { UpcomingEvents } from '@/components/home/UpcomingEvents'
 import { HeroBackground } from '@/components/home/HeroBackground'
 import { heroMedia } from '@/lib/heroMedia'
 import { CountUp } from '@/components/home/CountUp'
+import { ProgramDeck } from '@/components/home/ProgramDeck'
 import { giveHref } from '@/lib/giving'
 import { getPrograms } from '@/api/programs'
 import { useEffect, useState, type CSSProperties } from 'react'
@@ -28,7 +29,6 @@ import { highlightTestimonial } from '@/components/home/TestimonialList'
 import { TestimonialSpotlight } from '@/components/home/TestimonialSpotlight'
 import { siteImages } from '@/data/siteCopy'
 import { MediaPreview } from '@/components/ui/MediaPreview'
-import { programImage } from '@/lib/programImages'
 
 const methodImages = [siteImages.enable, siteImages.train, siteImages.support]
 
@@ -84,8 +84,6 @@ export function HomePage() {
   const heroIntro = site.homepage.heroIntro ?? homepage.hero.intro
   const heroHeadlineSize = site.homepage.heroHeadlineSize || 56
   const heroHeadlineCase = site.homepage.heroHeadlineCase || 'uppercase'
-  const primaryCtaLabel = site.homepage.primaryCtaLabel || homepage.hero.primaryCta.label
-  const primaryCtaHref = site.homepage.primaryCtaHref || homepage.hero.primaryCta.href
   const missionTitle = site.homepage.missionTitle || homepage.mission.title
   const missionStatement = site.homepage.missionStatement || homepage.mission.statement
   const missionScripture = site.homepage.missionScripture || homepage.mission.scripture
@@ -136,7 +134,7 @@ export function HomePage() {
         <div className="home-scroll-stage">
         <div className="home-scene-backdrop" aria-hidden="true" />
           <div className="hero-cover-media">
-            <HeroBackground mode={hero.mode} videoUrl={hero.videoUrl} poster={hero.slides[0]?.imageUrl} slides={hero.slides} intervalMs={(site.homepage.heroSlideDuration ?? 6) * 1000} reduced={reduced} />
+            <HeroBackground mode={hero.mode} videoUrl={hero.videoUrl} poster={hero.mode === 'video' ? undefined : hero.slides[0]?.imageUrl} slides={hero.slides} intervalMs={(site.homepage.heroSlideDuration ?? 6) * 1000} reduced={reduced} />
           </div>
         <div className="home-scroll-layout">
           <div className="home-scroll-copy">
@@ -152,15 +150,10 @@ export function HomePage() {
               {heroHeadline}
             </h1>
             {heroIntro ? <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#2f4659] md:text-xl">{heroIntro}</p> : null}
-            <div className="pointer-events-auto mt-8 flex w-fit flex-wrap items-center gap-6">
-              <ButtonLink to={giveHref(primaryCtaHref, giveUrl)} size="lg" className="rounded-sm uppercase tracking-[0.22em]">
-                {primaryCtaLabel}
-              </ButtonLink>
-              {copy.secondaryCtaLabel ? (
-                <Link to={copy.secondaryCtaHref} className="text-sm font-bold uppercase tracking-[0.18em] text-[#16324a] underline-offset-4 hover:underline">
-                  {copy.secondaryCtaLabel}
-                </Link>
-              ) : null}
+            {/* Two buttons side by side; the gold highlight slides to whichever one is hovered (review, 16 Dec 2026). */}
+            <div className="hero-cta-pair pointer-events-auto mt-8">
+              <Link to={copy.secondaryCtaHref || '/programs'} className="hero-cta hero-cta-left">{copy.secondaryCtaLabel || 'Explore Our Programs'}</Link>
+              <Link to={copy.closingPrimaryHref || '/get-involved'} className="hero-cta hero-cta-right">Join the Movement</Link>
             </div>
           </div>
           </div>
@@ -216,51 +209,55 @@ export function HomePage() {
           </section>
         )
         if (section.id === 'mission') return (
-      <section key="mission" className="home-mission mission-photo py-16 md:py-24">
+      <section key="mission" className="home-mission mission-colson" aria-labelledby="mission-title">
         <img className="mission-photo-bg" src={copy.missionImageUrl || siteImages.historicGathering} alt="" loading="lazy" decoding="async" />
-        <div className="relative mx-auto max-w-4xl px-4 text-center">
-          <div>
-            <p className="mission-photo-kicker text-xs font-bold uppercase tracking-[0.3em]">{missionTitle}</p>
-            <p className="mission-photo-statement mt-6 font-display text-2xl leading-relaxed md:text-3xl">{missionStatement}</p>
-            <p className="mission-photo-scripture mt-8 text-sm font-semibold uppercase tracking-[0.2em]">{missionScripture}</p>
+        {/* Colson Center style (review, 16 Dec 2026): the headline on the left, the mission in larger type on the right. */}
+        <div className="mission-colson-grid mx-auto max-w-6xl px-4">
+          <h2 id="mission-title" className="mission-colson-title font-display">{copy.missionHeadline || 'Witnessing a Movement'}</h2>
+          <div className="mission-colson-body">
+            <p className="mission-colson-kicker">{missionTitle}</p>
+            <p className="mission-colson-statement font-display">{missionStatement}</p>
+            {missionScripture ? <p className="mission-colson-scripture">{missionScripture}</p> : null}
           </div>
         </div>
       </section>
         )
         if (section.id === 'methods') return (
-      <section key="methods" className="home-methods bg-mist py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4">
+      <section key="methods" className="home-methods methods-4e py-14 md:py-20">
+        <div className="mx-auto max-w-6xl px-4">
           <h2 className="methods-heading mx-auto max-w-3xl text-center font-display font-bold text-teal-deep">
             {copy.methodsSubtitle || copy.methodsTitle}
           </h2>
-          <ol className="method-path mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4E framework (review, 16 Dec 2026): only the four words show; hovering or focusing one opens its text. */}
+          <ul className="methods-4e-grid mt-12">
             {(copy.methods || homepage.methods).map((method, i) => (
-              <li key={method.id} className="method-step flex flex-col overflow-hidden rounded-xl border border-mist-dark bg-white">
-                <MediaPreview src={method.imageUrl ?? methodImages[i] ?? siteImages.missionField} alt={method.title} className="aspect-[4/3] w-full object-cover" />
-                <div className="flex flex-1 flex-col p-6">
-                  <span className="method-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-teal-deep">{method.title}</h3>
-                  {method.subtitle && <p className="mt-1 text-sm font-semibold text-accent-ink">{method.subtitle}</p>}
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{method.description}</p>
+              <li key={method.id} className="methods-4e-item" tabIndex={0} style={{ '--i': i } as CSSProperties}>
+                <img src={method.imageUrl ?? methodImages[i] ?? siteImages.missionField} alt="" loading="lazy" decoding="async" />
+                <span className="methods-4e-letter" aria-hidden="true">E</span>
+                <h3 className="methods-4e-term font-display">{method.title}</h3>
+                <div className="methods-4e-text">
+                  {method.subtitle ? <p className="methods-4e-sub">{method.subtitle}</p> : null}
+                  <p>{method.description}</p>
                 </div>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
         )
         if (section.id === 'impact') return (
-      <section key="impact" className="home-impact impact-clean" aria-labelledby="impact-title">
+      <section key="impact" className="home-impact impact-ledger" aria-labelledby="impact-title">
+        {/* Bethel AG style (review, 16 Dec 2026): headline and intro, then one row of figures. */}
         <div className="mx-auto max-w-6xl px-4">
-          <div className="impact-head">
-            <h2 id="impact-title" className="impact-title">{copy.impactTitle}</h2>
-            {copy.impactIntro ? <p className="impact-intro">{copy.impactIntro}</p> : null}
+          <div className="impact-ledger-head">
+            <h2 id="impact-title" className="impact-ledger-title font-display">{copy.impactTitle}</h2>
+            {copy.impactIntro ? <p className="impact-ledger-intro">{copy.impactIntro}</p> : null}
           </div>
-          <dl className="impact-stats">
+          <dl className="impact-ledger-row" style={{ '--count': impactStats.length } as CSSProperties}>
             {impactStats.map((stat, i) => (
-              <div key={stat.id} className="impact-stat" style={{ '--i': i } as CSSProperties}>
+              <div key={stat.id} className="impact-ledger-cell" style={{ '--i': i } as CSSProperties}>
+                <dd className="font-display">{/^(19|20)\d\d$/.test(stat.value.trim()) ? stat.value : <CountUp value={stat.value} />}</dd>
                 <dt>{stat.label}</dt>
-                <dd><CountUp value={stat.value} /></dd>
               </div>
             ))}
           </dl>
@@ -272,20 +269,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4">
           <p className="text-center text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">Programs</p>
           <SectionHeading title={copy.portfolioTitle} subtitle={copy.portfolioSubtitle} />
-          <div className="portfolio-grid">
-            {(programs || []).map((area, i) => (
-              <article key={area.id} className="portfolio-card group">
-                <Link to={`/programs/${area.slug}`} aria-hidden="true" className="portfolio-card-media" tabIndex={-1}>
-                  <img src={programImage(area.slug, i, area.imageUrl)} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
-                </Link>
-                <div className="flex flex-col justify-center p-6 md:p-8">
-                  <h3 className="font-display text-2xl text-teal-deep group-hover:text-accent-ink md:text-3xl">{area.title}</h3>
-                  {area.summary ? <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">{area.summary}</p> : null}
-                  <Link to={`/programs/${area.slug}`} className="mt-5 inline-block text-xs font-bold uppercase tracking-[0.18em] text-accent-ink">Learn more<span className="sr-only"> about {area.title}</span></Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProgramDeck programs={programs || []} />
         </div>
       </section>
         )

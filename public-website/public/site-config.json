@@ -139,7 +139,7 @@
     },
     {
       "id": "e",
-      "label": "Get Involved",
+      "label": "Partner",
       "href": "#get-involved",
       "visible": true,
       "children": [
@@ -255,19 +255,24 @@
     "missionScripture": "Colossians 3:17  ·  Romans 12:2",
     "impactStats": [
       {
-        "id": "countries",
-        "value": "15+",
-        "label": "Countries engaged"
+        "id": "founded",
+        "value": "2020",
+        "label": "Year founded"
       },
       {
-        "id": "workers",
-        "value": "5,000+",
-        "label": "Healthcare workers equipped"
+        "id": "countries",
+        "value": "15+",
+        "label": "Countries"
       },
       {
         "id": "workshops",
         "value": "200+",
         "label": "Workshops"
+      },
+      {
+        "id": "workers",
+        "value": "5,000+",
+        "label": "Healthcare workers equipped"
       }
     ],
     "sections": [
@@ -284,7 +289,7 @@
         "id": "mission",
         "label": "Mission",
         "enabled": true,
-        "order": 3,
+        "order": 2,
         "summary": "Mission statement and scripture",
         "kind": "built-in"
       },
@@ -292,7 +297,7 @@
         "id": "portfolio",
         "label": "What we do",
         "enabled": true,
-        "order": 5,
+        "order": 3,
         "summary": "Ministry areas",
         "kind": "built-in"
       },
@@ -301,14 +306,14 @@
         "label": "How we work",
         "enabled": true,
         "order": 4,
-        "summary": "Encourage, Equip, Envision, Empower",
+        "summary": "Encourage, Equip, Engage, Empower",
         "kind": "built-in"
       },
       {
         "id": "impact",
         "label": "Key numbers",
         "enabled": true,
-        "order": 6,
+        "order": 5,
         "summary": "Countries, people, and programs",
         "kind": "built-in",
         "animation": "zoom"
@@ -317,7 +322,7 @@
         "id": "stories",
         "label": "Featured stories",
         "enabled": true,
-        "order": 7,
+        "order": 9,
         "summary": "Story cards from the library",
         "kind": "built-in",
         "animation": "fade"
@@ -326,15 +331,15 @@
         "id": "events",
         "label": "Next event",
         "enabled": true,
-        "order": 9,
+        "order": 7,
         "summary": "The upcoming featured event",
         "kind": "built-in"
       },
       {
         "id": "donate",
         "label": "Give",
-        "enabled": true,
-        "order": 10,
+        "enabled": false,
+        "order": 21,
         "summary": "Invite people to donate",
         "kind": "built-in"
       },
@@ -357,8 +362,8 @@
       {
         "id": "video",
         "label": "Intro video",
-        "enabled": true,
-        "order": 2,
+        "enabled": false,
+        "order": 20,
         "summary": "Film or photo introduction",
         "kind": "built-in"
       },
@@ -397,7 +402,7 @@
         "id": "map",
         "label": "Where we serve",
         "enabled": true,
-        "order": 11,
+        "order": 8,
         "summary": "Map of countries",
         "kind": "built-in"
       },
@@ -405,7 +410,7 @@
         "id": "testimonials",
         "label": "Testimonials",
         "enabled": true,
-        "order": 8,
+        "order": 6,
         "summary": "All full written testimonials (Read more lands here)",
         "kind": "built-in"
       },
@@ -483,7 +488,7 @@
         },
         {
           "id": "envision",
-          "title": "Envision",
+          "title": "Engage",
           "subtitle": "",
           "description": "Envision healthcare professionals to become Christ-centered in life and vocation.",
           "imageUrl": "/images/cogi-india.jpg"
@@ -495,7 +500,8 @@
           "description": "Empower healthcare professionals to embrace a biblical and missional perspective for healthcare.",
           "imageUrl": "/images/cogi-support.jpg"
         }
-      ]
+      ],
+      "missionHeadline": "Witnessing a Movement"
     },
     "about": {
       "heroTitle": "Vision & mission",
@@ -734,7 +740,8 @@
         {
           "id": "sunil-abraham",
           "name": "Sunil Abraham",
-          "title": "Board Member",
+          "title": "Vice Chairman",
+          "imageUrl": "/images/people/sunil-abraham.jpg",
           "country": "Australia",
           "bio": "Sunil Abraham is a practising Family Physician based in Rockhampton, Queensland, Australia. He previously served as Professor and Head of the Department of Family Medicine at Christian Medical College (CMC), Vellore, India, becoming India’s first Professor of Family Medicine. Known for his wisdom, warmth, and thoughtful approach, he is deeply committed to serving God through healthcare, with a particular passion for discipleship and mentoring. He is also actively involved in ministry among the homeless through his church and community organizations. He is married to Mary, an ENT surgeon, and they have two daughters, Joanna and Erica."
         },
@@ -867,7 +874,7 @@
         },
         {
           "id": "kenya-joash",
-          "name": "Joash",
+          "name": "Joash Wekesa",
           "country": "Kenya",
           "region": "Africa",
           "title": "",
@@ -1032,7 +1039,7 @@
       "button": "Search"
     }
   },
-  "updatedAt": "2026-12-16T09:00:00.000Z",
+  "updatedAt": "2026-12-16T18:00:00.000Z",
   "content": {
     "/programs": [
       {
@@ -1274,7 +1281,7 @@
       },
       {
         "id": "olawale-igbekoyi",
-        "author": "Dr. Olawale Franklin Igbekoyi",
+        "author": "Olawale Franklin Igbekoyi",
         "caption": "A Calling Renewed, A Mission to Share",
         "program": "The Church and Missional Healthcare",
         "featured": true,
@@ -1296,7 +1303,7 @@
       },
       {
         "id": "joash",
-        "author": "Joash",
+        "author": "Joash Wekesa",
         "caption": "Walking the Missional Journey",
         "program": "Missional Healthcare Courses",
         "featured": true,

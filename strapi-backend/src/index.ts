@@ -347,13 +347,13 @@ async function seedCollection(strapi: Core.Strapi, uid: string, data: Record<str
  */
 const REVIEW_TESTIMONIALS = [
   {
-    author: 'Dr. Olawale Franklin Igbekoyi',
+    author: 'Olawale Franklin Igbekoyi',
     caption: 'A Calling Renewed, A Mission to Share',
     featured: true,
     quote: '<p>The HEAL Seminar renewed my sense of calling as a physician and minister, deepening my understanding of the Church’s role in health, healing, and wholeness. It strengthened my conviction to bring healthcare and the Church closer together and inspired me to share this vision with fellow pastors and healthcare professionals.</p>',
   },
   {
-    author: 'Joash',
+    author: 'Joash Wekesa',
     caption: 'Walking the Missional Journey',
     featured: true,
     quote: '<p>The Missional Health Course has changed the way I see my faith, my identity, and my calling as a healthcare professional. It helped me understand more deeply what it means to live by God’s grace and be a co-worker with Christ in bringing His Shalom into the world. Its lessons continue to shape my daily walk with God and how I practise healthcare, strengthening my desire to live out my faith and share this GOOD NEWS with others.</p>',
@@ -655,6 +655,78 @@ async function applyReviewDec10(strapi: Core.Strapi) {
   }
 }
 
+/**
+ * One-time content update from the 16 Dec 2026 review (board demo):
+ *  - testimonial names: "Joash" becomes "Joash Wekesa", and Olawale is shown without "Dr.";
+ *  - homepage: intro film and "Your calling" section hidden, stories moved to the end,
+ *    the 4E words read Encourage / Equip / Engage / Empower, and Our Impact shows the year
+ *    founded, countries, workshops and healthcare workers equipped;
+ *  - the "Get Involved" menu is called "Partner"; Sunil Abraham is Vice Chairman, with photo.
+ * Runs once per database; a configuration with unpublished draft edits is left alone (logged).
+ */
+const DEC16_NAMES: Record<string, string> = { 'dr. olawale franklin igbekoyi': 'Olawale Franklin Igbekoyi', joash: 'Joash Wekesa' };
+const DEC16_ORDER: Record<string, number> = { hero: 1, mission: 2, portfolio: 3, methods: 4, impact: 5, testimonials: 6, events: 7, map: 8, stories: 9, video: 20, donate: 21 };
+
+async function applyReviewDec16(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'review-2026-12-16' })) return;
+  try {
+    const docs: any = strapi.documents('api::testimonial.testimonial' as any);
+    const live: any[] = (await docs.findMany({ status: 'published' })) ?? [];
+    for (const row of live) {
+      const name = DEC16_NAMES[String(row.author || '').trim().toLowerCase()];
+      if (!name) continue;
+      await docs.update({ documentId: row.documentId, data: { author: name } });
+      await docs.publish({ documentId: row.documentId });
+    }
+
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const config = await configs.findFirst({ status: 'published' });
+    const configDraft = await configs.findFirst({ status: 'draft' });
+    if (config?.payload && typeof config.payload === 'object') {
+      if (!sameContent(config, configDraft, ['payload'])) {
+        strapi.log.warn('Review update (16 Dec 2026): site configuration has unpublished edits; apply the homepage changes in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(config.payload));
+        const home = payload.homepage;
+        if (home && typeof home === 'object') {
+          for (const section of Array.isArray(home.sections) ? home.sections : []) {
+            if (DEC16_ORDER[section?.id]) section.order = DEC16_ORDER[section.id];
+            if (section?.id === 'video' || section?.id === 'donate') section.enabled = false;
+          }
+          home.impactStats = [
+            { id: 'founded', value: '2020', label: 'Year founded' },
+            { id: 'countries', value: '15+', label: 'Countries' },
+            { id: 'workshops', value: '200+', label: 'Workshops' },
+            { id: 'workers', value: '5,000+', label: 'Healthcare workers equipped' },
+          ];
+        }
+        const copy = (payload.copy ||= {});
+        const homeCopy = copy.homepage;
+        if (homeCopy && Array.isArray(homeCopy.methods)) {
+          for (const method of homeCopy.methods) if (method?.title === 'Envision') method.title = 'Engage';
+        }
+        for (const item of Array.isArray(payload.headerNav) ? payload.headerNav : []) {
+          if (/^get involved$/i.test(String(item?.label || '').trim()) && Array.isArray(item.children) && item.children.length) item.label = 'Partner';
+        }
+        for (const member of Array.isArray(copy.board?.members) ? copy.board.members : []) {
+          if (/sunil abraham/i.test(String(member?.name || ''))) {
+            member.title = 'Vice Chairman';
+            member.imageUrl = '/images/people/sunil-abraham.jpg';
+          }
+        }
+        payload.updatedAt = new Date().toISOString();
+        await configs.update({ documentId: config.documentId, data: { payload } });
+        await configs.publish({ documentId: config.documentId });
+      }
+    }
+    await store.set({ key: 'review-2026-12-16', value: new Date().toISOString() });
+    strapi.log.info('Applied review content update (16 Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Review content update (16 Dec 2026) failed: ${String(error)}`);
+  }
+}
+
 export default {
   register() {},
 
@@ -679,6 +751,7 @@ export default {
     await applyReviewDec9(strapi);
     await applyContentDec10(strapi);
     await applyReviewDec10(strapi);
+    await applyReviewDec16(strapi);
 
     strapi.log.info('COGI public API permissions configured.');
   },

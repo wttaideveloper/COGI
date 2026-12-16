@@ -25,7 +25,7 @@ export async function submitGetInvolved(data: GetInvolvedFormData): Promise<{ su
     data.organization ? `Organization / church: ${data.organization}` : '',
     data.country ? `Country: ${data.country}` : '',
     data.preferredContact ? `Preferred contact: ${data.preferredContact}` : '',
-    data.role ? `Role: ${data.role}` : '',
+    data.role ? `Area of interest: ${data.role}` : '',
     data.roleArea ? `Area of preference: ${data.roleArea}` : '',
     data.programInterest ? `Program: ${data.programInterest}` : '',
   ].filter(Boolean).join('\n')

@@ -4,11 +4,12 @@ interface CardProps {
   children: React.ReactNode
   className?: string
   as?: 'div' | 'article'
+  style?: React.CSSProperties
 }
 
-export function Card({ children, className, as: Tag = 'div' }: CardProps) {
+export function Card({ children, className, style, as: Tag = 'div' }: CardProps) {
   return (
-    <Tag className={cn('site-depth-card rounded-xl border border-mist-dark bg-white/80 shadow-sm backdrop-blur-sm', className?.includes('p-0') || className?.includes('!p-0') ? '' : 'p-6', className)}>
+    <Tag style={style} className={cn('site-depth-card rounded-xl border border-mist-dark bg-white/80 shadow-sm backdrop-blur-sm', className?.includes('p-0') || className?.includes('!p-0') ? '' : 'p-6', className)}>
       {children}
     </Tag>
   )

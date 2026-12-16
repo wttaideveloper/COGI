@@ -25,7 +25,7 @@ const fallbackNav: SiteNavItem[] = [
   { id: 'programs', label: 'Programs', href: '/programs' },
   { id: 'resources', label: 'Resources', href: '/resources' },
   { id: 'events', label: 'Events', href: '/events' },
-  { id: 'involved', label: 'Get Involved', href: '#get-involved', children: [
+  { id: 'involved', label: 'Partner', href: '#get-involved', children: [
     { id: 'involved-donate', label: 'Donate', href: '/donate' },
     { id: 'involved-join', label: 'Join the Movement', href: '/get-involved' },
   ] },
@@ -106,12 +106,12 @@ export function isMenuOnly(item: SiteNavItem): boolean {
 }
 
 /**
- * Get Involved is a dropdown (review, 14 Dec 2026): "Donate" goes to the /donate page and
- * "Join the Movement" to /get-involved. A separate top-level Donate link folds into it.
+ * The "Partner" menu (was Get Involved; review, 16 Dec 2026) is a dropdown: "Donate" goes to
+ * the /donate page and "Join the Movement" to /get-involved. A top-level Donate link folds into it.
  * Children set in the admin are kept; the defaults apply only when it has none.
  */
 export function withGetInvolvedMenu(items: SiteNavItem[]): SiteNavItem[] {
-  const index = items.findIndex(item => /^get involved$/i.test(item.label.trim()) || canonicalPath(resolveNavHref(item)) === '/get-involved')
+  const index = items.findIndex(item => /^(get involved|partner)$/i.test(item.label.trim()) || canonicalPath(resolveNavHref(item)) === '/get-involved')
   if (index < 0) return items
   const involved = items[index]
   const children = involved.children?.some(child => child.visible !== false) ? involved.children : [
@@ -119,7 +119,7 @@ export function withGetInvolvedMenu(items: SiteNavItem[]): SiteNavItem[] {
     { id: `${involved.id}-join`, label: 'Join the Movement', href: '/get-involved', visible: true },
   ]
   return items.flatMap((item, i) => {
-    if (i === index) return [{ ...involved, href: '#get-involved', children }]
+    if (i === index) return [{ ...involved, label: 'Partner', href: '#get-involved', children }]
     return canonicalPath(resolveNavHref(item)) === '/donate' && !item.children?.length ? [] : [item]
   })
 }

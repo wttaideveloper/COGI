@@ -250,7 +250,7 @@ export interface GetInvolvedFormData {
   role?: string
   organization?: string
   country?: string
-  preferredContact?: 'email' | 'whatsapp'
+  preferredContact?: 'email' | 'whatsapp' | 'both'
   roleArea?: string
   message?: string
   programInterest?: string

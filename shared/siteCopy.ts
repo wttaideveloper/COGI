@@ -41,6 +41,8 @@ export type SiteCopy = {
     closingImageUrl?: string
     /** Background photograph behind the mission statement. */
     missionImageUrl?: string
+    /** Large headline on the left of the homepage mission band (default "Witnessing a Movement"). */
+    missionHeadline?: string
     closingPrimaryLabel?: string
     closingPrimaryHref?: string
     closingSecondaryLabel?: string
@@ -124,6 +126,8 @@ export type SiteCopy = {
     legacyBody: string
     faqTitle: string
     faqs: Array<{ id: string; question: string; answer: string }>
+    /** "Because You Gave" gratitude wall: donor names (with permission), photo and why they give. */
+    gratitude?: Array<{ id: string; name: string; message: string; place?: string; photoUrl?: string }>
   }
   resources: {
     kogVideoUrl?: string
