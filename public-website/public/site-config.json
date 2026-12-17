@@ -289,7 +289,7 @@
         "id": "mission",
         "label": "Mission",
         "enabled": true,
-        "order": 2,
+        "order": 3,
         "summary": "Mission statement and scripture",
         "kind": "built-in"
       },
@@ -297,7 +297,7 @@
         "id": "portfolio",
         "label": "What we do",
         "enabled": true,
-        "order": 3,
+        "order": 4,
         "summary": "Ministry areas",
         "kind": "built-in"
       },
@@ -305,7 +305,7 @@
         "id": "methods",
         "label": "How we work",
         "enabled": true,
-        "order": 4,
+        "order": 5,
         "summary": "Encourage, Equip, Engage, Empower",
         "kind": "built-in"
       },
@@ -313,7 +313,7 @@
         "id": "impact",
         "label": "Key numbers",
         "enabled": true,
-        "order": 5,
+        "order": 6,
         "summary": "Countries, people, and programs",
         "kind": "built-in",
         "animation": "zoom"
@@ -322,7 +322,7 @@
         "id": "stories",
         "label": "Featured stories",
         "enabled": true,
-        "order": 9,
+        "order": 10,
         "summary": "Story cards from the library",
         "kind": "built-in",
         "animation": "fade"
@@ -331,7 +331,7 @@
         "id": "events",
         "label": "Next event",
         "enabled": true,
-        "order": 7,
+        "order": 8,
         "summary": "The upcoming featured event",
         "kind": "built-in"
       },
@@ -362,8 +362,8 @@
       {
         "id": "video",
         "label": "Intro video",
-        "enabled": false,
-        "order": 20,
+        "enabled": true,
+        "order": 2,
         "summary": "Film or photo introduction",
         "kind": "built-in"
       },
@@ -402,15 +402,15 @@
         "id": "map",
         "label": "Where we serve",
         "enabled": true,
-        "order": 8,
+        "order": 9,
         "summary": "Map of countries",
         "kind": "built-in"
       },
       {
         "id": "testimonials",
         "label": "Testimonials",
-        "enabled": true,
-        "order": 6,
+        "enabled": false,
+        "order": 7,
         "summary": "All full written testimonials (Read more lands here)",
         "kind": "built-in"
       },
@@ -1039,7 +1039,7 @@
       "button": "Search"
     }
   },
-  "updatedAt": "2026-12-16T18:00:00.000Z",
+  "updatedAt": "2026-12-17T10:00:00.000Z",
   "content": {
     "/programs": [
       {

@@ -1559,3 +1559,66 @@ header[data-sticky="true"][data-scrolled="true"] { box-shadow: 0 .4rem 1.2rem #0
 .donate-wall-invite { background: #fff; border-style: dashed; border-color: #b9cfdd; }
 .donate-wall-invite .donate-wall-initial { background: var(--color-gold); color: var(--color-on-accent); }
 .donate-wall-invite a { color: var(--color-accent-ink); text-decoration: none; }
+
+
+/* ==== Client review, 17 Dec 2026 ==== */
+
+/* Hero a little taller again. */
+.home-hero-light .home-scroll-stage .home-scroll-layout { min-height: clamp(31rem, 78svh, 50rem); }
+@media (max-width: 700px) { .home-hero-light .home-scroll-stage .home-scroll-layout { min-height: clamp(26rem, 70svh, 36rem); } }
+
+/* Intro film straight under the hero, with white space above and below. */
+.home-experience section#intro-video { padding-block: clamp(4.5rem, 8vw, 7rem); background: #fff; }
+
+/* Mission: the title sits nearer the middle of the band. */
+#main-content .mission-colson-title { justify-self: center; text-align: center; }
+#main-content .mission-colson-title::after { margin-inline: auto; }
+
+/* Our impact in the same deep blue style as the mission: title on the left, figures on the right. */
+.home-experience section.home-impact.impact-band {
+  position: relative; isolation: isolate; overflow: hidden; background: #0f2a44; color: #fff; padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+.impact-band .mission-photo-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35); }
+.impact-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, #0d2740f2 0%, #12365ae6 55%, #164069d9 100%); }
+.impact-band-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 960px) { .impact-band-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(3rem, 6vw, 6rem); } }
+.impact-band .impact-ledger-head { text-align: center; justify-items: center; }
+#main-content .impact-band .impact-ledger-title { color: #fff; text-transform: uppercase; font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.4rem); }
+#main-content .impact-band .impact-ledger-title::after { content: ""; display: block; width: 4.5rem; height: 4px; margin: 1.4rem auto 0; border-radius: 4px; background: var(--color-gold); }
+#main-content .impact-band .impact-ledger-intro { color: #c9dbe9; font-size: 1rem; }
+.impact-band .impact-ledger-row { margin-top: 0; grid-template-columns: repeat(2, 1fr); background: #ffffff10; border-color: #ffffff2e; backdrop-filter: blur(4px); }
+.impact-band .impact-ledger-cell { border-color: #ffffff2e; text-align: left; }
+@media (min-width: 0px) {
+  .impact-band .impact-ledger-cell { border-bottom: 1px solid #ffffff2e; border-inline-end: 1px solid #ffffff2e; }
+  .impact-band .impact-ledger-cell:nth-child(2n) { border-inline-end: 0; }
+  .impact-band .impact-ledger-cell:nth-last-child(-n + 2) { border-bottom: 0; }
+}
+#main-content .impact-band .impact-ledger-cell dd { color: #fff; }
+#main-content .impact-band .impact-ledger-cell dt { color: var(--color-gold); font-weight: 700; letter-spacing: .04em; }
+
+/* Where we serve: a colourful country card and colourful country chips. */
+#map .nation-panel:not(.nation-panel-empty) { background: linear-gradient(150deg, #12365a, #1f6f9c); border: 0; color: #fff; box-shadow: 0 1.4rem 3rem #12304a40; }
+#map .nation-panel:not(.nation-panel-empty) :is(h3, .text-teal-deep) { color: #fff; }
+#map .nation-panel:not(.nation-panel-empty) .text-accent-ink { color: var(--color-gold); }
+#map .nation-panel:not(.nation-panel-empty) :is(.text-ink-muted, .text-ink, .nation-partner) { color: #dbe7f0; }
+#map .nation-panel:not(.nation-panel-empty) .nation-panel-heading { color: #9fc3dc; }
+#map .nation-panel:not(.nation-panel-empty) .nation-chip { background: var(--color-gold); color: var(--color-on-accent); box-shadow: none; }
+#map .nation-panel:not(.nation-panel-empty) .nation-panel-close { background: #ffffff26; color: #fff; }
+#map .nation-panel:not(.nation-panel-empty) .nation-panel-close:hover { background: #ffffff40; }
+#map .nation-panel-empty { background: linear-gradient(150deg, #fff8ec, #eef5fa); border: 1px dashed #c9d9e5; }
+.map-nation-group h3 { color: var(--chip) !important; }
+.map-nation-group h3 + span { background: color-mix(in srgb, var(--chip) 35%, transparent) !important; }
+.map-nation-group .map-nation-chip[aria-pressed='false'] {
+  border-color: color-mix(in srgb, var(--chip) 30%, transparent); background: color-mix(in srgb, var(--chip) 10%, #fff); color: color-mix(in srgb, var(--chip) 80%, #0b1828);
+}
+.map-nation-group .map-nation-chip[aria-pressed='false']:hover { background: var(--chip); border-color: var(--chip); color: #fff; }
+
+/* Testimonials: smaller photo in the spotlight and smaller portrait thumbnails. */
+.home-testimonials .spotlight .spotlight-photo { width: clamp(5rem, 10vw, 7rem); height: clamp(5rem, 10vw, 7rem); border-radius: .9rem; font-size: 1.4rem; }
+@media (min-width: 760px) { .home-testimonials .spotlight .spotlight-slide { grid-template-columns: 7rem 1fr; } }
+.home-testimonials .spotlight-portrait::after { width: 2rem; height: 2rem; font-size: 1.6rem; padding-top: .65rem; }
+.home-testimonials .spotlight .spotlight-person-photo { width: 2.1rem; height: 2.1rem; font-size: .7rem; }
+/* Stories: smaller testimonial cards and photos. */
+.home-stories .testimonial-marquee-item { width: min(16rem, 70vw); }
+.home-stories .testimonial-card-visual { aspect-ratio: 1 / 1; }
+.home-stories .testimonial-card-caption { font-size: 1.05rem; }

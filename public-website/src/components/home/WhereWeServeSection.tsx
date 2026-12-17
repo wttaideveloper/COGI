@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Location } from '@/types'
 import { useSiteConfig } from '@/contexts/SiteConfigContext'
 import { resolveMapPalette } from '@/lib/mapColors'
@@ -53,8 +53,8 @@ export function WhereWeServeSection({ locations, activeCountry, onSelect, title,
         </div>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          {locationGroups.map((group) => (
-            <div key={group.region}>
+          {locationGroups.map((group, groupIndex) => (
+            <div key={group.region} className="map-nation-group" style={{ '--chip': ['#1f6f9c', '#c0622c'][groupIndex % 2] } as CSSProperties}>
               <div className="mb-3.5 flex items-center gap-3">
                 <h3 className="text-xs font-bold uppercase tracking-[0.3em] text-accent-ink">{group.region}</h3>
                 <span className="h-px flex-1 bg-mist-dark" aria-hidden="true" />
@@ -76,11 +76,7 @@ export function WhereWeServeSection({ locations, activeCountry, onSelect, title,
                               color: '#fff',
                               boxShadow: `0 0 0 1px ${palette.active}`,
                             }
-                          : {
-                              borderColor: '#e2eaf1',
-                              background: '#fff',
-                              color: 'var(--color-ink)',
-                            }
+                          : undefined
                       }
                       aria-pressed={on}
                       aria-label={`Show ${loc.country} on the map`}

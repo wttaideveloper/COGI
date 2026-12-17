@@ -470,7 +470,7 @@ export const fallbackTestimonials: Testimonial[] = [
   },
   {
     "id": "olawale-igbekoyi",
-    "author": "Dr. Olawale Franklin Igbekoyi",
+    "author": "Olawale Franklin Igbekoyi",
     "caption": "A Calling Renewed, A Mission to Share",
     "program": "The Church and Missional Healthcare",
     "featured": true,
@@ -490,7 +490,7 @@ export const fallbackTestimonials: Testimonial[] = [
   },
   {
     "id": "joash",
-    "author": "Joash",
+    "author": "Joash Wekesa",
     "caption": "Walking the Missional Journey",
     "program": "Missional Healthcare Courses",
     "featured": true,

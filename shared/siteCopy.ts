@@ -41,6 +41,8 @@ export type SiteCopy = {
     closingImageUrl?: string
     /** Background photograph behind the mission statement. */
     missionImageUrl?: string
+    /** Background photograph behind the Our Impact figures. */
+    impactImageUrl?: string
     /** Large headline on the left of the homepage mission band (default "Witnessing a Movement"). */
     missionHeadline?: string
     closingPrimaryLabel?: string

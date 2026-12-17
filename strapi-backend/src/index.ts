@@ -658,14 +658,14 @@ async function applyReviewDec10(strapi: Core.Strapi) {
 /**
  * One-time content update from the 16 Dec 2026 review (board demo):
  *  - testimonial names: "Joash" becomes "Joash Wekesa", and Olawale is shown without "Dr.";
- *  - homepage: intro film and "Your calling" section hidden, stories moved to the end,
+ *  - homepage: intro film under the hero, "Your calling" section hidden, stories at the end,
  *    the 4E words read Encourage / Equip / Engage / Empower, and Our Impact shows the year
  *    founded, countries, workshops and healthcare workers equipped;
  *  - the "Get Involved" menu is called "Partner"; Sunil Abraham is Vice Chairman, with photo.
  * Runs once per database; a configuration with unpublished draft edits is left alone (logged).
  */
 const DEC16_NAMES: Record<string, string> = { 'dr. olawale franklin igbekoyi': 'Olawale Franklin Igbekoyi', joash: 'Joash Wekesa' };
-const DEC16_ORDER: Record<string, number> = { hero: 1, mission: 2, portfolio: 3, methods: 4, impact: 5, testimonials: 6, events: 7, map: 8, stories: 9, video: 20, donate: 21 };
+const DEC16_ORDER: Record<string, number> = { hero: 1, video: 2, mission: 3, portfolio: 4, methods: 5, impact: 6, testimonials: 7, events: 8, map: 9, stories: 10, donate: 21 };
 
 async function applyReviewDec16(strapi: Core.Strapi) {
   const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
@@ -692,7 +692,10 @@ async function applyReviewDec16(strapi: Core.Strapi) {
         if (home && typeof home === 'object') {
           for (const section of Array.isArray(home.sections) ? home.sections : []) {
             if (DEC16_ORDER[section?.id]) section.order = DEC16_ORDER[section.id];
-            if (section?.id === 'video' || section?.id === 'donate') section.enabled = false;
+            // The intro film section stays, straight under the hero (review, 17 Dec 2026).
+            if (section?.id === 'video') section.enabled = true;
+            // "Your calling" and the "In their own words" testimonials are hidden (17 Dec 2026).
+            if (section?.id === 'donate' || section?.id === 'testimonials') section.enabled = false;
           }
           home.impactStats = [
             { id: 'founded', value: '2020', label: 'Year founded' },

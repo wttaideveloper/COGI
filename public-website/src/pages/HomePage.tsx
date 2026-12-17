@@ -246,9 +246,10 @@ export function HomePage() {
       </section>
         )
         if (section.id === 'impact') return (
-      <section key="impact" className="home-impact impact-ledger" aria-labelledby="impact-title">
-        {/* Bethel AG style (review, 16 Dec 2026): headline and intro, then one row of figures. */}
-        <div className="mx-auto max-w-6xl px-4">
+      <section key="impact" className="home-impact impact-ledger impact-band" aria-labelledby="impact-title">
+        <img className="mission-photo-bg" src={copy.impactImageUrl || siteImages.train} alt="" loading="lazy" decoding="async" />
+        {/* Same deep blue style as the mission band (review, 17 Dec 2026): title on the left, figures on the right. */}
+        <div className="impact-band-grid mx-auto max-w-6xl px-4">
           <div className="impact-ledger-head">
             <h2 id="impact-title" className="impact-ledger-title font-display">{copy.impactTitle}</h2>
             {copy.impactIntro ? <p className="impact-ledger-intro">{copy.impactIntro}</p> : null}
