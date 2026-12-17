@@ -76,6 +76,8 @@ function ImpactCalculator({ url }: { url: string }) {
           <circle className={`stop ${filled > 0 ? 'on' : ''}`} cx="24" cy="78" r="9" />
           <circle className={`stop ${filled >= 1 ? 'on' : ''}`} cx="576" cy="32" r="9" />
         </svg>
+        {/* Costs and results in two tidy columns, each a vertical list (client, 17 Dec 2026). */}
+        <div className="impact-calc-split">
         <ul className="impact-calc-legs">
           {impact.legs.map(leg => (
             <li key={leg.name}>
@@ -92,6 +94,7 @@ function ImpactCalculator({ url }: { url: string }) {
           </div>
           <div><b className="font-display">{count(impact.participants)}</b><span>participants trained</span></div>
           <div><b className="font-display">{count(impact.patients)}</b><span>new patients reached in a year</span></div>
+        </div>
         </div>
         <div className="impact-calc-how">
         <p>

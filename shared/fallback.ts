@@ -440,7 +440,7 @@ export const fallbackStories: Story[] = [
     "country": "India",
     "program": "Discover the Kingdom of God",
     "featured": true,
-    "imageUrl": "/images/cogi-india.jpg"
+    "imageUrl": "/images/people/abhilash-pappala.jpg"
   },
   {
     "id": "blessena-story",
@@ -452,7 +452,7 @@ export const fallbackStories: Story[] = [
     "country": "India",
     "program": "Discover the Kingdom of God",
     "featured": true,
-    "imageUrl": "/images/cogi-india.jpg"
+    "imageUrl": "/images/people/blessena.jpg"
   }
 ]
 

@@ -774,6 +774,91 @@ async function applyReviewDec17(strapi: Core.Strapi) {
   }
 }
 
+/**
+ * One-time update from 17 Dec 2026: the client wants the menu to stay at the top of the screen
+ * while scrolling, so the "Sticky header" setting is switched on. It can still be changed later in
+ * the admin (Site setup > Header). Runs once per database.
+ */
+async function applyStickyHeaderDec17(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'sticky-header-2026-12-17' })) return;
+  try {
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const config = await configs.findFirst({ status: 'published' });
+    const configDraft = await configs.findFirst({ status: 'draft' });
+    if (config?.payload && typeof config.payload === 'object' && config.payload.header?.sticky !== true) {
+      if (!sameContent(config, configDraft, ['payload'])) {
+        strapi.log.warn('Sticky header update (17 Dec 2026): site configuration has unpublished edits; tick "Sticky header" in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(config.payload));
+        payload.header = { ...(payload.header || {}), sticky: true };
+        payload.updatedAt = new Date().toISOString();
+        await configs.update({ documentId: config.documentId, data: { payload } });
+        await configs.publish({ documentId: config.documentId });
+      }
+    }
+    await store.set({ key: 'sticky-header-2026-12-17', value: new Date().toISOString() });
+    strapi.log.info('Applied sticky header update (17 Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Sticky header update (17 Dec 2026) failed: ${String(error)}`);
+  }
+}
+
+/**
+ * One-time update from 17 Dec 2026: no two stories share a photo. The Abhilash and Blessena
+ * stories used the same India photo as the India video story; they now use their own portraits.
+ * The Stories page banner also used that photo, so it moves to the community photo. Stories or
+ * settings someone has already changed are left alone. Runs once per database.
+ */
+const DEC17_STORY_PHOTOS: Array<[string, string, string]> = [
+  ['abhilash-pappala-story', 'abhilash-pappala.jpg', 'Abhilash Pappala'],
+  ['blessena-story', 'blessena.jpg', 'Blessena'],
+];
+
+async function applyStoryPhotosDec17(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'story-photos-2026-12-17b' })) return;
+  try {
+    const docs: any = strapi.documents('api::story.story' as any);
+    const keys = ['title', 'summary', 'body', 'country', 'featured', 'videoUrl'];
+    for (const [slug, file, alt] of DEC17_STORY_PHOTOS) {
+      const live = await docs.findFirst({ status: 'published', filters: { slug }, populate: ['thumbnail'] });
+      if (!live) continue;
+      const current = String(live.thumbnail?.name || '');
+      if (current && !/^cogi-india\./i.test(current)) continue;
+      const draft = await docs.findFirst({ status: 'draft', filters: { slug } });
+      if (!sameContent(live, draft, keys)) {
+        strapi.log.warn(`Story photo update: "${live.title}" has unpublished edits; change its photo in the admin.`);
+        continue;
+      }
+      const mediaId = await uploadSeedPhoto(strapi, file, alt);
+      if (!mediaId) continue;
+      await docs.update({ documentId: live.documentId, data: { thumbnail: mediaId } });
+      await docs.publish({ documentId: live.documentId });
+    }
+
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const config = await configs.findFirst({ status: 'published' });
+    const configDraft = await configs.findFirst({ status: 'draft' });
+    const storiesPage = config?.payload?.copy?.storiesPage;
+    if (storiesPage && /\/images\/cogi-india\.(jpe?g|png)$/i.test(String(storiesPage.imageUrl || ''))) {
+      if (!sameContent(config, configDraft, ['payload'])) {
+        strapi.log.warn('Story photo update: site configuration has unpublished edits; change the Stories page banner in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(config.payload));
+        payload.copy.storiesPage.imageUrl = '/images/cogi-community.jpg';
+        payload.updatedAt = new Date().toISOString();
+        await configs.update({ documentId: config.documentId, data: { payload } });
+        await configs.publish({ documentId: config.documentId });
+      }
+    }
+    await store.set({ key: 'story-photos-2026-12-17b', value: new Date().toISOString() });
+    strapi.log.info('Applied story photo update (17 Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Story photo update (17 Dec 2026) failed: ${String(error)}`);
+  }
+}
+
 export default {
   register() {},
 
@@ -800,6 +885,8 @@ export default {
     await applyReviewDec10(strapi);
     await applyReviewDec16(strapi);
     await applyReviewDec17(strapi);
+    await applyStickyHeaderDec17(strapi);
+    await applyStoryPhotosDec17(strapi);
 
     strapi.log.info('COGI public API permissions configured.');
   },

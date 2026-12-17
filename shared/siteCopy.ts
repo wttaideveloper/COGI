@@ -744,7 +744,7 @@ export const defaultSiteCopy: SiteCopy = {
   "storiesPage": {
     "heroTitle": "Stories of transformation",
     "heroSubtitle": "Watch and read how God is at work through healthcare professionals",
-    "imageUrl": "/images/cogi-india.jpg"
+    "imageUrl": "/images/cogi-community.jpg"
   },
   "testimonials": {
     "heroTitle": "Written testimonials",

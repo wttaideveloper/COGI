@@ -1018,7 +1018,7 @@
     "storiesPage": {
       "heroTitle": "Stories of transformation",
       "heroSubtitle": "Watch and read how God is at work through healthcare professionals",
-      "imageUrl": "/images/cogi-india.jpg"
+      "imageUrl": "/images/cogi-community.jpg"
     },
     "testimonials": {
       "heroTitle": "Written testimonials",
@@ -1550,7 +1550,7 @@
         "country": "India",
         "program": "Discover the Kingdom of God",
         "featured": true,
-        "imageUrl": "/images/cogi-india.jpg",
+        "imageUrl": "/images/people/abhilash-pappala.jpg",
         "status": "published"
       },
       {
@@ -1563,7 +1563,7 @@
         "country": "India",
         "program": "Discover the Kingdom of God",
         "featured": true,
-        "imageUrl": "/images/cogi-india.jpg",
+        "imageUrl": "/images/people/blessena.jpg",
         "status": "published"
       }
     ]
