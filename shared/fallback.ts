@@ -30,7 +30,7 @@ export const fallbackGlobalSettings: GlobalSettings = {
     'The Global Christian Healthcare Community actively on Mission for God, reflecting His love, witnessing Christ in word and deed, ushering in God\'s Kingdom.',
   scriptureRefs: ['Colossians 3:17', 'Romans 12:2'],
   contactEmail: 'info@coginternational.org',
-  address: 'Northern New Jersey, United States',
+  address: '12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States',
   socialLinks: [
     { platform: 'instagram', url: 'https://instagram.com/coginternational', label: 'Instagram' },
     { platform: 'facebook', url: 'https://facebook.com/coginternational', label: 'Facebook' },
@@ -777,7 +777,7 @@ export const fallbackFAQs: FAQ[] = [
   {
     id: '4',
     question: 'Where should I mail a check?',
-    answer: 'Companions of Grace International · Northern New Jersey, United States. Email info@coginternational.org for mailing details.',
+    answer: 'Companions of Grace International · 12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States. Email info@coginternational.org with any questions.',
     category: 'donate',
   },
 ]

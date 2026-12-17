@@ -349,7 +349,7 @@ export const defaultSiteCopy: SiteCopy = {
     "giveBody": "Turn the cost of your next coffee into encouragement for someone who cares for others. Your gift helps COGI faculty travel, train, and walk alongside healthcare professionals. Give once or make it a monthly act of kindness—choose an amount that works for you.",
     "giveCta": "Give a coffee-sized gift",
     "mailTitle": "Mail a check",
-    "mailBody": "Companions of Grace International · Northern New Jersey, United States. Email info@coginternational.org for mailing details.",
+    "mailBody": "Companions of Grace International · 12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States. Email info@coginternational.org with any questions.",
     "stockTitle": "Donate stock or assets",
     "stockBody": "Donating appreciated stock or other non-cash assets can allow a larger charitable contribution. Contact us to coordinate.",
     "legacyTitle": "Planned legacy giving",
@@ -364,7 +364,7 @@ export const defaultSiteCopy: SiteCopy = {
       {
         "id": "donate-mail",
         "question": "Where should I mail a check?",
-        "answer": "Companions of Grace International · Northern New Jersey, United States. Email info@coginternational.org for mailing details."
+        "answer": "Companions of Grace International · 12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States. Email info@coginternational.org with any questions."
       },
       {
         "id": "faculty-travel",
@@ -402,7 +402,7 @@ export const defaultSiteCopy: SiteCopy = {
   "contact": {
     "email": "",
     "phone": "",
-    "office": "",
+    "office": "12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States",
     "submitLabel": "Send Message",
     "heroTitle": "Contact us",
     "heroSubtitle": "We'd love to hear from you",
@@ -410,7 +410,7 @@ export const defaultSiteCopy: SiteCopy = {
     "formTitle": "Send a message",
     "infoTitle": "Contact information",
     "socialTitle": "Connect on social",
-    "mapNote": "Companions of Grace International · Northern New Jersey, United States"
+    "mapNote": "Companions of Grace International · 12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States"
   },
   "programs": {
     "heroTitle": "Our programs",

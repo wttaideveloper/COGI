@@ -3,47 +3,62 @@
  * the board demo; COGI will confirm the real figures in January, and only this file changes.
  */
 
-export type GiftIdea = {
-  id: string
-  icon: 'coffee' | 'meal' | 'heart' | 'plane'
-  title: string
-  amount: number
-  monthly?: boolean
-  body: string
+/**
+ * Impact calculator: how much of one training program a gift funds (client design, 17 Dec 2026).
+ * All figures are estimates; edit them here to match COGI's real costs.
+ */
+export const IMPACT = {
+  presets: [25, 50, 100, 250, 500, 1000],
+  defaultAmount: 100,
+  maxAmount: 100_000,
+  participants: 30, // participants in one program
+  patientsPerDay: 6, // new patients each participant engages per day
+  daysPerWeek: 6,
+  weeksPerMonth: 4,
+  monthsPerYear: 12,
+  note: 'Figures are estimates based on typical costs and may vary by location. Each gift is divided 50% to travel, 25% to facilitators’ remuneration, 12.5% to curriculum, and 12.5% to admin costs.',
+  legs: [
+    { name: 'Travel', share: 0.5, sub: 'Round-trip flight for one faculty member', cost: 1100 },
+    { name: 'Facilitators’ remuneration', share: 0.25, sub: 'Facilitators for one program', cost: 300 },
+    { name: 'Curriculum', share: 0.125, sub: 'Curriculum for one program', cost: 60 },
+    { name: 'Admin costs', share: 0.125, sub: 'Administration for one program', cost: 100 },
+  ],
 }
 
-/** Small gifts: simple amounts toward faculty travel and training. */
-export const SMALL_GIFTS: GiftIdea[] = [
-  { id: 'coffee', icon: 'coffee', title: 'Buy a Coffee', amount: 5, body: 'Keep a faculty member going on a long training day.' },
-  { id: 'meal', icon: 'meal', title: 'Share a Meal a Day', amount: 15, body: 'Feed a faculty member for a day on the road.' },
-  { id: 'monthly', icon: 'heart', title: 'Monthly Companion', amount: 25, monthly: true, body: 'A small gift every month that keeps training moving all year.' },
-]
+export type Frequency = 'once' | 'monthly'
 
-/** Send a Faculty: one trip to a place where COGI training is happening. */
-export const SEND_A_FACULTY = { amount: 1500, title: 'Send a Faculty', body: 'Cover one faculty member’s travel to a training location, so healthcare workers there can be trained, encouraged and equipped.' }
+/** Cost of one full program (travel + facilitators + curriculum + admin). */
+export const PROGRAM_COST = IMPACT.legs.reduce((sum, leg) => sum + leg.cost, 0)
+/** New patients one trained participant engages in a year. */
+export const PATIENTS_PER_PARTICIPANT = IMPACT.patientsPerDay * IMPACT.daysPerWeek * IMPACT.weeksPerMonth * IMPACT.monthsPerYear
 
-/** The giving calculator: what a gift of a given size can cover, largest first. */
-export const GIFT_UNITS = [
-  { amount: 1500, single: 'faculty trip to a training location', plural: 'faculty trips to training locations' },
-  { amount: 250, single: 'day of local travel for a training team', plural: 'days of local travel for a training team' },
-  { amount: 50, single: 'training workbook set for a participant', plural: 'training workbook sets for participants' },
-  { amount: 15, single: 'day of meals for a faculty member', plural: 'days of meals for a faculty member' },
-  { amount: 5, single: 'coffee for a faculty member', plural: 'coffees for a faculty member' },
-] as const
-
-export const PRESET_AMOUNTS = [25, 50, 100, 250, 500, 1500]
-
-/** Splits an amount into what it covers, e.g. 320 → 1 day of travel, 1 workbook set, 1 day of meals, 1 coffee. */
-export function giftBreakdown(amount: number) {
-  let left = Math.max(0, Math.floor(amount))
-  const parts: Array<{ count: number; label: string }> = []
-  for (const unit of GIFT_UNITS) {
-    const count = Math.floor(left / unit.amount)
-    if (!count) continue
-    parts.push({ count, label: count === 1 ? unit.single : unit.plural })
-    left -= count * unit.amount
+/** What a gift funds; a monthly gift counts for a year (x12). */
+export function giftImpact(amount: number, frequency: Frequency) {
+  const total = frequency === 'monthly' ? amount * 12 : amount
+  const programs = total / PROGRAM_COST
+  const participants = Math.floor((total * IMPACT.participants) / PROGRAM_COST)
+  return {
+    total,
+    programs,
+    participants,
+    patients: participants * PATIENTS_PER_PARTICIPANT,
+    legs: IMPACT.legs.map(leg => {
+      const given = total * leg.share
+      return { ...leg, given, filled: Math.min(1, given / leg.cost) }
+    }),
   }
-  return parts
+}
+
+/** The GiveLively link with the chosen amount and frequency added. */
+export function giveLink(baseUrl: string, amount: number, frequency: Frequency) {
+  try {
+    const url = new URL(baseUrl)
+    url.searchParams.set('amount', String(amount))
+    url.searchParams.set('frequency', frequency)
+    return url.href
+  } catch {
+    return baseUrl
+  }
 }
 
 /** Travel With Us: how a gift travels. */

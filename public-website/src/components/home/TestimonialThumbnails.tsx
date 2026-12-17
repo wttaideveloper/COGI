@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Testimonial } from '@/types'
 import { testimonialAnchor } from '@/api/testimonials'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
@@ -61,24 +61,72 @@ function TestimonialCard({ item, index, hidden, hrefFor }: { item: Testimonial; 
 
 /**
  * Homepage testimonials as a strip that drifts continuously. It pauses on hover, on keyboard
- * focus and with the Pause button; with reduced motion it becomes a still, swipeable row.
+ * focus and with the Pause button; the arrows move it one card back or forward (review,
+ * 17 Dec 2026). With reduced motion it does not drift, and the arrows and swiping still work.
  * Each card opens the full testimonial on the Testimonials page.
  */
 export function TestimonialThumbnails({ items, hrefFor = testimonialsPageHref }: { items: Testimonial[]; hrefFor?: HrefFor }) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
-  if (!items.length) return null
-  const moving = !reduced && items.length > 1
+  const [hovered, setHovered] = useState(false)
+  const viewport = useRef<HTMLDivElement>(null)
+  const holdUntil = useRef(0)
+  const looping = items.length > 1
+  const moving = !reduced && looping
   // Each half repeats the cards until it is wider than any screen; two identical halves then
   // loop seamlessly. Only the first copy of each card is exposed to assistive tech and keyboard.
-  const perHalf = moving ? Math.max(1, Math.ceil(8 / items.length)) : 1
+  const perHalf = looping ? Math.max(1, Math.ceil(8 / items.length)) : 1
   const half = Array.from({ length: perHalf }, () => items).flat()
-  const sets = moving ? [0, 1] : [0]
+  const sets = looping ? [0, 1] : [0]
+
+  // Drift: move the strip a little every frame and wrap round after the first half.
+  useEffect(() => {
+    const node = viewport.current
+    if (!node || !moving || paused || hovered) return undefined
+    let frame = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(64, now - last)
+      last = now
+      const halfWidth = node.scrollWidth / 2
+      if (now > holdUntil.current && halfWidth > 0) {
+        const speed = halfWidth / (half.length * SECONDS_PER_CARD * 1000)
+        let next = node.scrollLeft + speed * dt
+        if (next >= halfWidth) next -= halfWidth
+        node.scrollLeft = next
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [moving, paused, hovered, half.length])
+
+  const step = (direction: 1 | -1) => {
+    const node = viewport.current
+    if (!node) return
+    const card = node.querySelector<HTMLElement>('.testimonial-marquee-item')
+    const width = card ? card.getBoundingClientRect().width : node.clientWidth * 0.8
+    const halfWidth = looping ? node.scrollWidth / 2 : 0
+    // Wrap first so the strip never runs out of cards in either direction.
+    if (looping && direction < 0 && node.scrollLeft - width < 0) node.scrollLeft += halfWidth
+    if (looping && direction > 0 && node.scrollLeft + width >= halfWidth) node.scrollLeft -= halfWidth
+    holdUntil.current = performance.now() + 700
+    node.scrollBy({ left: direction * width, behavior: reduced ? 'auto' : 'smooth' })
+  }
+
+  if (!items.length) return null
 
   return (
     <div className="testimonial-marquee" data-moving={moving} data-paused={paused} role="region" aria-label="Testimonials">
-      <div className="testimonial-marquee-viewport">
-        <ul className="testimonial-marquee-track" style={{ ['--marquee-duration' as string]: `${half.length * SECONDS_PER_CARD}s` }}>
+      <div
+        ref={viewport}
+        className="testimonial-marquee-viewport"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setHovered(false) }}
+      >
+        <ul className="testimonial-marquee-track">
           {sets.flatMap(set => half.map((item, position) => {
             const copy = set > 0 || position >= items.length
             return (
@@ -89,10 +137,18 @@ export function TestimonialThumbnails({ items, hrefFor = testimonialsPageHref }:
           }))}
         </ul>
       </div>
-      {moving ? (
+      {looping ? (
         <div className="story-controls">
-          <button type="button" className="story-pause" onClick={() => setPaused(value => !value)} aria-pressed={paused}>
-            {paused ? 'Play' : 'Pause'}
+          <button type="button" className="story-arrow" onClick={() => step(-1)} aria-label="Previous testimonial">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          {moving ? (
+            <button type="button" className="story-pause" onClick={() => setPaused(value => !value)} aria-pressed={paused}>
+              {paused ? 'Play' : 'Pause'}
+            </button>
+          ) : null}
+          <button type="button" className="story-arrow" onClick={() => step(1)} aria-label="Next testimonial">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
           </button>
         </div>
       ) : null}

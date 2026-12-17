@@ -99,9 +99,9 @@ export const mockFooter: FooterSettings = {
   description: 'Equipping healthcare professionals for Kingdom engagement through training, community, and mission.',
   copyright: '© Companions of Grace International. All rights reserved.',
   showSocial: true,
-  facebookUrl: 'https://facebook.com',
-  instagramUrl: 'https://instagram.com',
-  youtubeUrl: 'https://youtube.com',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61596328306317',
+  instagramUrl: 'https://www.instagram.com/coginternational/',
+  youtubeUrl: 'https://www.youtube.com/@coginternational2779',
   linkedinUrl: 'https://linkedin.com/company/coginternational',
   whatsappUrl: '',
 }

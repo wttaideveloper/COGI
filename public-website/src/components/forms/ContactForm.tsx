@@ -47,35 +47,35 @@ export function ContactForm({ defaultType, submitLabel = 'Send Message' }: { def
     )
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      <div className="grid gap-4 md:grid-cols-2">
-        <div>
-          <label htmlFor="contact-name" className="mb-1 block text-sm font-medium text-ink">
+    <form onSubmit={handleSubmit(onSubmit)} className="gi-form contact-form" noValidate>
+      <div className="gi-grid">
+        <div className="gi-field">
+          <label htmlFor="contact-name" className="gi-label">
             Name <span className="text-red-500">*</span>
           </label>
           <input id="contact-name" className={fieldClass(!!errors.name)} {...register('name')} />
           {errors.name && <p className="mt-1 text-sm text-red-600" role="alert">{errors.name.message}</p>}
         </div>
-        <div>
-          <label htmlFor="contact-email" className="mb-1 block text-sm font-medium text-ink">
+        <div className="gi-field">
+          <label htmlFor="contact-email" className="gi-label">
             Email <span className="text-red-500">*</span>
           </label>
           <input id="contact-email" type="email" className={fieldClass(!!errors.email)} {...register('email')} />
           {errors.email && <p className="mt-1 text-sm text-red-600" role="alert">{errors.email.message}</p>}
         </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
-        <div>
-          <label htmlFor="contact-phone" className="mb-1 block text-sm font-medium text-ink">Phone</label>
-          <input id="contact-phone" type="tel" className={fieldClass(false)} {...register('phone')} />
+      <div className="gi-grid">
+        <div className="gi-field">
+          <label htmlFor="contact-phone" className="gi-label">Phone <span className="gi-optional">(optional)</span></label>
+          <input id="contact-phone" type="tel" placeholder="With country code, e.g. +1 208…" className={fieldClass(false)} {...register('phone')} />
         </div>
-        <div>
-          <label htmlFor="contact-subject" className="mb-1 block text-sm font-medium text-ink">Subject</label>
+        <div className="gi-field">
+          <label htmlFor="contact-subject" className="gi-label">Subject <span className="gi-optional">(optional)</span></label>
           <input id="contact-subject" className={fieldClass(false)} {...register('subject')} />
         </div>
       </div>
-      <div>
-        <label htmlFor="contact-message" className="mb-1 block text-sm font-medium text-ink">
+      <div className="gi-field">
+        <label htmlFor="contact-message" className="gi-label">
           Message <span className="text-red-500">*</span>
         </label>
         <textarea
@@ -91,7 +91,7 @@ export function ContactForm({ defaultType, submitLabel = 'Send Message' }: { def
           {status.message}
         </p>
       )}
-      <Button type="submit" disabled={isSubmitting}>
+      <Button type="submit" size="lg" disabled={isSubmitting} className="gi-submit">
         {isSubmitting ? 'Sending…' : submitLabel}
       </Button>
     </form>

@@ -730,6 +730,50 @@ async function applyReviewDec16(strapi: Core.Strapi) {
   }
 }
 
+/**
+ * One-time content update from 17 Dec 2026: COGI's real Facebook, Instagram and YouTube links
+ * replace the placeholders, and the office address is set. Values someone already changed in the
+ * admin are kept. Runs once per database.
+ */
+const DEC17_SOCIAL: Record<string, { url: string; placeholders: string[] }> = {
+  facebookUrl: { url: 'https://www.facebook.com/profile.php?id=61596328306317', placeholders: ['', 'https://facebook.com', 'https://www.facebook.com'] },
+  instagramUrl: { url: 'https://www.instagram.com/coginternational/', placeholders: ['', 'https://instagram.com', 'https://www.instagram.com'] },
+  youtubeUrl: { url: 'https://www.youtube.com/@coginternational2779', placeholders: ['', 'https://youtube.com', 'https://www.youtube.com'] },
+};
+const DEC17_ADDRESS = '12220 W Hiddenlake St, Star, ID 83669-6089 (Ada County), United States';
+const OLD_ADDRESS = 'Companions of Grace International · Northern New Jersey, United States';
+
+async function applyReviewDec17(strapi: Core.Strapi) {
+  const store = strapi.store({ type: 'core', name: 'cogi-content-updates' });
+  if (await store.get({ key: 'review-2026-12-17' })) return;
+  try {
+    const configs: any = strapi.documents('api::site-config.site-config' as any);
+    const config = await configs.findFirst({ status: 'published' });
+    const configDraft = await configs.findFirst({ status: 'draft' });
+    if (config?.payload && typeof config.payload === 'object') {
+      if (!sameContent(config, configDraft, ['payload'])) {
+        strapi.log.warn('Review update (17 Dec 2026): site configuration has unpublished edits; add the social links and address in the admin.');
+      } else {
+        const payload = JSON.parse(JSON.stringify(config.payload));
+        const footer = (payload.footer ||= {});
+        for (const [key, value] of Object.entries(DEC17_SOCIAL)) {
+          if (value.placeholders.includes(String(footer[key] ?? '').trim().replace(/\/$/, ''))) footer[key] = value.url;
+        }
+        const contact = ((payload.copy ||= {}).contact ||= {});
+        if (!String(contact.office || '').trim()) contact.office = DEC17_ADDRESS;
+        if (!contact.mapNote || contact.mapNote === OLD_ADDRESS) contact.mapNote = `Companions of Grace International · ${DEC17_ADDRESS}`;
+        payload.updatedAt = new Date().toISOString();
+        await configs.update({ documentId: config.documentId, data: { payload } });
+        await configs.publish({ documentId: config.documentId });
+      }
+    }
+    await store.set({ key: 'review-2026-12-17', value: new Date().toISOString() });
+    strapi.log.info('Applied review content update (17 Dec 2026).');
+  } catch (error) {
+    strapi.log.warn(`Review content update (17 Dec 2026) failed: ${String(error)}`);
+  }
+}
+
 export default {
   register() {},
 
@@ -755,6 +799,7 @@ export default {
     await applyContentDec10(strapi);
     await applyReviewDec10(strapi);
     await applyReviewDec16(strapi);
+    await applyReviewDec17(strapi);
 
     strapi.log.info('COGI public API permissions configured.');
   },

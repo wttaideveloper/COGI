@@ -84,9 +84,9 @@ function professionText(data: FormData) {
   return detail ? `${OTHER_PROFESSION}: ${detail}` : OTHER_PROFESSION
 }
 
-function Field({ n, id, label, required, error, children }: { n: number; id: string; label: string; required?: boolean; error?: string; children: ReactNode }) {
+function Field({ n, id, label, required, error, wide, children }: { n: number; id: string; label: string; required?: boolean; error?: string; wide?: boolean; children: ReactNode }) {
   return (
-    <div className="gi-field">
+    <div className={wide ? 'gi-field gi-wide' : 'gi-field'}>
       <label htmlFor={id} className="gi-label">
         <span className="gi-number" aria-hidden="true">{n}</span>
         <span>{label}{required ? <span className="text-red-500"> *</span> : <span className="gi-optional"> (optional)</span>}</span>
@@ -135,9 +135,9 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
     )
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="gi-form space-y-5" noValidate>
-      <div>
-        <label htmlFor="gi-pathway" className="mb-2 block text-sm font-semibold text-teal-deep">I would like to</label>
+    <form onSubmit={handleSubmit(onSubmit)} className="gi-form" noValidate>
+      <div className="gi-pathway-field">
+        <label htmlFor="gi-pathway" className="gi-pathway-label">I would like to</label>
         <select id="gi-pathway" {...register('pathway')} className={fieldClass(!!errors.pathway)}>
           <option value="participate">Volunteer or get involved</option>
           <option value="register">Register for a program</option>
@@ -146,7 +146,9 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
         </select>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <fieldset className="gi-group">
+      <legend className="gi-legend">About you</legend>
+      <div className="gi-grid">
         <Field n={1} id="gi-name" label="Name" required error={errors.name?.message}>
           <input id="gi-name" autoComplete="name" className={fieldClass(!!errors.name)} {...register('name')} />
         </Field>
@@ -160,15 +162,19 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
           <input id="gi-country" autoComplete="country-name" className={fieldClass(!!errors.country)} {...register('country')} />
         </Field>
       </div>
+      </fieldset>
 
-      <Field n={5} id="gi-profession" label="Profession" required error={errors.profession?.message}>
+      <fieldset className="gi-group">
+      <legend className="gi-legend">Your work</legend>
+      <div className="gi-grid">
+      <Field wide n={5} id="gi-profession" label="Profession" required error={errors.profession?.message}>
         <select id="gi-profession" className={fieldClass(!!errors.profession)} {...register('profession')}>
           <option value="">Select your profession</option>
           {PROFESSIONS.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
       </Field>
       {profession === OTHER_PROFESSION ? (
-        <div className="gi-sub grid gap-4 md:grid-cols-2">
+        <div className="gi-sub gi-wide grid gap-4 md:grid-cols-2">
           <div>
             <label htmlFor="gi-profession-other" className="mb-1 block text-sm font-medium text-ink">Which profession? <span className="text-red-500">*</span></label>
             <select id="gi-profession-other" className={fieldClass(!!errors.professionOther)} {...register('professionOther')}>
@@ -186,11 +192,15 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
           ) : null}
         </div>
       ) : null}
-
-      <div className="grid gap-5 md:grid-cols-2">
-        <Field n={6} id="gi-organization" label="Organization / Church">
+        <Field wide n={6} id="gi-organization" label="Organization / Church">
           <input id="gi-organization" autoComplete="organization" className={fieldClass(false)} {...register('organization')} />
         </Field>
+      </div>
+      </fieldset>
+
+      <fieldset className="gi-group">
+      <legend className="gi-legend">How you would like to be involved</legend>
+      <div className="gi-grid">
         <Field n={7} id="gi-interest" label="Area of Interest" required={pathway !== 'pray'} error={errors.role?.message}>
           <select id="gi-interest" className={fieldClass(!!errors.role)} {...register('role')}>
             <option value="">Select an area</option>
@@ -203,7 +213,7 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
             {PROGRAMS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </Field>
-        <Field n={9} id="gi-contact" label="Preferred Means of Communication" required>
+        <Field wide n={9} id="gi-contact" label="Preferred Means of Communication" required>
           <select id="gi-contact" className={fieldClass(false)} {...register('preferredContact')}>
             <option value="email">Email</option>
             <option value="whatsapp">WhatsApp</option>
@@ -211,8 +221,9 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
           </select>
         </Field>
       </div>
+      </fieldset>
 
-      <div>
+      <div className="gi-field">
         <label htmlFor="gi-message" className="mb-1 block text-sm font-medium text-ink">Anything else you would like to tell us? <span className="gi-optional">(optional)</span></label>
         <textarea id="gi-message" rows={3} className={fieldClass(false)} {...register('message')} />
       </div>
@@ -223,7 +234,7 @@ export function GetInvolvedForm({ defaultPathway, submitLabel = 'Join the Moveme
         </p>
       )}
 
-      <Button type="submit" size="lg" disabled={isSubmitting}>
+      <Button type="submit" size="lg" disabled={isSubmitting} className="gi-submit">
         {isSubmitting ? 'Submitting…' : submitLabel}
       </Button>
     </form>

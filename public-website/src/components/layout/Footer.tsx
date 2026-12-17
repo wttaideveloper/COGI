@@ -12,7 +12,7 @@ const legalLinks = [
   { to: '/accessibility', label: 'Accessibility' },
 ]
 
-const socialIcons: Record<string, React.ReactNode> = {
+export const socialIcons: Record<string, React.ReactNode> = {
   instagram: (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
@@ -40,8 +40,21 @@ const socialIcons: Record<string, React.ReactNode> = {
   ),
 }
 
+type FooterSocial = { facebookUrl?: string; instagramUrl?: string; youtubeUrl?: string; linkedinUrl?: string; whatsappUrl?: string }
+
+/** The social links set in the admin (Site setup → Footer), in display order. */
+export function footerSocialLinks(footer: FooterSocial) {
+  return [
+    footer.facebookUrl ? { platform: 'facebook', url: footer.facebookUrl, label: 'Facebook' } : null,
+    footer.instagramUrl ? { platform: 'instagram', url: footer.instagramUrl, label: 'Instagram' } : null,
+    footer.youtubeUrl ? { platform: 'youtube', url: footer.youtubeUrl, label: 'YouTube' } : null,
+    footer.linkedinUrl ? { platform: 'linkedin', url: footer.linkedinUrl, label: 'LinkedIn' } : null,
+    footer.whatsappUrl ? { platform: 'whatsapp', url: footer.whatsappUrl.startsWith('http') ? footer.whatsappUrl : `https://wa.me/${footer.whatsappUrl.replace(/[^\d]/g, '')}`, label: 'WhatsApp' } : null,
+  ].filter(Boolean) as Array<{ platform: string; url: string; label: string }>
+}
+
 export function Footer() {
-  const { footer, footerNav, customPages, updatedAt } = useSiteConfig()
+  const { footer, footerNav, customPages, updatedAt, copy } = useSiteConfig()
   const { data: settings } = useQuery({
     queryKey: ['globalSettings'],
     queryFn: getGlobalSettings,
@@ -58,15 +71,11 @@ export function Footer() {
     customPages,
     'footer',
   )
-  const social = [
-    footer.facebookUrl ? { platform: 'facebook', url: footer.facebookUrl, label: 'Facebook' } : null,
-    footer.instagramUrl ? { platform: 'instagram', url: footer.instagramUrl, label: 'Instagram' } : null,
-    footer.youtubeUrl ? { platform: 'youtube', url: footer.youtubeUrl, label: 'YouTube' } : null,
-    footer.linkedinUrl ? { platform: 'linkedin', url: footer.linkedinUrl, label: 'LinkedIn' } : null,
-    footer.whatsappUrl ? { platform: 'whatsapp', url: footer.whatsappUrl.startsWith('http') ? footer.whatsappUrl : `https://wa.me/${footer.whatsappUrl.replace(/[^\d]/g, '')}`, label: 'WhatsApp' } : null,
-  ].filter(Boolean) as Array<{ platform: string; url: string; label: string }>
+  const social = footerSocialLinks(footer)
 
   const socialLinks = social.length ? social : settings?.socialLinks || []
+  // Office address (admin: Website copy → Contact → Office address).
+  const address = copy.contact?.office || settings?.address
 
   return (
     <footer className="site-footer border-t" style={{ '--color-accent-ink': 'color-mix(in srgb, currentColor 75%, var(--color-gold))', backgroundColor: footer.backgroundColor || '#203548', color: footer.textColor || '#edf3f7' } as React.CSSProperties}>
@@ -94,6 +103,7 @@ export function Footer() {
               {settings?.contactEmail}
             </a>
           </p>
+          {address ? <p className="mt-2 text-sm opacity-80">{address}</p> : null}
           {footer.showSocial !== false ? (
             <div className="mt-6 flex gap-3">
               {socialLinks.map((link) => (
