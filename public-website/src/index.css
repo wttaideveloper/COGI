@@ -1912,3 +1912,5 @@ a.contact-tile-value:hover { color: var(--color-accent-ink); }
   .story-side-prev { left: -3.75rem; }
   .story-side-next { right: -3.75rem; }
 }
+/* Stories cards a little smaller again (client, 17 Dec 2026), still three in view. */
+.home-stories { --story-card: min(17.5rem, 74vw); }
