@@ -93,10 +93,12 @@ function ImpactCalculator({ url }: { url: string }) {
           <div><b className="font-display">{count(impact.participants)}</b><span>participants trained</span></div>
           <div><b className="font-display">{count(impact.patients)}</b><span>new patients reached in a year</span></div>
         </div>
-        <p className="impact-calc-note">
+        <div className="impact-calc-how">
+        <p>
           Estimate: each participant engages {IMPACT.patientsPerDay} new patients a day × {IMPACT.daysPerWeek} days × {IMPACT.weeksPerMonth} weeks × {IMPACT.monthsPerYear} months = {count(PATIENTS_PER_PARTICIPANT)} new patients a year. A program trains {IMPACT.participants} participants.
         </p>
-        <p className="impact-calc-note">{IMPACT.note}</p>
+        <p>{IMPACT.note}</p>
+        </div>
       </section>
     </div>
   )
@@ -141,9 +143,11 @@ export function DonatePage() {
         {/* Giving calculator */}
         <section className="donate-band donate-calc-band" aria-labelledby="calc-title">
           <div className="mx-auto max-w-6xl px-4">
-            <p className="donate-eyebrow">Impact calculator</p>
-            <h2 id="calc-title" className="donate-title font-display">See what your gift makes possible for one program</h2>
-            <p className="donate-lead">Faculty travel to the communities they train. Choose an amount to see how much of one program you fund.</p>
+            <div className="donate-calc-head">
+              <p className="donate-eyebrow">Impact calculator</p>
+              <h2 id="calc-title" className="donate-title font-display">See what your gift makes possible for one program</h2>
+              <p className="donate-lead">Faculty travel to the communities they train. Choose an amount to see how much of one program you fund.</p>
+            </div>
             <ImpactCalculator url={giveUrl} />
           </div>
         </section>

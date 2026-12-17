@@ -1770,3 +1770,80 @@ a.contact-tile-value:hover { color: var(--color-accent-ink); }
 .contact-main { display: grid; gap: 1.75rem; align-items: stretch; }
 @media (min-width: 1024px) { .contact-main { grid-template-columns: 1.5fr 1fr; } }
 .contact-news-card { display: flex; flex-direction: column; justify-content: center; }
+
+/* Our Impact (client, 17 Dec 2026): back to the light ledger design, with every number on the same
+   line. The labels share one row height (subgrid), so a label that wraps to two lines no longer
+   pushes its number down. */
+.impact-ledger-row { grid-auto-rows: auto; }
+.impact-ledger-cell { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: .6rem; align-content: start; }
+.impact-ledger-cell dt { grid-row: 1; align-self: end; }
+.impact-ledger-cell dd { grid-row: 2; align-self: start; }
+
+/* Impact calculator fits on one screen (client, 17 Dec 2026): title and intro side by side, the
+   four cost bars in a 2 × 2 grid, a shorter route graphic and compact notes. */
+.donate-calc-band { padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+@media (min-width: 960px) {
+  .donate-calc-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+  .donate-calc-head .donate-eyebrow { grid-column: 1 / -1; }
+  #main-content .donate-calc-head .donate-lead { margin-top: 0; font-size: 1rem; }
+}
+#main-content .donate-calc-head .donate-title { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); }
+.donate-calc-band .impact-calc { margin-top: 1.5rem; align-items: stretch; }
+.impact-calc-panel { padding: clamp(1.2rem, 2.2vw, 1.6rem); }
+.impact-calc-seg { margin-bottom: 1rem; }
+.impact-calc-presets button { padding: .6rem .25rem; }
+.impact-calc-give { padding: .85rem; }
+#main-content .impact-calc-headline { margin-bottom: .4rem; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); }
+.impact-calc-route { max-height: 4.5rem; margin-bottom: 0; }
+.impact-calc-legs { margin-top: .6rem; gap: .9rem 1.5rem; }
+@media (min-width: 560px) { .impact-calc-legs { grid-template-columns: 1fr 1fr; } }
+.impact-calc-leg-top { font-size: .92rem; }
+#main-content .impact-calc-leg-sub { font-size: .8rem; }
+.impact-calc-stats { margin-top: 1rem; padding-top: .9rem; }
+.impact-calc-stats b { font-size: 1.45rem; }
+.impact-calc-stats span { font-size: .8rem; }
+.impact-calc-how { margin-top: .8rem; padding: .7rem .9rem; border-radius: .75rem; background: #f6f3ee; }
+#main-content .impact-calc-how p { margin: 0; color: var(--color-ink-muted); font-size: .78rem; line-height: 1.5; }
+#main-content .impact-calc-how p + p { margin-top: .3rem; }
+/* Shorter laptop screens (e.g. 1366 × 768): tighter spacing so the calculator still fits. */
+@media (min-width: 960px) and (max-height: 860px) {
+  .donate-calc-band { padding-block: 1.5rem; }
+  .donate-calc-head { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  #main-content .donate-calc-head .donate-title { margin-top: .3rem; font-size: 1.65rem; }
+  #main-content .donate-calc-head .donate-lead { font-size: .9rem; line-height: 1.5; }
+  .donate-calc-band .impact-calc { margin-top: 1rem; }
+  .impact-calc-panel { padding: 1.1rem 1.3rem; }
+  #main-content .impact-calc-panel h3 { margin-bottom: .7rem; }
+  .impact-calc-seg { margin-bottom: .7rem; }
+  .impact-calc-presets { margin-bottom: .6rem; }
+  .impact-calc-presets button { padding: .5rem .25rem; }
+  .impact-calc-field input { padding-block: .55rem; }
+  #main-content .impact-calc-note { margin-top: .6rem; }
+  .impact-calc-route { max-height: 3.4rem; }
+  .impact-calc-legs { gap: .6rem 1.5rem; }
+  .impact-calc-stats { margin-top: .7rem; padding-top: .7rem; }
+  .impact-calc-how { margin-top: .6rem; padding: .55rem .8rem; }
+}
+
+/* Our Impact (client, 17 Dec 2026): blue photo background kept, title on top, the four figures in
+   one row below it. */
+.impact-band-row .impact-ledger-head { max-width: 48rem; margin-inline: auto; }
+.impact-band-row .impact-ledger-row { margin-top: clamp(2rem, 4vw, 3rem); }
+@media (min-width: 860px) {
+  .impact-band-row .impact-ledger-row { grid-template-columns: repeat(var(--count, 4), 1fr); }
+  .impact-band-row .impact-ledger-cell { border-bottom: 0 !important; border-inline-end: 1px solid #ffffff2e !important; }
+  .impact-band-row .impact-ledger-cell:last-child { border-inline-end: 0 !important; }
+}
+.impact-band-row .impact-ledger-cell { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+#main-content .impact-band-row .impact-ledger-cell :is(dt, dd) { width: 100%; text-align: center; }
+#main-content .impact-band-row .impact-ledger-cell dt { color: #e9d9a8; }
+
+/* Our Impact a little smaller (client, 17 Dec 2026). */
+.home-experience section.home-impact.impact-band.impact-band-row { padding-block: clamp(2.75rem, 5vw, 4rem); }
+#main-content .impact-band-row .impact-ledger-title { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.3rem); }
+#main-content .impact-band-row .impact-ledger-title::after { margin-top: 1rem; }
+#main-content .impact-band-row .impact-ledger-intro { font-size: .95rem; line-height: 1.6; }
+.impact-band-row .impact-ledger-row { max-width: 60rem; margin-inline: auto; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.impact-band-row .impact-ledger-cell { padding: clamp(1.1rem, 2vw, 1.6rem) 1rem; row-gap: .4rem; }
+#main-content .impact-band-row .impact-ledger-cell dd { font-size: clamp(2rem, 1.5rem + 2vw, 3.2rem); }
+#main-content .impact-band-row .impact-ledger-cell dt { font-size: .9rem; }
